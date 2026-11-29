@@ -81,7 +81,31 @@ public class CelebrationBackgroundHelper : MonoBehaviour
 		if (_readoutTimer <= 0f)
 		{
 			_readoutTimer = 0.5f;
+			ApplyAngleStripeFix();
 			RefreshReadout();
+		}
+	}
+
+	// ANGLE-on-Vulkan GPUs (e.g. Samsung Xclipse) hide the celebration stripes behind the opaque
+	// background's depth. On those GPUs only, the stripes use a copy of their material whose
+	// shader skips the depth test. Other GPUs keep the original material untouched.
+	private void ApplyAngleStripeFix()
+	{
+		if (celebrationCloner == null || SystemInfo.graphicsDeviceName == null || !SystemInfo.graphicsDeviceName.Contains("ANGLE"))
+		{
+			return;
+		}
+		Material noDepth = Resources.Load<Material>("celebration_stripe_nodepth");
+		if (noDepth == null)
+		{
+			return;
+		}
+		foreach (Renderer r in celebrationCloner.GetComponentsInChildren<Renderer>(true))
+		{
+			if (r.sharedMaterial != null && r.sharedMaterial.name == "celebration_stripe")
+			{
+				r.sharedMaterial = noDepth;
+			}
 		}
 	}
 
