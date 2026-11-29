@@ -115,7 +115,7 @@ public class CelebrationBackgroundHelper : MonoBehaviour
 		int shown = 0;
 		foreach (Renderer r in renderers)
 		{
-			if (shown >= 6)
+			if (shown >= 3)
 			{
 				break;
 			}
@@ -126,6 +126,22 @@ public class CelebrationBackgroundHelper : MonoBehaviour
 			string shName = (sh != null) ? sh.name : "null";
 			bool supported = sh != null && sh.isSupported;
 			sb.AppendLine(" " + r.name + " | on " + r.gameObject.activeInHierarchy + " | enabled " + r.enabled + " | visible " + r.isVisible + " | mat " + matName + " | shader " + shName + " | supported " + supported);
+			if (m != null)
+			{
+				string texName = (m.mainTexture != null) ? m.mainTexture.name + " " + m.mainTexture.width + "x" + m.mainTexture.height : "NULL";
+				string tint = m.HasProperty("_TintColor") ? m.GetColor("_TintColor").ToString() : "none";
+				sb.AppendLine("   tex " + texName + " | tint " + tint + " | queue " + m.renderQueue + " | sortOrder " + r.sortingOrder + " | z " + r.transform.position.z.ToString("0.0") + " | scale " + r.transform.lossyScale.ToString("0.00"));
+			}
+			ParticleSystem pr = r.GetComponent<ParticleSystem>();
+			if (pr != null)
+			{
+				sb.AppendLine("   size " + pr.main.startSize.constant.ToString("0.00") + " | startAlpha " + pr.main.startColor.color.a.ToString("0.00") + " | rate " + pr.emission.rateOverTime.constant.ToString("0.0") + " | sim " + pr.main.simulationSpace + " | maxP " + pr.main.maxParticles);
+			}
+		}
+		Camera cam = Camera.main;
+		if (cam != null)
+		{
+			sb.AppendLine("camera " + cam.name + " | near " + cam.nearClipPlane.ToString("0.00") + " far " + cam.farClipPlane.ToString("0.00") + " | aspect " + cam.aspect.ToString("0.000") + " | depth " + cam.depth + " | clearFlags " + cam.clearFlags);
 		}
 		_readout = sb.ToString();
 	}
