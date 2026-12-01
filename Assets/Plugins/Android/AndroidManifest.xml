@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Custom main manifest. Unity 5 uses this file in place of its generated manifest when present.
+  Only the entries needed for the local notification receiver were added on top of Unity's usual template.
+  Keep the UnityPlayer activity below; without it the game has no launcher activity.
+  Package name and version are kept in step with ProjectSettings (com.resurf.vegas, 1.56.0 / 156).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.resurf.vegas"
+    android:installLocation="preferExternal"
+    android:versionCode="156"
+    android:versionName="1.56.0">
+
+    <uses-sdk android:minSdkVersion="14" />
+
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
+    <uses-feature android:glEsVersion="0x00020000" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen.multitouch" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen.multitouch.distinct" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Notification vibration pattern. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+        android:label="@string/app_name"
+        android:icon="@drawable/app_icon"
+        android:debuggable="false"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true">
+
+        <activity
+            android:name="com.unity3d.player.UnityPlayerActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="fullSensor"
+            android:launchMode="singleTask"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density">
+            <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Local notifications: AlarmManager broadcasts go to this explicit receiver (no intent-filter, as in 1.56). -->
+        <receiver android:name="com.kiloo.unityplugins.localnotifications.NotificationService" />
+    </application>
+</manifest>
