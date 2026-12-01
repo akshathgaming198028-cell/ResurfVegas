@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Kiloo.Plugins.DeviceUtility;
 using SYBO.Core.Components.Singleton;
 using SYBO.Core.Managers;
 using SYBO.Core.Utilities;
@@ -227,7 +228,9 @@ namespace SYBO.Subway
 
 		private static Game _instance;
 
+#if UNITY_EDITOR
 		private IEnumerator _debugRepeatedlySwipeLeftRightCoroutine;
+#endif
 
 		private bool _isInStumbleDeathSequence;
 
@@ -899,7 +902,12 @@ namespace SYBO.Subway
 
 		public void HandleControls()
 		{
-			if (_paused || Input.touchCount <= 0)
+			if (_paused)
+			{
+				return;
+			}
+			HandleKeyboardControls();
+			if (Input.touchCount <= 0)
 			{
 				return;
 			}
@@ -1009,6 +1017,54 @@ namespace SYBO.Subway
 			GameStats.Instance.characterDayEventActivated = true;
 		}
 
+		private bool CanUseRunKeyboard()
+		{
+			if (_paused || !IsInGame.Value || isDead || _characterState == null || !UIScreenController.IsInstanced)
+			{
+				return false;
+			}
+			UIScreenController uIScreenController = UIScreenController.Instance;
+			return string.IsNullOrEmpty(uIScreenController.GetCurrentPopupName()) && uIScreenController.GetTopScreenName() == "IngameUI";
+		}
+
+		private void HandleKeyboardControls()
+		{
+			if (!CanUseRunKeyboard())
+			{
+				return;
+			}
+			if (Input.GetKeyDown(KeyCode.Escape) && !DeviceUtility.hasPhysicalBackButton)
+			{
+				wasButtonClicked = true;
+				UIScreenController.Instance.PushScreen("PauseUI");
+				return;
+			}
+			if (Input.GetKeyDown(KeyCode.Space))
+			{
+				_characterState.HandleDoubleTap();
+			}
+			if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+			{
+				_characterState.HandleSwipe(SwipeDir.Up);
+			}
+			if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+			{
+				_characterState.HandleSwipe(SwipeDir.Down);
+			}
+			if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+			{
+				_characterState.HandleSwipe(SwipeDir.Left);
+			}
+			if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+			{
+				_characterState.HandleSwipe(SwipeDir.Right);
+			}
+#if UNITY_EDITOR
+			HandleDebugControls();
+#endif
+		}
+
+#if UNITY_EDITOR
 		private void HandleDebugControls()
 		{
 			if (Input.GetKeyUp(KeyCode.N) && !Jetpack.isActive)
@@ -1018,11 +1074,6 @@ namespace SYBO.Subway
 			if (Input.GetKeyUp(KeyCode.J) && !Jetpack.isActive)
 			{
 				StartJetpack();
-			}
-			if (Input.GetKeyDown(KeyCode.S) && !Jetpack.isActive && !PogoStick.isActive)
-			{
-				GameStats.Instance.superSneakerPickups++;
-				modifiers.Add(modifiers.SuperSneakes);
 			}
 			if (Input.GetKeyDown(KeyCode.M))
 			{
@@ -1067,33 +1118,12 @@ namespace SYBO.Subway
 			{
 				UIScreenController.Instance.DebugSetApplicationFocus(!UIScreenController.Instance.IsApplicationFocused);
 			}
-			if (!(_characterState != null))
-			{
-				return;
-			}
 			if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
 			{
 				if (Input.GetKeyDown(KeyCode.UpArrow) && _characterState == RunningState)
 				{
 					(_characterState as RunningState).DebugSuperJump();
 				}
-				return;
-			}
-			if (Input.GetKeyDown(KeyCode.UpArrow))
-			{
-				_characterState.HandleSwipe(SwipeDir.Up);
-			}
-			if (Input.GetKeyDown(KeyCode.DownArrow))
-			{
-				_characterState.HandleSwipe(SwipeDir.Down);
-			}
-			if (Input.GetKeyDown(KeyCode.LeftArrow))
-			{
-				_characterState.HandleSwipe(SwipeDir.Left);
-			}
-			if (Input.GetKeyDown(KeyCode.RightArrow))
-			{
-				_characterState.HandleSwipe(SwipeDir.Right);
 			}
 		}
 
@@ -1107,6 +1137,7 @@ namespace SYBO.Subway
 				_characterState.HandleSwipe(SwipeDir.Right);
 			}
 		}
+#endif
 
 		private float Speed(float t, SpeedInfo speedInfo)
 		{
