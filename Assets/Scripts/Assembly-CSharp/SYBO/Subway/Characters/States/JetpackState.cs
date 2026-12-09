@@ -749,7 +749,7 @@ namespace SYBO.Subway.Characters.States
 		private void SetFOV()
 		{
 			float fov_start = _characterCamera.Camera.fieldOfView;
-			float fov_end = (RunningState.Instance.cameraFOV + megaHeadstartFOV) / _characterCamera.Camera.aspect;
+			float fov_end = _characterCamera.GetRunFOV(RunningState.Instance.cameraFOV + megaHeadstartFOV);
 			StartCoroutine(pTween.To(trasitionTime, delegate(float t)
 			{
 				_characterCamera.Camera.fieldOfView = Mathf.Lerp(fov_start, fov_end, t);
@@ -762,15 +762,15 @@ namespace SYBO.Subway.Characters.States
 			float fov_end = 0f;
 			if (Hoverboard.Instance.isActive && Hoverboard.Instance.IsHighSpeedBoard)
 			{
-				fov_end = (RunningState.Instance.cameraFOV + _game.HighSpeedFOV) / _characterCamera.Camera.aspect;
+				fov_end = _characterCamera.GetRunFOV(RunningState.Instance.cameraFOV + _game.HighSpeedFOV);
 			}
 			else if (Hoverboard.Instance.isActive && Hoverboard.Instance.IsSpeedBoard)
 			{
-				fov_end = (RunningState.Instance.cameraFOV + _game.SpeedFOV) / _characterCamera.Camera.aspect;
+				fov_end = _characterCamera.GetRunFOV(RunningState.Instance.cameraFOV + _game.SpeedFOV);
 			}
 			else
 			{
-				fov_end = RunningState.Instance.cameraFOV / _characterCamera.Camera.aspect;
+				fov_end = _characterCamera.GetRunFOV(RunningState.Instance.cameraFOV);
 			}
 			StartCoroutine(pTween.To(trasitionTime, delegate(float t)
 			{
@@ -780,7 +780,7 @@ namespace SYBO.Subway.Characters.States
 				}
 				else
 				{
-					_characterCamera.Camera.fieldOfView = RunningState.Instance.cameraFOV / _characterCamera.Camera.aspect;
+					_characterCamera.Camera.fieldOfView = _characterCamera.GetRunFOV(RunningState.Instance.cameraFOV);
 				}
 			}));
 		}

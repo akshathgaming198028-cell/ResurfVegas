@@ -69,6 +69,18 @@ namespace SYBO.Subway.Cameras
 			Gizmos.DrawLine(Position, Target);
 		}
 
+		// Vertical FOV for a designed run FOV value.
+		// Portrait (not landscape): the original designed / aspect formula, unchanged.
+		// Landscape: the designed value is used directly as the vertical FOV (PC-style wide view).
+		public float GetRunFOV(float designedFOV)
+		{
+			if (Screen.width > Screen.height)
+			{
+				return designedFOV;
+			}
+			return designedFOV / _camera.aspect;
+		}
+
 		public void Shake()
 		{
 			_diff = Vector3.zero;

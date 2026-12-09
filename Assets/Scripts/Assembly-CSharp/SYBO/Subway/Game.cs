@@ -673,7 +673,7 @@ namespace SYBO.Subway
 				_selectedBoardSpeedFOV = speedFOV;
 			}
 			float fov_start = _characterCamera.Camera.fieldOfView;
-			float fov_end = (RunningState.cameraFOV + _selectedBoardSpeedFOV) / _characterCamera.Camera.aspect;
+			float fov_end = _characterCamera.GetRunFOV(RunningState.cameraFOV + _selectedBoardSpeedFOV);
 			StartCoroutine(pTween.To(trasitionTime, delegate(float t)
 			{
 				_currentSpeedInfo.min = Mathf.Lerp(speed.min, _selectedBoardSpeedInfo.min, t);
@@ -689,7 +689,7 @@ namespace SYBO.Subway
 		public void DeactivateHighSpeed()
 		{
 			float fov_start = _characterCamera.Camera.fieldOfView;
-			float fov_end = RunningState.cameraFOV / _characterCamera.Camera.aspect;
+			float fov_end = _characterCamera.GetRunFOV(RunningState.cameraFOV);
 			StartCoroutine(pTween.To(trasitionTime, delegate(float t)
 			{
 				if (_characterState == RunningState || _characterState == Jetpack)
@@ -710,7 +710,7 @@ namespace SYBO.Subway
 					{
 						this.OnSpeedChanged(Speed(0f, _currentSpeedInfo));
 					}
-					_characterCamera.Camera.fieldOfView = RunningState.cameraFOV / _characterCamera.Camera.aspect;
+					_characterCamera.Camera.fieldOfView = _characterCamera.GetRunFOV(RunningState.cameraFOV);
 				}
 			}));
 		}
@@ -1246,7 +1246,7 @@ namespace SYBO.Subway
 			character.StopAllCoroutines();
 			character.transform.position = Vector3.zero + new Vector3(0f, 0f, 0f);
 			_characterCamera.enabled = false;
-			_characterCamera.Camera.fieldOfView = 43f / _characterCamera.Camera.aspect;
+			_characterCamera.Camera.fieldOfView = _characterCamera.GetRunFOV(43f);
 			_characterCameraTransform.localPosition = character.transform.position + RunningState.cameraOffset + Vector3.up * 0.8f;
 			_characterCameraTransform.localRotation = Quaternion.Euler(21.50143f, 0f, 0f);
 			if (OnStageMenuSequence != null)
@@ -1335,7 +1335,7 @@ namespace SYBO.Subway
 			});
 			float time = Time.time;
 			float fov_start = _characterCamera.Camera.fieldOfView;
-			float fov_end = RunningState.cameraFOV / _characterCamera.Camera.aspect;
+			float fov_end = _characterCamera.GetRunFOV(RunningState.cameraFOV);
 			while (cameraMovement.MoveNext())
 			{
 				_characterCamera.Camera.fieldOfView = Mathf.Lerp(fov_start, fov_end, (Time.time - time) * 0.75f);
