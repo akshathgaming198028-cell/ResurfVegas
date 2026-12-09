@@ -15,6 +15,8 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		public UIPanel root;
 
 		public Vector2 center;
+
+		public Vector3[] corners;
 	}
 
 	private const float HIGHLIGHT_MARGIN = 6f;
@@ -28,6 +30,8 @@ public class KeyboardMenuNavigator : MonoBehaviour
 	private const int HIGHLIGHT_CACHE_LIMIT = 48;
 
 	private static readonly Color HIGHLIGHT_COLOR = new Color(1f, 0.82f, 0.25f, 1f);
+
+	private static readonly UICamera.MouseOrTouch _probe = new UICamera.MouseOrTouch();
 
 	private static KeyboardMenuNavigator _instance;
 
@@ -43,7 +47,9 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 	private GameObject _focused;
 
-	private UIWidget _focusedWidget;
+	private Vector3[] _focusedCorners;
+
+	private Vector2 _focusedCenter;
 
 	private bool _highlightVisible;
 
@@ -73,7 +79,7 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		{
 			_highlightVisible = false;
 		}
-		if (_focused == null || !_focused.activeInHierarchy || _focusedWidget == null || !_focusedWidget.enabled)
+		if (_focused == null || !_focused.activeInHierarchy)
 		{
 			ClearFocus();
 		}
@@ -84,8 +90,12 @@ public class KeyboardMenuNavigator : MonoBehaviour
 			if (_highlightVisible && _focused != null && Time.unscaledTime >= _nextLayerCheck)
 			{
 				_nextLayerCheck = Time.unscaledTime + LAYER_RECHECK_INTERVAL;
-				CollectTopLayer(_layer);
-				if (IndexOf(_layer, _focused) < 0)
+				Candidate still;
+				if (TryMakeCandidate(_focused, out still))
+				{
+					SetFocus(still);
+				}
+				else
 				{
 					ClearFocus();
 				}
@@ -118,13 +128,13 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		}
 		else if (submit && _highlightVisible && focusIndex >= 0)
 		{
-			Press(_focused);
+			Press(_focused, _focusedCenter);
 		}
 	}
 
 	private void OnGUI()
 	{
-		if (!_highlightVisible || _focused == null || _focusedWidget == null || Event.current.type != EventType.Repaint)
+		if (!_highlightVisible || _focused == null || _focusedCorners == null || Event.current.type != EventType.Repaint)
 		{
 			return;
 		}
@@ -133,7 +143,7 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		{
 			return;
 		}
-		Vector3[] corners = _focusedWidget.worldCorners;
+		Vector3[] corners = _focusedCorners;
 		float minX = float.MaxValue;
 		float minY = float.MaxValue;
 		float maxX = float.MinValue;
@@ -248,11 +258,23 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		}
 	}
 
+	// A candidate must be something UICamera would actually deliver a click to at its centre:
+	// active, enabled, not clipped by its panel, not faded out, not disabled, and not covered by
+	// anything else (the same hit test the mouse/touch path uses, so popups and other panels occlude it).
 	private static bool TryMakeCandidate(GameObject go, out Candidate candidate)
 	{
 		candidate = default(Candidate);
+		if (go == null || !go.activeInHierarchy)
+		{
+			return false;
+		}
 		UIWidget widget = go.GetComponent<UIWidget>();
-		if (widget == null || !widget.enabled || widget.finalAlpha < 0.01f || !HasEnabledCollider(go))
+		if (widget != null && (!widget.enabled || widget.finalAlpha < 0.01f))
+		{
+			return false;
+		}
+		Bounds bounds;
+		if (!TryGetWorldBounds(go, out bounds))
 		{
 			return false;
 		}
@@ -266,8 +288,35 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		{
 			return false;
 		}
-		UIPanel panel = (widget.panel != null) ? widget.panel : NGUITools.FindInParents<UIPanel>(go);
-		if (panel != null && !panel.IsVisible(widget))
+		UIPanel panel = (widget != null && widget.panel != null) ? widget.panel : NGUITools.FindInParents<UIPanel>(go);
+		Vector3[] corners;
+		Vector3 worldCenter;
+		if (widget != null)
+		{
+			if (panel != null && !panel.IsVisible(widget))
+			{
+				return false;
+			}
+			corners = widget.worldCorners;
+			worldCenter = (corners[0] + corners[2]) * 0.5f;
+		}
+		else
+		{
+			UIRect rect = NGUITools.FindInParents<UIRect>(go);
+			if (rect != null && rect.finalAlpha < 0.01f)
+			{
+				return false;
+			}
+			worldCenter = bounds.center;
+			if (panel != null && !panel.IsVisible(worldCenter))
+			{
+				return false;
+			}
+			corners = BoundsCorners(bounds);
+		}
+		Vector3 screen3 = camera.WorldToScreenPoint(worldCenter);
+		Vector2 screen = new Vector2(screen3.x, screen3.y);
+		if (!IsHitAt(screen, go))
 		{
 			return false;
 		}
@@ -276,24 +325,67 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		{
 			root = root.parentPanel;
 		}
-		Vector3[] corners = widget.worldCorners;
-		Vector3 screen = camera.WorldToScreenPoint((corners[0] + corners[2]) * 0.5f);
 		candidate.go = go;
 		candidate.widget = widget;
 		candidate.root = root;
-		candidate.center = new Vector2(screen.x, screen.y);
+		candidate.center = screen;
+		candidate.corners = corners;
 		return true;
 	}
 
-	private static bool HasEnabledCollider(GameObject go)
+	// Uses UICamera's own raycast so that the keyboard highlight and the click path agree on what is on top.
+	// UICamera keeps some static state that the raycast writes; it is saved and restored here.
+	private static bool IsHitAt(Vector2 screen, GameObject go)
+	{
+		Camera savedCamera = UICamera.currentCamera;
+		RaycastHit savedHit = UICamera.lastHit;
+		Vector3 savedWorld = UICamera.lastWorldPosition;
+		Vector2 savedPosition = UICamera.lastTouchPosition;
+		_probe.pos = screen;
+		UICamera.Raycast(_probe);
+		GameObject hit = _probe.current;
+		_probe.last = null;
+		_probe.current = null;
+		UICamera.currentCamera = savedCamera;
+		UICamera.lastHit = savedHit;
+		UICamera.lastWorldPosition = savedWorld;
+		UICamera.lastTouchPosition = savedPosition;
+		return hit != null && (hit == go || hit.transform.IsChildOf(go.transform));
+	}
+
+	private static bool TryGetWorldBounds(GameObject go, out Bounds bounds)
 	{
 		Collider collider = go.GetComponent<Collider>();
 		if (collider != null && collider.enabled)
 		{
+			bounds = collider.bounds;
 			return true;
 		}
 		Collider2D collider2D = go.GetComponent<Collider2D>();
-		return collider2D != null && collider2D.enabled;
+		if (collider2D != null && collider2D.enabled)
+		{
+			bounds = collider2D.bounds;
+			return true;
+		}
+		bounds = default(Bounds);
+		return false;
+	}
+
+	private static Vector3[] BoundsCorners(Bounds b)
+	{
+		Vector3 min = b.min;
+		Vector3 max = b.max;
+		return new Vector3[]
+		{
+			new Vector3(min.x, min.y, min.z),
+			new Vector3(max.x, min.y, min.z),
+			new Vector3(max.x, max.y, min.z),
+			new Vector3(min.x, max.y, min.z),
+			new Vector3(min.x, min.y, max.z),
+			new Vector3(max.x, min.y, max.z),
+			new Vector3(max.x, max.y, max.z),
+			new Vector3(min.x, max.y, max.z)
+		};
 	}
 
 	private static bool HasOnClick(Type type)
@@ -317,11 +409,19 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return result;
 	}
 
-	private static void Press(GameObject go)
+	// UIScrollClick and similar handlers read UICamera.currentTouch, which is null outside UICamera's update,
+	// so a temporary touch at the candidate's centre is installed for the duration of the notification.
+	private static void Press(GameObject go, Vector2 screen)
 	{
+		UICamera.MouseOrTouch previous = UICamera.currentTouch;
+		_probe.pos = screen;
+		_probe.current = go;
+		UICamera.currentTouch = _probe;
 		UICamera.Notify(go, "OnPress", true);
 		UICamera.Notify(go, "OnPress", false);
 		UICamera.Notify(go, "OnClick", null);
+		UICamera.currentTouch = previous;
+		_probe.current = null;
 	}
 
 	private static int IndexOf(List<Candidate> list, GameObject go)
@@ -398,7 +498,8 @@ public class KeyboardMenuNavigator : MonoBehaviour
 	private void SetFocus(Candidate candidate)
 	{
 		_focused = candidate.go;
-		_focusedWidget = candidate.widget;
+		_focusedCorners = candidate.corners;
+		_focusedCenter = candidate.center;
 		int rootId = (candidate.root != null) ? candidate.root.GetInstanceID() : 0;
 		_rememberedFocus[rootId] = candidate.go;
 	}
@@ -406,7 +507,8 @@ public class KeyboardMenuNavigator : MonoBehaviour
 	private void ClearFocus()
 	{
 		_focused = null;
-		_focusedWidget = null;
+		_focusedCorners = null;
+		_focusedCenter = Vector2.zero;
 	}
 
 	private Texture2D GetHighlightTexture(int width, int height)
