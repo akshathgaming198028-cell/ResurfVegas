@@ -133,15 +133,25 @@ public class BackBtnBehaviour : MonoBehaviour
 
 	private void ShowExitGamePopup()
 	{
+		if (!ExitConfirmFallback.IsNativePopupAvailable)
+		{
+			ExitConfirmFallback.Show(Strings.Get(StringID.QUIT_NATIVE_POPUP_TITLE), Strings.Get(StringID.QUIT_NATIVE_POPUP_TEXT), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_RETURN), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_QUIT), QuitGame);
+			return;
+		}
 		DeviceUtility.ShowNativePopup(Strings.Get(StringID.QUIT_NATIVE_POPUP_TITLE), Strings.Get(StringID.QUIT_NATIVE_POPUP_TEXT), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_RETURN), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_QUIT), delegate(string buttonPressed)
 		{
 			if (buttonPressed == Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_QUIT))
 			{
-				PlayerInfo.Instance.SaveIfDirty();
-				SocialManager.instance.SaveIfDirty();
-				Application.Quit();
+				QuitGame();
 			}
 		});
+	}
+
+	private static void QuitGame()
+	{
+		PlayerInfo.Instance.SaveIfDirty();
+		SocialManager.instance.SaveIfDirty();
+		Application.Quit();
 	}
 
 	private void LogFlurry()
