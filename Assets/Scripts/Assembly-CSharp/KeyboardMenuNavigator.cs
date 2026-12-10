@@ -16,26 +16,50 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 		public Vector2 center;
 
+		// Where a press lands on screen. Normally the centre; a sampled point when the centre is covered.
+		public Vector2 pressPoint;
+
 		public Vector3[] corners;
+
+		public int cameraLayer;
+
+		// Character/board card: a child of a CenterOnChild swipe grid. Pressed by sending ScrollClicked to the
+		// screen that owns the swipe bar, exactly as UIScrollClick does on a tap.
+		public bool isCard;
+
+		public Transform card;
+
+		public GameObject scrollTarget;
 	}
 
-	private const float HIGHLIGHT_MARGIN = 6f;
+	private const float HIGHLIGHT_MARGIN = 8f;
 
-	private const float HIGHLIGHT_THICKNESS = 4f;
+	private const float HIGHLIGHT_THICKNESS = 7f;
 
-	private const float HIGHLIGHT_CORNER_RADIUS = 14f;
+	private const float HIGHLIGHT_SHADOW = 3f;
+
+	private const float HIGHLIGHT_CORNER_RADIUS = 16f;
+
+	private const float HIGHLIGHT_PULSE_SPEED = 5f;
 
 	private const float LAYER_RECHECK_INTERVAL = 0.25f;
 
 	private const int HIGHLIGHT_CACHE_LIMIT = 48;
 
-	private static readonly Color HIGHLIGHT_COLOR = new Color(1f, 0.82f, 0.25f, 1f);
+	// Mouse wheel and PageUp/PageDown notches. UIScrollView.Scroll multiplies each notch by scrollWheelFactor.
+	private const float PAGE_SCROLL_NOTCHES = 4f;
+
+	private static readonly Color HIGHLIGHT_COLOR = new Color(1f, 0.86f, 0.22f, 1f);
+
+	private static readonly Color HIGHLIGHT_SHADOW_COLOR = new Color(0.16f, 0.09f, 0f, 1f);
 
 	private static readonly UICamera.MouseOrTouch _probe = new UICamera.MouseOrTouch();
 
 	private static KeyboardMenuNavigator _instance;
 
 	private static readonly Dictionary<Type, bool> _hasOnClickCache = new Dictionary<Type, bool>();
+
+	private static FieldInfo _swipeTargetField;
 
 	private readonly List<Candidate> _all = new List<Candidate>();
 
@@ -45,15 +69,15 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 	private readonly Dictionary<long, Texture2D> _highlightCache = new Dictionary<long, Texture2D>();
 
-	private GameObject _focused;
+	private Candidate _focus;
 
-	private Vector3[] _focusedCorners;
-
-	private Vector2 _focusedCenter;
+	private bool _hasFocus;
 
 	private bool _highlightVisible;
 
 	private float _nextLayerCheck;
+
+	private int _lastPressFrame = -1;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
 	private static void Bootstrap()
@@ -75,30 +99,28 @@ public class KeyboardMenuNavigator : MonoBehaviour
 			_highlightVisible = false;
 			return;
 		}
-		if (Input.touchCount > 0 || Input.GetMouseButtonDown(0))
+		bool touching = Input.touchCount > 0;
+		bool mouseDown = !touching && Input.GetMouseButtonDown(0);
+		if (touching || Input.GetMouseButtonDown(0))
 		{
 			_highlightVisible = false;
 		}
-		if (_focused == null || !_focused.activeInHierarchy)
+		if (_hasFocus && (_focus.go == null || !_focus.go.activeInHierarchy))
 		{
 			ClearFocus();
 		}
+		if (mouseDown)
+		{
+			HandleMouseClick();
+		}
+		HandleScrollInput(touching);
 		Vector2 direction = ReadDirection();
 		bool submit = ReadSubmit();
 		if (direction == Vector2.zero && !submit)
 		{
-			if (_highlightVisible && _focused != null && Time.unscaledTime >= _nextLayerCheck)
+			if (_highlightVisible && _hasFocus)
 			{
-				_nextLayerCheck = Time.unscaledTime + LAYER_RECHECK_INTERVAL;
-				Candidate still;
-				if (TryMakeCandidate(_focused, out still))
-				{
-					SetFocus(still);
-				}
-				else
-				{
-					ClearFocus();
-				}
+				RefreshFocus();
 			}
 			return;
 		}
@@ -109,41 +131,41 @@ public class KeyboardMenuNavigator : MonoBehaviour
 			ClearFocus();
 			return;
 		}
-		int focusIndex = IndexOf(_layer, _focused);
+		int focusIndex = _hasFocus ? IndexOf(_layer, _focus.go) : -1;
 		if (direction != Vector2.zero)
 		{
 			_highlightVisible = true;
 			if (focusIndex < 0)
 			{
-				SetFocus(FirstOrRemembered());
+				FocusCandidate(FirstOrRemembered(), true);
 			}
 			else
 			{
 				int next = FindNeighbour(_layer, focusIndex, direction);
 				if (next >= 0)
 				{
-					SetFocus(_layer[next]);
+					FocusCandidate(_layer[next], true);
 				}
 			}
 		}
-		else if (submit && _highlightVisible && focusIndex >= 0)
+		else if (submit && _highlightVisible && focusIndex >= 0 && _lastPressFrame != Time.frameCount)
 		{
-			Press(_focused, _focusedCenter);
+			Press(_focus, _focus.pressPoint);
 		}
 	}
 
 	private void OnGUI()
 	{
-		if (!_highlightVisible || _focused == null || _focusedCorners == null || Event.current.type != EventType.Repaint)
+		if (!_highlightVisible || !_hasFocus || _focus.corners == null || Event.current.type != EventType.Repaint)
 		{
 			return;
 		}
-		Camera camera = NGUITools.FindCameraForLayer(_focused.layer);
+		Camera camera = NGUITools.FindCameraForLayer(_focus.cameraLayer);
 		if (camera == null)
 		{
 			return;
 		}
-		Vector3[] corners = _focusedCorners;
+		Vector3[] corners = _focus.corners;
 		float minX = float.MaxValue;
 		float minY = float.MaxValue;
 		float maxX = float.MinValue;
@@ -156,11 +178,18 @@ public class KeyboardMenuNavigator : MonoBehaviour
 			maxX = Mathf.Max(maxX, screen.x);
 			maxY = Mathf.Max(maxY, screen.y);
 		}
-		int width = Mathf.Max(1, Mathf.RoundToInt(maxX - minX + HIGHLIGHT_MARGIN * 2f));
-		int height = Mathf.Max(1, Mathf.RoundToInt(maxY - minY + HIGHLIGHT_MARGIN * 2f));
-		Rect rect = new Rect(minX - HIGHLIGHT_MARGIN, Screen.height - maxY - HIGHLIGHT_MARGIN, width, height);
+		float pulse = 0.8f + 0.2f * Mathf.Sin(Time.unscaledTime * HIGHLIGHT_PULSE_SPEED);
+		float margin = HIGHLIGHT_MARGIN;
+		float shadow = HIGHLIGHT_SHADOW;
+		int width = Mathf.Max(1, Mathf.RoundToInt(maxX - minX + margin * 2f));
+		int height = Mathf.Max(1, Mathf.RoundToInt(maxY - minY + margin * 2f));
+		Rect rect = new Rect(minX - margin, Screen.height - maxY - margin, width, height);
+		Rect shadowRect = new Rect(rect.x - shadow, rect.y - shadow, width + shadow * 2f, height + shadow * 2f);
 		Color previous = GUI.color;
-		GUI.color = HIGHLIGHT_COLOR;
+		// Dark rim outside the gold ring, so the highlight reads on both light and dark card art.
+		GUI.color = new Color(HIGHLIGHT_SHADOW_COLOR.r, HIGHLIGHT_SHADOW_COLOR.g, HIGHLIGHT_SHADOW_COLOR.b, 0.85f * pulse);
+		GUI.DrawTexture(shadowRect, GetHighlightTexture(width + (int)(shadow * 2f), height + (int)(shadow * 2f)));
+		GUI.color = new Color(HIGHLIGHT_COLOR.r, HIGHLIGHT_COLOR.g, HIGHLIGHT_COLOR.b, pulse);
 		GUI.DrawTexture(rect, GetHighlightTexture(width, height));
 		GUI.color = previous;
 	}
@@ -206,6 +235,121 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0);
 	}
 
+	// Mouse left-click workaround. UICamera's mouse path does not reliably press on Android, so the navigator
+	// does it: the candidate under the cursor gets focus and is pressed with the same path as Enter.
+	// Touch is never handled here (the caller skips it), and nothing happens when no candidate is under the cursor.
+	private void HandleMouseClick()
+	{
+		if (_lastPressFrame == Time.frameCount)
+		{
+			return;
+		}
+		Vector2 mouse = Input.mousePosition;
+		CollectTopLayer(_layer);
+		Candidate best = default(Candidate);
+		bool found = false;
+		int bestScore = int.MinValue;
+		for (int i = 0; i < _layer.Count; i++)
+		{
+			Candidate c = _layer[i];
+			bool hit = c.isCard ? ContainsScreenPoint(c.corners, c.cameraLayer, mouse) : IsHitAt(mouse, c.go);
+			if (!hit)
+			{
+				continue;
+			}
+			// Real buttons beat swipe cards; among buttons the deepest hit wins.
+			int score = (c.isCard ? 0 : 100000) + DepthInHierarchy(c.go.transform);
+			if (score > bestScore)
+			{
+				bestScore = score;
+				best = c;
+				found = true;
+			}
+		}
+		if (!found)
+		{
+			return;
+		}
+		FocusCandidate(best, false);
+		_highlightVisible = false;
+		Press(best, mouse);
+	}
+
+	// Mouse wheel scrolls the UIScrollView under the cursor. PageUp/PageDown scroll the focused or first
+	// navigable scroll view; Home/End jump to its start or end. Touch input does not reach the wheel path.
+	private void HandleScrollInput(bool touching)
+	{
+		if (!touching)
+		{
+			float wheel = Input.GetAxis("Mouse ScrollWheel");
+			if (wheel != 0f)
+			{
+				UIScrollView underCursor = ScrollViewAtScreen(Input.mousePosition);
+				if (underCursor != null)
+				{
+					underCursor.Scroll(wheel);
+				}
+			}
+		}
+		bool pageUp = Input.GetKeyDown(KeyCode.PageUp);
+		bool pageDown = Input.GetKeyDown(KeyCode.PageDown);
+		bool home = Input.GetKeyDown(KeyCode.Home);
+		bool end = Input.GetKeyDown(KeyCode.End);
+		if (!pageUp && !pageDown && !home && !end)
+		{
+			return;
+		}
+		UIScrollView keyed = ScrollViewForKeys();
+		if (keyed == null)
+		{
+			return;
+		}
+		if (pageUp)
+		{
+			keyed.Scroll(PAGE_SCROLL_NOTCHES);
+		}
+		else if (pageDown)
+		{
+			keyed.Scroll(-PAGE_SCROLL_NOTCHES);
+		}
+		else
+		{
+			bool toStart = home;
+			float x = keyed.canMoveHorizontally ? (toStart ? 0f : 1f) : 0f;
+			float y = keyed.canMoveVertically ? (toStart ? 0f : 1f) : 0f;
+			keyed.DisableSpring();
+			keyed.SetDragAmount(x, y, true);
+		}
+	}
+
+	private UIScrollView ScrollViewForKeys()
+	{
+		if (_hasFocus && _focus.go != null)
+		{
+			UIScrollView focused = NGUITools.FindInParents<UIScrollView>(_focus.go);
+			if (focused != null)
+			{
+				return focused;
+			}
+		}
+		CollectTopLayer(_layer);
+		for (int i = 0; i < _layer.Count; i++)
+		{
+			UIScrollView found = NGUITools.FindInParents<UIScrollView>(_layer[i].go);
+			if (found != null)
+			{
+				return found;
+			}
+		}
+		return null;
+	}
+
+	private static UIScrollView ScrollViewAtScreen(Vector2 screen)
+	{
+		GameObject hit = RaycastAt(screen);
+		return hit != null ? NGUITools.FindInParents<UIScrollView>(hit) : null;
+	}
+
 	private void CollectTopLayer(List<Candidate> result)
 	{
 		result.Clear();
@@ -236,12 +380,19 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 	private static void CollectAll(List<Candidate> result)
 	{
-		MonoBehaviour[] behaviours = FindObjectsOfType<MonoBehaviour>();
 		HashSet<GameObject> seen = new HashSet<GameObject>();
+		HashSet<UIScrollClick> swipeBars = new HashSet<UIScrollClick>();
+		CollectCards(result, seen, swipeBars);
+		MonoBehaviour[] behaviours = FindObjectsOfType<MonoBehaviour>();
 		for (int i = 0; i < behaviours.Length; i++)
 		{
 			MonoBehaviour behaviour = behaviours[i];
 			if (!behaviour.enabled || !HasOnClick(behaviour.GetType()))
+			{
+				continue;
+			}
+			// A swipe bar is replaced by its cards; selecting the whole bar is what made the highlight jump to it.
+			if (behaviour is UIScrollClick && swipeBars.Contains((UIScrollClick)behaviour))
 			{
 				continue;
 			}
@@ -258,9 +409,148 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		}
 	}
 
-	// A candidate must be something UICamera would actually deliver a click to at its centre:
-	// active, enabled, not clipped by its panel, not faded out, not disabled, and not covered by
-	// anything else (the same hit test the mouse/touch path uses, so popups and other panels occlude it).
+	// Character and board screens: a CenterOnChild grid whose parent swipe bar is a UIScrollClick. Each child of
+	// the grid is one card. The swipe bar itself is not a candidate.
+	private static void CollectCards(List<Candidate> result, HashSet<GameObject> seen, HashSet<UIScrollClick> swipeBars)
+	{
+		CenterOnChild[] grids = FindObjectsOfType<CenterOnChild>();
+		if (grids.Length == 0)
+		{
+			return;
+		}
+		UIScrollClick[] swipes = FindObjectsOfType<UIScrollClick>();
+		for (int g = 0; g < grids.Length; g++)
+		{
+			CenterOnChild grid = grids[g];
+			if (!grid.enabled || !grid.gameObject.activeInHierarchy)
+			{
+				continue;
+			}
+			UIScrollView scrollView = NGUITools.FindInParents<UIScrollView>(grid.gameObject);
+			if (scrollView == null || scrollView.panel == null)
+			{
+				continue;
+			}
+			UIScrollClick swipe = FindSwipeBarFor(grid.transform.root, swipes);
+			if (swipe == null)
+			{
+				continue;
+			}
+			swipeBars.Add(swipe);
+			GameObject scrollTarget = SwipeBarTarget(swipe);
+			if (scrollTarget == null)
+			{
+				continue;
+			}
+			Transform t = grid.transform;
+			for (int i = 0; i < t.childCount; i++)
+			{
+				Transform card = t.GetChild(i);
+				if (!card.gameObject.activeInHierarchy || !seen.Add(card.gameObject))
+				{
+					continue;
+				}
+				Candidate candidate;
+				if (TryMakeCardCandidate(card, out candidate))
+				{
+					candidate.scrollTarget = scrollTarget;
+					result.Add(candidate);
+				}
+			}
+		}
+	}
+
+	private static UIScrollClick FindSwipeBarFor(Transform root, UIScrollClick[] swipes)
+	{
+		for (int i = 0; i < swipes.Length; i++)
+		{
+			UIScrollClick swipe = swipes[i];
+			if (swipe != null && swipe.enabled && swipe.gameObject.activeInHierarchy && swipe.transform.root == root)
+			{
+				return swipe;
+			}
+		}
+		return null;
+	}
+
+	// UIScrollClick sends ScrollClicked(pos) to its private 'target'. The navigator sends the same message.
+	private static GameObject SwipeBarTarget(UIScrollClick swipe)
+	{
+		if (_swipeTargetField == null)
+		{
+			_swipeTargetField = typeof(UIScrollClick).GetField("target", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+		}
+		return _swipeTargetField != null ? _swipeTargetField.GetValue(swipe) as GameObject : null;
+	}
+
+	// A card's rectangle is one grid cell wide and as tall as the scroll panel's clip region. Cards outside the
+	// clip are still candidates: moving onto one centres it, the same as a swipe.
+	private static bool TryMakeCardCandidate(Transform card, out Candidate candidate)
+	{
+		candidate = default(Candidate);
+		if (card == null || card.parent == null || !card.gameObject.activeInHierarchy)
+		{
+			return false;
+		}
+		CenterOnChild grid = card.parent.GetComponent<CenterOnChild>();
+		if (grid == null || !grid.enabled)
+		{
+			return false;
+		}
+		UIScrollView scrollView = NGUITools.FindInParents<UIScrollView>(grid.gameObject);
+		if (scrollView == null || scrollView.panel == null)
+		{
+			return false;
+		}
+		UIPanel panel = scrollView.panel;
+		Vector3[] clip = panel.worldCorners;
+		float bottom = float.MaxValue;
+		float top = float.MinValue;
+		for (int i = 0; i < clip.Length; i++)
+		{
+			bottom = Mathf.Min(bottom, clip[i].y);
+			top = Mathf.Max(top, clip[i].y);
+		}
+		int layer = scrollView.gameObject.layer;
+		Camera camera = NGUITools.FindCameraForLayer(layer);
+		if (camera == null)
+		{
+			return false;
+		}
+		Vector3 p = card.position;
+		float halfWidth = CardHalfWidth(grid);
+		Vector3[] corners = new Vector3[]
+		{
+			new Vector3(p.x - halfWidth, bottom, p.z),
+			new Vector3(p.x + halfWidth, bottom, p.z),
+			new Vector3(p.x + halfWidth, top, p.z),
+			new Vector3(p.x - halfWidth, top, p.z)
+		};
+		Vector3 screen3 = camera.WorldToScreenPoint(new Vector3(p.x, (top + bottom) * 0.5f, p.z));
+		Vector2 screen = new Vector2(screen3.x, screen3.y);
+		candidate.go = card.gameObject;
+		candidate.widget = null;
+		candidate.root = RootOf(panel);
+		candidate.center = screen;
+		candidate.pressPoint = screen;
+		candidate.corners = corners;
+		candidate.cameraLayer = layer;
+		candidate.isCard = true;
+		candidate.card = card;
+		return true;
+	}
+
+	private static float CardHalfWidth(CenterOnChild grid)
+	{
+		UIGrid uiGrid = grid.GetComponent<UIGrid>();
+		float cell = (uiGrid != null) ? uiGrid.cellWidth : 200f;
+		return cell * 0.5f * Mathf.Abs(grid.transform.lossyScale.x);
+	}
+
+	// A candidate must be something UICamera would actually deliver a click to: active, enabled, not clipped by
+	// its panel, not faded out, not disabled, and reachable by the same hit test the mouse/touch path uses
+	// (so popups and other panels occlude it). The centre is tried first, then sample points across the area,
+	// so a large tap-anywhere target still counts when its middle is covered by something drawn on top.
 	private static bool TryMakeCandidate(GameObject go, out Candidate candidate)
 	{
 		candidate = default(Candidate);
@@ -316,26 +606,97 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		}
 		Vector3 screen3 = camera.WorldToScreenPoint(worldCenter);
 		Vector2 screen = new Vector2(screen3.x, screen3.y);
-		if (!IsHitAt(screen, go))
+		Vector2 hitPoint;
+		if (!FindHitPoint(go, screen, corners, camera, out hitPoint))
 		{
 			return false;
 		}
+		candidate.go = go;
+		candidate.widget = widget;
+		candidate.root = RootOf(panel);
+		candidate.center = screen;
+		candidate.pressPoint = hitPoint;
+		candidate.corners = corners;
+		candidate.cameraLayer = go.layer;
+		return true;
+	}
+
+	private static UIPanel RootOf(UIPanel panel)
+	{
 		UIPanel root = panel;
 		while (root != null && root.parentPanel != null)
 		{
 			root = root.parentPanel;
 		}
-		candidate.go = go;
-		candidate.widget = widget;
-		candidate.root = root;
-		candidate.center = screen;
-		candidate.corners = corners;
-		return true;
+		return root;
+	}
+
+	// Centre first; if that is covered, a 3x3 grid of points inside the screen-space bounds of the target.
+	private static bool FindHitPoint(GameObject go, Vector2 centre, Vector3[] corners, Camera camera, out Vector2 hitPoint)
+	{
+		if (IsHitAt(centre, go))
+		{
+			hitPoint = centre;
+			return true;
+		}
+		float minX = float.MaxValue;
+		float minY = float.MaxValue;
+		float maxX = float.MinValue;
+		float maxY = float.MinValue;
+		for (int i = 0; i < corners.Length; i++)
+		{
+			Vector3 s = camera.WorldToScreenPoint(corners[i]);
+			minX = Mathf.Min(minX, s.x);
+			minY = Mathf.Min(minY, s.y);
+			maxX = Mathf.Max(maxX, s.x);
+			maxY = Mathf.Max(maxY, s.y);
+		}
+		float[] fractions = new float[] { 0.15f, 0.5f, 0.85f };
+		for (int iy = 0; iy < fractions.Length; iy++)
+		{
+			for (int ix = 0; ix < fractions.Length; ix++)
+			{
+				if (ix == 1 && iy == 1)
+				{
+					continue;
+				}
+				Vector2 p = new Vector2(Mathf.Lerp(minX, maxX, fractions[ix]), Mathf.Lerp(minY, maxY, fractions[iy]));
+				if (IsHitAt(p, go))
+				{
+					hitPoint = p;
+					return true;
+				}
+			}
+		}
+		hitPoint = centre;
+		return false;
+	}
+
+	private static bool ContainsScreenPoint(Vector3[] corners, int layer, Vector2 point)
+	{
+		Camera camera = NGUITools.FindCameraForLayer(layer);
+		if (camera == null || corners == null || corners.Length == 0)
+		{
+			return false;
+		}
+		float minX = float.MaxValue;
+		float minY = float.MaxValue;
+		float maxX = float.MinValue;
+		float maxY = float.MinValue;
+		for (int i = 0; i < corners.Length; i++)
+		{
+			Vector3 s = camera.WorldToScreenPoint(corners[i]);
+			minX = Mathf.Min(minX, s.x);
+			minY = Mathf.Min(minY, s.y);
+			maxX = Mathf.Max(maxX, s.x);
+			maxY = Mathf.Max(maxY, s.y);
+		}
+		return point.x >= minX && point.x <= maxX && point.y >= minY && point.y <= maxY;
 	}
 
 	// Uses UICamera's own raycast so that the keyboard highlight and the click path agree on what is on top.
 	// UICamera keeps some static state that the raycast writes; it is saved and restored here.
-	private static bool IsHitAt(Vector2 screen, GameObject go)
+	private static GameObject RaycastAt(Vector2 screen)
 	{
 		Camera savedCamera = UICamera.currentCamera;
 		RaycastHit savedHit = UICamera.lastHit;
@@ -350,7 +711,24 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		UICamera.lastHit = savedHit;
 		UICamera.lastWorldPosition = savedWorld;
 		UICamera.lastTouchPosition = savedPosition;
+		return hit;
+	}
+
+	private static bool IsHitAt(Vector2 screen, GameObject go)
+	{
+		GameObject hit = RaycastAt(screen);
 		return hit != null && (hit == go || hit.transform.IsChildOf(go.transform));
+	}
+
+	private static int DepthInHierarchy(Transform t)
+	{
+		int depth = 0;
+		while (t != null)
+		{
+			depth++;
+			t = t.parent;
+		}
+		return depth;
 	}
 
 	private static bool TryGetWorldBounds(GameObject go, out Bounds bounds)
@@ -409,17 +787,28 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return result;
 	}
 
-	// UIScrollClick and similar handlers read UICamera.currentTouch, which is null outside UICamera's update,
-	// so a temporary touch at the candidate's centre is installed for the duration of the notification.
-	private static void Press(GameObject go, Vector2 screen)
+	// Press path shared by Enter/Space/gamepad and the mouse workaround. Cards send ScrollClicked(pos) to the
+	// screen that owns the swipe bar, which is what a tap does. Other candidates get OnPress, OnPress(release)
+	// and OnClick, with a temporary touch at 'screen' for handlers that read UICamera.currentTouch.
+	private void Press(Candidate c, Vector2 screen)
 	{
+		_lastPressFrame = Time.frameCount;
+		if (c.scrollTarget != null)
+		{
+			c.scrollTarget.SendMessage("ScrollClicked", screen, SendMessageOptions.DontRequireReceiver);
+			return;
+		}
+		if (c.go == null)
+		{
+			return;
+		}
 		UICamera.MouseOrTouch previous = UICamera.currentTouch;
 		_probe.pos = screen;
-		_probe.current = go;
+		_probe.current = c.go;
 		UICamera.currentTouch = _probe;
-		UICamera.Notify(go, "OnPress", true);
-		UICamera.Notify(go, "OnPress", false);
-		UICamera.Notify(go, "OnClick", null);
+		UICamera.Notify(c.go, "OnPress", true);
+		UICamera.Notify(c.go, "OnPress", false);
+		UICamera.Notify(c.go, "OnClick", null);
 		UICamera.currentTouch = previous;
 		_probe.current = null;
 	}
@@ -495,20 +884,65 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return a.center.x.CompareTo(b.center.x);
 	}
 
+	// Moves the highlight. For a card, also centres it the way a swipe would, without pressing it.
+	private void FocusCandidate(Candidate candidate, bool centreCard)
+	{
+		SetFocus(candidate);
+		if (centreCard && candidate.isCard && candidate.card != null && candidate.card.parent != null)
+		{
+			CenterOnChild grid = candidate.card.parent.GetComponent<CenterOnChild>();
+			if (grid != null)
+			{
+				grid.CenterOnTransform(candidate.card);
+			}
+		}
+	}
+
 	private void SetFocus(Candidate candidate)
 	{
-		_focused = candidate.go;
-		_focusedCorners = candidate.corners;
-		_focusedCenter = candidate.center;
+		_focus = candidate;
+		_hasFocus = true;
 		int rootId = (candidate.root != null) ? candidate.root.GetInstanceID() : 0;
 		_rememberedFocus[rootId] = candidate.go;
 	}
 
 	private void ClearFocus()
 	{
-		_focused = null;
-		_focusedCorners = null;
-		_focusedCenter = Vector2.zero;
+		_focus = default(Candidate);
+		_hasFocus = false;
+	}
+
+	// Keeps the highlight on its candidate. Cards are re-measured every frame because the grid is still
+	// springing into place; other candidates are re-checked every LAYER_RECHECK_INTERVAL.
+	private void RefreshFocus()
+	{
+		Candidate refreshed;
+		if (_focus.isCard)
+		{
+			if (TryMakeCardCandidate(_focus.card, out refreshed))
+			{
+				refreshed.scrollTarget = _focus.scrollTarget;
+				_focus = refreshed;
+			}
+			else
+			{
+				ClearFocus();
+			}
+			return;
+		}
+		if (Time.unscaledTime < _nextLayerCheck)
+		{
+			return;
+		}
+		_nextLayerCheck = Time.unscaledTime + LAYER_RECHECK_INTERVAL;
+		if (TryMakeCandidate(_focus.go, out refreshed))
+		{
+			_focus = refreshed;
+		}
+		else
+		{
+			ClearFocus();
+		}
 	}
 
 	private Texture2D GetHighlightTexture(int width, int height)
