@@ -23,6 +23,13 @@ namespace SYBO.Subway.Cameras
 
 		private bool _fovGipping;
 
+		// Last designed FOV passed to GetRunFOV, re-applied after a screen rotation.
+		private float _lastDesignedFOV = -1f;
+
+		private float _fovReapplyUntil = -1f;
+
+		private const float FOVReapplySeconds = 2f;
+
 		private static CharacterCamera instance;
 
 		public Camera Camera
@@ -61,6 +68,26 @@ namespace SYBO.Subway.Cameras
 				Speed = 0f;
 			}
 			_lastZ = Position.z;
+			// After a rotation, keep the FOV at the current orientation's value for a short
+			// time, so a state transition still running from before the rotation cannot leave a stale FOV.
+			if (_lastDesignedFOV > 0f && Time.realtimeSinceStartup < _fovReapplyUntil)
+			{
+				_camera.fieldOfView = GetRunFOV(_lastDesignedFOV);
+			}
+		}
+
+		// Called by RootScaler when Screen.width/height change (rotation).
+		public void RefreshForScreenChange()
+		{
+			if (_camera == null)
+			{
+				return;
+			}
+			_fovReapplyUntil = Time.realtimeSinceStartup + FOVReapplySeconds;
+			if (_lastDesignedFOV > 0f)
+			{
+				_camera.fieldOfView = GetRunFOV(_lastDesignedFOV);
+			}
 		}
 
 		protected void OnDrawGizmos()
@@ -74,6 +101,7 @@ namespace SYBO.Subway.Cameras
 		// Landscape: the designed value is used directly as the vertical FOV (PC-style wide view).
 		public float GetRunFOV(float designedFOV)
 		{
+			_lastDesignedFOV = designedFOV;
 			if (Screen.width > Screen.height)
 			{
 				return designedFOV;
