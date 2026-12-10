@@ -30,6 +30,9 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		public Transform card;
 
 		public GameObject scrollTarget;
+
+		// Large target pressed through its label: the mouse must be inside 'corners', not anywhere on the collider.
+		public bool textBound;
 	}
 
 	private const float HIGHLIGHT_MARGIN = 8f;
@@ -45,6 +48,9 @@ public class KeyboardMenuNavigator : MonoBehaviour
 	private const float LAYER_RECHECK_INTERVAL = 0.25f;
 
 	private const int HIGHLIGHT_CACHE_LIMIT = 48;
+
+	// A target whose screen area is larger than this share of the screen is a tap-anywhere area, not a button.
+	private const float LARGE_TARGET_FRACTION = 0.4f;
 
 	// Mouse wheel and PageUp/PageDown notches. UIScrollView.Scroll multiplies each notch by scrollWheelFactor.
 	private const float PAGE_SCROLL_NOTCHES = 4f;
@@ -79,6 +85,11 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 	private int _lastPressFrame = -1;
 
+	// Mouse press held from button down until release. The target is fixed for the whole hold.
+	private bool _mouseHeld;
+
+	private Candidate _mouseCandidate;
+
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
 	private static void Bootstrap()
 	{
@@ -93,7 +104,12 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 	private void Update()
 	{
-		if (!MenuKeysAllowed())
+		bool allowed = MenuKeysAllowed();
+		if (_mouseHeld)
+		{
+			UpdateMouseHold(allowed);
+		}
+		if (!allowed)
 		{
 			ClearFocus();
 			_highlightVisible = false;
@@ -111,7 +127,12 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		}
 		if (mouseDown)
 		{
-			HandleMouseClick();
+			HandleMouseDown();
+		}
+		// Button pressed and released within one frame: UpdateMouseHold has not seen the hold yet.
+		if (_mouseHeld && Input.GetMouseButtonUp(0))
+		{
+			ReleaseMouse(true);
 		}
 		HandleScrollInput(touching);
 		Vector2 direction = ReadDirection();
@@ -235,10 +256,11 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0);
 	}
 
-	// Mouse left-click workaround. UICamera's mouse path does not reliably press on Android, so the navigator
-	// does it: the candidate under the cursor gets focus and is pressed with the same path as Enter.
+	// Mouse button down. UICamera's mouse path does not reliably press on Android, so the navigator does it: the
+	// candidate under the cursor gets focus and receives OnPress(true). The press is held until the button comes up
+	// (UpdateMouseHold / ReleaseMouse), so press-and-hold buttons keep working. Cards keep the tap behaviour.
 	// Touch is never handled here (the caller skips it), and nothing happens when no candidate is under the cursor.
-	private void HandleMouseClick()
+	private void HandleMouseDown()
 	{
 		if (_lastPressFrame == Time.frameCount)
 		{
@@ -252,7 +274,7 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		for (int i = 0; i < _layer.Count; i++)
 		{
 			Candidate c = _layer[i];
-			bool hit = c.isCard ? ContainsScreenPoint(c.corners, c.cameraLayer, mouse) : IsHitAt(mouse, c.go);
+			bool hit = c.isCard ? ContainsScreenPoint(c.corners, c.cameraLayer, mouse) : IsPointOnCandidate(c, mouse);
 			if (!hit)
 			{
 				continue;
@@ -272,7 +294,64 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		}
 		FocusCandidate(best, false);
 		_highlightVisible = false;
-		Press(best, mouse);
+		if (best.isCard)
+		{
+			Press(best, mouse);
+			return;
+		}
+		_lastPressFrame = Time.frameCount;
+		_mouseCandidate = best;
+		_mouseHeld = true;
+		SendPressState(best.go, mouse, true, false);
+	}
+
+	// While the button is held the press stays on its target. A release ends it with OnClick only if the cursor is
+	// still over that target. A destroyed or disabled target, or a menu that closed, ends the hold without a click.
+	private void UpdateMouseHold(bool allowed)
+	{
+		if (Input.GetMouseButtonUp(0))
+		{
+			ReleaseMouse(allowed);
+			return;
+		}
+		bool targetValid = _mouseCandidate.go != null && _mouseCandidate.go.activeInHierarchy;
+		if (!allowed || !targetValid || !Input.GetMouseButton(0))
+		{
+			ReleaseMouse(false);
+		}
+	}
+
+	private void ReleaseMouse(bool allowClick)
+	{
+		Candidate held = _mouseCandidate;
+		GameObject target = held.go;
+		_mouseHeld = false;
+		_mouseCandidate = default(Candidate);
+		if (target == null || !target.activeInHierarchy)
+		{
+			return;
+		}
+		Vector2 mouse = Input.mousePosition;
+		bool click = allowClick && IsPointOnCandidate(held, mouse);
+		SendPressState(target, mouse, false, click);
+	}
+
+	// Mouse form of the press sequence. OnPress(true) on button down, OnPress(false) on release, and OnClick only
+	// when the release is over the same target. A temporary touch at 'screen' is set for handlers that read
+	// UICamera.currentTouch.
+	private void SendPressState(GameObject go, Vector2 screen, bool pressed, bool click)
+	{
+		UICamera.MouseOrTouch previous = UICamera.currentTouch;
+		_probe.pos = screen;
+		_probe.current = go;
+		UICamera.currentTouch = _probe;
+		UICamera.Notify(go, "OnPress", pressed);
+		if (click)
+		{
+			UICamera.Notify(go, "OnClick", null);
+		}
+		UICamera.currentTouch = previous;
+		_probe.current = null;
 	}
 
 	// Mouse wheel scrolls the UIScrollView under the cursor. PageUp/PageDown scroll the focused or first
@@ -604,6 +683,10 @@ public class KeyboardMenuNavigator : MonoBehaviour
 			}
 			corners = BoundsCorners(bounds);
 		}
+		if (IsLargeTarget(corners, camera))
+		{
+			return TryMakeLabelCandidate(go, widget, panel, camera, out candidate);
+		}
 		Vector3 screen3 = camera.WorldToScreenPoint(worldCenter);
 		Vector2 screen = new Vector2(screen3.x, screen3.y);
 		Vector2 hitPoint;
@@ -619,6 +702,151 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		candidate.corners = corners;
 		candidate.cameraLayer = go.layer;
 		return true;
+	}
+
+	// Screen-space bounding box of the corners covers more than LARGE_TARGET_FRACTION of the screen.
+	private static bool IsLargeTarget(Vector3[] corners, Camera camera)
+	{
+		float minX = float.MaxValue;
+		float minY = float.MaxValue;
+		float maxX = float.MinValue;
+		float maxY = float.MinValue;
+		for (int i = 0; i < corners.Length; i++)
+		{
+			Vector3 s = camera.WorldToScreenPoint(corners[i]);
+			minX = Mathf.Min(minX, s.x);
+			minY = Mathf.Min(minY, s.y);
+			maxX = Mathf.Max(maxX, s.x);
+			maxY = Mathf.Max(maxY, s.y);
+		}
+		float area = (maxX - minX) * (maxY - minY);
+		return area > LARGE_TARGET_FRACTION * Screen.width * Screen.height;
+	}
+
+	// A large target (a collider or big sprite that covers the screen, e.g. 'Tap to begin') is highlighted and pressed
+	// on its own text: the printed text rectangle, with the press point at its centre. A large target with no label of
+	// its own is skipped, so the whole screen is never highlighted.
+	private static bool TryMakeLabelCandidate(GameObject go, UIWidget widget, UIPanel panel, Camera camera, out Candidate candidate)
+	{
+		candidate = default(Candidate);
+		UILabel label = FindOwnLabel(go);
+		if (label == null)
+		{
+			return false;
+		}
+		Vector3[] corners = TextCorners(label);
+		Vector3 worldCentre = (corners[0] + corners[2]) * 0.5f;
+		if (panel != null && !panel.IsVisible(worldCentre))
+		{
+			return false;
+		}
+		Vector3 screen3 = camera.WorldToScreenPoint(worldCentre);
+		Vector2 screen = new Vector2(screen3.x, screen3.y);
+		Vector2 hitPoint;
+		if (!FindHitPoint(go, screen, corners, camera, out hitPoint))
+		{
+			return false;
+		}
+		candidate.go = go;
+		candidate.widget = widget;
+		candidate.root = RootOf(panel);
+		candidate.center = screen;
+		candidate.pressPoint = hitPoint;
+		candidate.corners = corners;
+		candidate.cameraLayer = go.layer;
+		candidate.textBound = true;
+		return true;
+	}
+
+	// Mouse test for a candidate: the cursor must be over the candidate's own area (its text, for a text-bound target)
+	// and UICamera's raycast must land on it, so an overlapping or covering object does not take the press.
+	private static bool IsPointOnCandidate(Candidate c, Vector2 screen)
+	{
+		if (c.textBound && !ContainsScreenPoint(c.corners, c.cameraLayer, screen))
+		{
+			return false;
+		}
+		return IsHitAt(screen, c.go);
+	}
+
+	// The label a large target owns: a visible, non-empty UILabel on the target or below it, with no other clickable
+	// object between them (so a label that belongs to a nested button is not used for the big area). The largest wins.
+	private static UILabel FindOwnLabel(GameObject go)
+	{
+		UILabel[] labels = go.GetComponentsInChildren<UILabel>(false);
+		UILabel best = null;
+		float bestArea = 0f;
+		for (int i = 0; i < labels.Length; i++)
+		{
+			UILabel label = labels[i];
+			if (!label.enabled || label.finalAlpha < 0.01f || string.IsNullOrEmpty(label.text) || !IsOwnedBy(label.transform, go.transform))
+			{
+				continue;
+			}
+			Vector2 printed = label.printedSize;
+			float area = printed.x * printed.y;
+			if (area > bestArea)
+			{
+				bestArea = area;
+				best = label;
+			}
+		}
+		return best;
+	}
+
+	private static bool IsOwnedBy(Transform label, Transform owner)
+	{
+		for (Transform t = label; t != null && t != owner; t = t.parent)
+		{
+			MonoBehaviour[] behaviours = t.GetComponents<MonoBehaviour>();
+			for (int i = 0; i < behaviours.Length; i++)
+			{
+				if (behaviours[i].enabled && HasOnClick(behaviours[i].GetType()))
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	// The printed text rectangle inside the label's box. Its size is the printed size, placed by the alignment
+	// (horizontal) and the pivot (vertical, and horizontal for Automatic and Justified). Returned as world corners in
+	// the same order as UIWidget.worldCorners: bottom-left, top-left, top-right, bottom-right.
+	private static Vector3[] TextCorners(UILabel label)
+	{
+		Vector2 printed = label.printedSize;
+		Vector2 pivot = label.pivotOffset;
+		float horizontal;
+		switch (label.alignment)
+		{
+		case NGUIText.Alignment.Left:
+			horizontal = 0f;
+			break;
+		case NGUIText.Alignment.Right:
+			horizontal = 1f;
+			break;
+		case NGUIText.Alignment.Center:
+			horizontal = 0.5f;
+			break;
+		default:
+			horizontal = pivot.x;
+			break;
+		}
+		float boxLeft = -pivot.x * label.width;
+		float boxBottom = -pivot.y * label.height;
+		float x0 = boxLeft + (label.width - printed.x) * horizontal;
+		float y0 = boxBottom + (label.height - printed.y) * pivot.y;
+		float x1 = x0 + printed.x;
+		float y1 = y0 + printed.y;
+		Transform t = label.cachedTransform;
+		return new Vector3[]
+		{
+			t.TransformPoint(x0, y0, 0f),
+			t.TransformPoint(x0, y1, 0f),
+			t.TransformPoint(x1, y1, 0f),
+			t.TransformPoint(x1, y0, 0f)
+		};
 	}
 
 	private static UIPanel RootOf(UIPanel panel)
