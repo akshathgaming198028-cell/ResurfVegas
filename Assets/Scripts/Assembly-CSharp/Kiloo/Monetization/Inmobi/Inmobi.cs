@@ -1,0 +1,138 @@
+using System.Diagnostics;
+using Kiloo.Monetization.Inmobi.Internal;
+using UnityEngine;
+
+namespace Kiloo.Monetization.Inmobi
+{
+	public static class Inmobi
+	{
+		private static IInmobiPlatformBridge _platformBridge;
+
+		public static event InmobiCallback onCacheAd;
+
+		public static event InmobiCallback onFailToLoadAd;
+
+		public static event InmobiCallback onDismissAd;
+
+		public static event InmobiCallback willShowAd;
+
+		public static event InmobiCallback onCompleteIncentive;
+
+		private static void LogError(string msg, Object context = null)
+		{
+			SDebug.LogError("[Inmobi] " + msg, context);
+		}
+
+		private static void LogWarning(string msg, Object context = null)
+		{
+		}
+
+		[Conditional("INMOBI_LOGS")]
+		private static void Log(string msg, Object context = null)
+		{
+		}
+
+		private static void TriggerEvent(InmobiCallback evt, string data)
+		{
+			if (evt != null)
+			{
+				evt(data);
+			}
+		}
+
+		private static bool IsInitialized()
+		{
+			if (_platformBridge == null)
+			{
+				return false;
+			}
+			return true;
+		}
+
+		public static bool IsSupportedOnPlatform()
+		{
+			switch (Application.platform)
+			{
+			case RuntimePlatform.OSXEditor:
+			case RuntimePlatform.WindowsEditor:
+			case RuntimePlatform.IPhonePlayer:
+			case RuntimePlatform.Android:
+				return true;
+			default:
+				return false;
+			}
+		}
+
+		public static void Initialize(string appId)
+		{
+			if (IsInitialized())
+			{
+				return;
+			}
+			switch (Application.platform)
+			{
+			case RuntimePlatform.IPhonePlayer:
+				_platformBridge = InmobiIOS.CreatePlugin();
+				break;
+			case RuntimePlatform.Android:
+				_platformBridge = InmobiAndroid.CreatePlugin();
+				break;
+			default:
+				LogError("There's no platform bridge for the current platform.");
+				return;
+			case RuntimePlatform.OSXEditor:
+			case RuntimePlatform.WindowsEditor:
+				break;
+			}
+			if (_platformBridge != null)
+			{
+				_platformBridge.didCacheAd += (string obj) =>
+				{
+					TriggerEvent(onCacheAd, obj);
+				};
+				_platformBridge.didDismissAd += (string obj) =>
+				{
+					TriggerEvent(onDismissAd, obj);
+				};
+				_platformBridge.didFailToLoadAd += (string obj) =>
+				{
+					TriggerEvent(onFailToLoadAd, obj);
+				};
+				_platformBridge.willShowAd += (string obj) =>
+				{
+					TriggerEvent(willShowAd, obj);
+				};
+				_platformBridge.didCompleteIncentive += (string obj) =>
+				{
+					TriggerEvent(onCompleteIncentive, obj);
+				};
+				_platformBridge.Init(appId);
+			}
+		}
+
+		public static void CacheAd(string key, string appId = "")
+		{
+			if (IsInitialized())
+			{
+				_platformBridge.CacheAd(key, appId);
+			}
+		}
+
+		public static void ShowAd(string key, string appId = "")
+		{
+			if (IsInitialized())
+			{
+				_platformBridge.ShowAd(key, appId);
+			}
+		}
+
+		public static bool HasCachedAd(string key, string appId = "")
+		{
+			if (!IsInitialized())
+			{
+				return false;
+			}
+			return _platformBridge.HasCachedAd(key, appId);
+		}
+	}
+}

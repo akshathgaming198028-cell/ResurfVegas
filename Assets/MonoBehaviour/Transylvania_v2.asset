@@ -1,0 +1,464 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c18d6bfabdd5ca03025b22e21e4a00c, type: 3}
+  m_Name: Transylvania_v2
+  m_EditorClassIdentifier:
+  _monumentPrefabs:
+  - {fileID: 11461526, guid: a8105aa901fc53f408ba5355c3c72115, type: 2}
+  - {fileID: 11461526, guid: 7472aceec71e6c649920578e0a603397, type: 2}
+  _backgroundPrefabs:
+  - {fileID: 11461526, guid: 0c3dad65f78e3cb4cae60608b1239786, type: 2}
+  - {fileID: 11461526, guid: dc017add133dbcd48abefc2998cc16bd, type: 2}
+  - {fileID: 11461526, guid: 0c3dad65f78e3cb4cae60608b1239786, type: 2}
+  - {fileID: 11461526, guid: dc017add133dbcd48abefc2998cc16bd, type: 2}
+  - {fileID: 11461526, guid: 09ff4e71153802b4db2461b075ec265e, type: 2}
+  _fogColor: {r: 0.27897924, g: 0.63235295, b: 0.57655704, a: 0}
+  _fogGradientTop: {r: 0, g: 0.16862746, b: 0.07450981, a: 0}
+  _fogGradientBottom: {r: 0.007843138, g: 0.92156863, b: 0.7607843, a: 0}
+  _fogSilhouetteColor: {r: 0.08627451, g: 0.38431373, b: 0.3254902, a: 0}
+  _fogGradientOffset: 0.3
+  _glowGoldColor: {r: 0.43137255, g: 0.2811732, b: 0, a: 0}
+  _glowGold: {fileID: 2100000, guid: f8100d3f7dd60bd448886b77a7911ac7, type: 2}
+  _glowGoldFalloff: 200
+  _environmentModels:
+  - {fileID: 147589, guid: f9fbec9be4dc2bd4499cc0a335015d77, type: 2}
+  - {fileID: 147589, guid: ed80cb672cba407418eb5d36f433422f, type: 2}
+  _characterModels:
+  - {fileID: 147589, guid: 7db692e592cd6264b86aa6ddbfc3b537, type: 2}
+  - {fileID: 147589, guid: cde87d6ad443c234c9e73ce1b23e7c48, type: 2}
+  _dynamicChangingMaterials:
+  - {fileID: 2100000, guid: 229773701eaf7c14796bb48aa00ee8fc, type: 2}
+  - {fileID: 2100000, guid: d9ce0e0291f44ff4fb28fa6f94362527, type: 2}
+  _materialReplacementTextures:
+  - material: {fileID: 2100000, guid: af42a2ba770de5e4bb68e6608aea946d, type: 2}
+    texture: {fileID: 2800000, guid: 1620b9080ca84664380ed5d4b74d0ba8, type: 3}
+  - material: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+    texture: {fileID: 2800000, guid: e2bbcd8447971914b8cd042a445c3d60, type: 3}
+  - material: {fileID: 2100000, guid: 5207888a7274668468e578dd79d5283c, type: 2}
+    texture: {fileID: 2800000, guid: 222a7bd8d5113d341963a9e7411c32d4, type: 3}
+  - material: {fileID: 2100000, guid: 229773701eaf7c14796bb48aa00ee8fc, type: 2}
+    texture: {fileID: 2800000, guid: 7b70a333557c48249a95674bdeb8b156, type: 3}
+  - material: {fileID: 2100000, guid: f451dbbf55982174ab1669bc12a1bc17, type: 2}
+    texture: {fileID: 2800000, guid: 98202698ad36d3640ab5321a755f78b3, type: 3}
+  - material: {fileID: 2100000, guid: c7026b04331c34944a61b3c9f8e770f6, type: 2}
+    texture: {fileID: 2800000, guid: 7b70a333557c48249a95674bdeb8b156, type: 3}
+  - material: {fileID: 2100000, guid: 5a021d5b8ae6fd449bdf4906c0d1b994, type: 2}
+    texture: {fileID: 2800000, guid: 7b70a333557c48249a95674bdeb8b156, type: 3}
+  - material: {fileID: 2100000, guid: f26e44746dff58d4db4dd16de6f6df85, type: 2}
+    texture: {fileID: 2800000, guid: 7b70a333557c48249a95674bdeb8b156, type: 3}
+  - material: {fileID: 2100000, guid: d9ce0e0291f44ff4fb28fa6f94362527, type: 2}
+    texture: {fileID: 2800000, guid: 98202698ad36d3640ab5321a755f78b3, type: 3}
+  _devicePerformanceRelativeMaterials:
+  - highPerformance: {fileID: 2100000, guid: 7ed514783d4f15f4dab4b7b72f9cf60d, type: 2}
+    mediumPerformance: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+    lowPerformance: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+  - highPerformance: {fileID: 2100000, guid: 856fccfc7a02a004589a8cd197248469, type: 2}
+    mediumPerformance: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+    lowPerformance: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+  - highPerformance: {fileID: 2100000, guid: 087290cc645e13d4fab53cc02f08713f, type: 2}
+    mediumPerformance: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+    lowPerformance: {fileID: 2100000, guid: f9318f57c785d7445bd7a18e2c356fe4, type: 2}
+  - highPerformance: {fileID: 2100000, guid: 6137a3944c3b51648946948668b2e862, type: 2}
+    mediumPerformance: {fileID: 2100000, guid: 92ae306a30886804cb47203ec1ecd785, type: 2}
+    lowPerformance: {fileID: 2100000, guid: 92ae306a30886804cb47203ec1ecd785, type: 2}
+  - highPerformance: {fileID: 2100000, guid: b6fbe68be977e4f4797205c92ffd9fd7, type: 2}
+    mediumPerformance: {fileID: 2100000, guid: 92ae306a30886804cb47203ec1ecd785, type: 2}
+    lowPerformance: {fileID: 2100000, guid: 92ae306a30886804cb47203ec1ecd785, type: 2}
+  - highPerformance: {fileID: 2100000, guid: b03013544fae23f47846b9bb2094a9b3, type: 2}
+    mediumPerformance: {fileID: 2100000, guid: 92ae306a30886804cb47203ec1ecd785, type: 2}
+    lowPerformance: {fileID: 2100000, guid: 92ae306a30886804cb47203ec1ecd785, type: 2}
+  _prefabMappingsGeneric:
+  - name: Fillers
+    prefabMappings:
+    - genericPrefab: {fileID: 147589, guid: 80d98692c0864a144a1d23fa9e7ac9d4, type: 2}
+      themePrefab: {fileID: 147589, guid: 0172595e2d3fe8d4089dae24091c6cb8, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 778fb3393ad6337429de27f779c13167, type: 2}
+      themePrefab: {fileID: 147589, guid: 3130f8705fe6b6d46ac49c10c2bbfe70, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 17a70292c4ef07c43a01ebaea15440ec, type: 2}
+      themePrefab: {fileID: 147589, guid: 2624223b4d2fba64fb00e903972c4391, type: 2}
+    - genericPrefab: {fileID: 147589, guid: e7d4979660613a945bc48ffebc73b161, type: 2}
+      themePrefab: {fileID: 147589, guid: ba88314a8e14634439287cec2ee6dd5c, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ec302cb7ac6b1ac45bd7e911cf027211, type: 2}
+      themePrefab: {fileID: 147589, guid: 5a0dce7f062dbf240821e90c762e4ceb, type: 2}
+    - genericPrefab: {fileID: 147589, guid: fe42df5654f4a4947a6202acd36e2186, type: 2}
+      themePrefab: {fileID: 147589, guid: 726085b848975b84480af45708b6a230, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 330484f59933c104492d4d5358121dec, type: 2}
+      themePrefab: {fileID: 147589, guid: f1ac37c1691060b42a82edd8710b792f, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ca1d4d04a93d1ca498ae71d2ba4b2e46, type: 2}
+      themePrefab: {fileID: 147589, guid: 4aeabcc2737b0e54b896b363988f832e, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 449d8df16a74ca745bbdd8cdded1f4e1, type: 2}
+      themePrefab: {fileID: 147589, guid: 4ec41345689404f42a8e41fc7ee70468, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 589696cc58df5da4faad40aac0ff57fc, type: 2}
+      themePrefab: {fileID: 147589, guid: 3f0911a0914b8d441a4a9022c1d6e168, type: 2}
+    - genericPrefab: {fileID: 147589, guid: e678ac22769ce2d44b1342298bc4545f, type: 2}
+      themePrefab: {fileID: 147589, guid: 0139457c9fa949f4083a6c69930b718e, type: 2}
+    - genericPrefab: {fileID: 147589, guid: a9533e4f71098e4418a37b29757dc62a, type: 2}
+      themePrefab: {fileID: 147589, guid: 6684275b01ac2f24b8303bf65a810e16, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 10b86b1c5bced5c4f838a6f059089973, type: 2}
+      themePrefab: {fileID: 147589, guid: 584f356e143131c48a94b767bcde2369, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ccbc639f8d3e7dd46a61bd522d691e6b, type: 2}
+      themePrefab: {fileID: 147589, guid: a3ac99f119b262245b138f49c8b99372, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 9a641519336b52b4390227548795f278, type: 2}
+      themePrefab: {fileID: 147589, guid: 916c97e162294dd40840e031bf7e57f9, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 0d2e40474e5ccb14ab5e6a0cd07b12a9, type: 2}
+      themePrefab: {fileID: 147589, guid: c68e76d6ab2d4c046a454e6a2a6be261, type: 2}
+  - name: Props
+    prefabMappings:
+    - genericPrefab: {fileID: 147589, guid: 34e68eaf145b8ef4890bededb49570f3, type: 2}
+      themePrefab: {fileID: 147589, guid: bede5ad6ba0293b41a10d2c448b1e678, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 2b933a1c55c75b34a873aae694e23e11, type: 2}
+      themePrefab: {fileID: 147589, guid: f6d88782d20a7ab4ab4f1dd43c13b8bc, type: 2}
+    - genericPrefab: {fileID: 147589, guid: baeaabec7507eff4fab1e689fe7aaccc, type: 2}
+      themePrefab: {fileID: 147589, guid: 62fe7a31dde612e4c914bf70bd08b58d, type: 2}
+    - genericPrefab: {fileID: 147589, guid: d101518e659e2784ca405c01f466858f, type: 2}
+      themePrefab: {fileID: 147589, guid: 9c8660ccf88d69c4f9b34a1b651a4257, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 6f9e8eb33ee699c40929169695e43a1b, type: 2}
+      themePrefab: {fileID: 147589, guid: 6a296d4cfcedd76409f04bc719644323, type: 2}
+    - genericPrefab: {fileID: 147589, guid: e8149a05359d00c4e9d4205a9eefd18b, type: 2}
+      themePrefab: {fileID: 147589, guid: cd1533ba18df43443863c8c9a792dec2, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 8e10fd5d2a5ebf640a01c0679ecdd8e2, type: 2}
+      themePrefab: {fileID: 147589, guid: 60958d9fa221b8445840a3f82cb71816, type: 2}
+    - genericPrefab: {fileID: 147589, guid: d0a2594cc51b7944284f400d82160603, type: 2}
+      themePrefab: {fileID: 147589, guid: 44fdbbe484986324e8bdeabbbca53c21, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 0ba209bdb73bc6740b102aa91b4b7d45, type: 2}
+      themePrefab: {fileID: 147589, guid: 497fcdff803668448839e7114fa46912, type: 2}
+    - genericPrefab: {fileID: 147589, guid: f07a90001bf3f0b4aa0ec41f6e60dfa6, type: 2}
+      themePrefab: {fileID: 147589, guid: 8bb91c6968278a44195e91b54617ebb6, type: 2}
+    - genericPrefab: {fileID: 147589, guid: f5d775147514a094a8d38f7f9b5240b7, type: 2}
+      themePrefab: {fileID: 147589, guid: fd32cf7ea93c7df4c8a507e697f32412, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 5582c6970a722c0459de32d52e831df7, type: 2}
+      themePrefab: {fileID: 147589, guid: 702313cee42380c418c747aa747d987c, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 6cc451d89514abb4cbf56bc0f2605a08, type: 2}
+      themePrefab: {fileID: 147589, guid: 846fc13a4be3b4f4f9f59d173ff350bc, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 221b7ff57b487b346bf3e4fcd90ee9e8, type: 2}
+      themePrefab: {fileID: 147589, guid: 4167775833dea5d47845221931eba596, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 3ebcdfe9715f70548806bbba265864ed, type: 2}
+      themePrefab: {fileID: 147589, guid: cfc0f31fb8875ad4798a4edaa37d5922, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ccd01213ba316ba48823ce98a418f0ed, type: 2}
+      themePrefab: {fileID: 147589, guid: 952f262a5a0cbed458234c6bd1df279e, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ada3568eaede89847bb71d8e55909174, type: 2}
+      themePrefab: {fileID: 147589, guid: 206c0bf13b482bd428b50cbbdce5dd42, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 35f2e8b0e8f90c246b73e78383cce6e4, type: 2}
+      themePrefab: {fileID: 147589, guid: 6f0a0e5b45072494ca8dd92cac18073a, type: 2}
+    - genericPrefab: {fileID: 147589, guid: f0093933e0860bd4098ce1086660a6c4, type: 2}
+      themePrefab: {fileID: 147589, guid: 4a37e78abc0000248806cd854227383c, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 39881101602a20f4790bffcdd4f0277d, type: 2}
+      themePrefab: {fileID: 147589, guid: 49513c6c604711d469e26d167fdd9f74, type: 2}
+    - genericPrefab: {fileID: 147589, guid: c3ea9c0c750a1fd4c99952976e4a8a93, type: 2}
+      themePrefab: {fileID: 147589, guid: e53d9a9e21e00a0448485cc438bba031, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 2e83ed29d80ec30438934bd4a30f0116, type: 2}
+      themePrefab: {fileID: 147589, guid: 0ee04687d4dccaf4e8f225a0ca1b0561, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 20afbf4de662ff84cbbfd1a959cd7ccd, type: 2}
+      themePrefab: {fileID: 147589, guid: daa137a2c3077c44a9cad771069f6f1c, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 4ff51cbdf76c8a545b17f6af575a2e7b, type: 2}
+      themePrefab: {fileID: 147589, guid: d84a6615c4ce3df43bc4d0741618f5ac, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 576b1fe60b07a95419753077085573bf, type: 2}
+      themePrefab: {fileID: 147589, guid: 680b158908fa8cd4e8a56cafdb3ebaa9, type: 2}
+    - genericPrefab: {fileID: 147589, guid: d30e71f0e80cf6b49a36e070351624f1, type: 2}
+      themePrefab: {fileID: 147589, guid: 98284821eb39f1f4391f881f880bf09d, type: 2}
+    - genericPrefab: {fileID: 147589, guid: e50b2f91f65787345a5d9bbcb0ef167c, type: 2}
+      themePrefab: {fileID: 147589, guid: dfc114632351ccf47a3d95d435467696, type: 2}
+    - genericPrefab: {fileID: 147589, guid: a8e4e790f70911044b41b5250ea72cb0, type: 2}
+      themePrefab: {fileID: 147589, guid: 2cbd66455762002418e20259fdcb679e, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 2e6865314d302994b885c521a3acebd8, type: 2}
+      themePrefab: {fileID: 147589, guid: d4df8e7382e422c449dc51b86ee3d783, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 377d3f234167d7140bdb9dbfeec1afc9, type: 2}
+      themePrefab: {fileID: 147589, guid: a2603c230d446524fb076dea5a52570c, type: 2}
+    - genericPrefab: {fileID: 147589, guid: b37fd4dc66c7c3045a6eea817ccd48eb, type: 2}
+      themePrefab: {fileID: 147589, guid: 8f8ba58c2ea241541a3ba4114a41ef03, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 8646fb118a781cd4eb12481d0585ac48, type: 2}
+      themePrefab: {fileID: 147589, guid: d89e066d050c16f4783c768378fd47a6, type: 2}
+    - genericPrefab: {fileID: 147589, guid: d303202148622f8409c9d2adbf2483c5, type: 2}
+      themePrefab: {fileID: 147589, guid: ebb8de22fe66cea428aae2a46bb97375, type: 2}
+  - name: Specials
+    prefabMappings:
+    - genericPrefab: {fileID: 147589, guid: 259edaa8482957f43b26ed1f246d9bd5, type: 2}
+      themePrefab: {fileID: 147589, guid: d469b3f3cdb90434098ca95fe56b2978, type: 2}
+    - genericPrefab: {fileID: 147589, guid: f4b7bcf15e8f1884b88be3ebb4b2fc41, type: 2}
+      themePrefab: {fileID: 147589, guid: e3b83d10ee8f846428b1585c651b33d2, type: 2}
+    - genericPrefab: {fileID: 147589, guid: a94043526f21dc34db9f7a2a1c0398b6, type: 2}
+      themePrefab: {fileID: 147589, guid: 002ce9d15023a984f9b2b1f77dadd502, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 977d6024701976b4cbca1719c1fb22ab, type: 2}
+      themePrefab: {fileID: 147589, guid: 669c5fe47f55da145a50a284ca817cfb, type: 2}
+    - genericPrefab: {fileID: 147589, guid: f921e7772c509aa42badc09f3bcc12ef, type: 2}
+      themePrefab: {fileID: 147589, guid: 9ff6cadff35607046976036a209dff6d, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 8620c23f389c19742ba978c05dc3d5bd, type: 2}
+      themePrefab: {fileID: 147589, guid: edabed656e427534499f8185c2dc323a, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 88aafbec7d6235c4b876f198e1cf822e, type: 2}
+      themePrefab: {fileID: 147589, guid: 3039c8c9d005a59499961430c6caa00d, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 1180548ff9703b24399efacafa7462be, type: 2}
+      themePrefab: {fileID: 147589, guid: 84cd8b3579b2a47418e07c89af9a45fb, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 3fed344248abdf64a862734440da2b59, type: 2}
+      themePrefab: {fileID: 147589, guid: d469b3f3cdb90434098ca95fe56b2978, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 5945369443bb6cc45ae4c9509e6649be, type: 2}
+      themePrefab: {fileID: 147589, guid: e3b83d10ee8f846428b1585c651b33d2, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 03927307a21cbb940900d285cc4a2556, type: 2}
+      themePrefab: {fileID: 147589, guid: 002ce9d15023a984f9b2b1f77dadd502, type: 2}
+  - name: Tracks
+    prefabMappings:
+    - genericPrefab: {fileID: 147589, guid: 4b5bf4324f2593449b7ef86e1e7eed3a, type: 2}
+      themePrefab: {fileID: 147589, guid: f17e4c225095ad94c8d13875595bd828, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 81e503aba61c2e84581aaf50771b48f2, type: 2}
+      themePrefab: {fileID: 147589, guid: cb7804ffe7721bb48a8b45d1e9fe1769, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 91802ba6aa0aafc4289288e47497462e, type: 2}
+      themePrefab: {fileID: 147589, guid: 071278edbc25f36488ab0c3030e5edfd, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 8a501d41d154ca44ca906b4695414e49, type: 2}
+      themePrefab: {fileID: 147589, guid: cfb60e2a630be9f49989fb0a7f0ebd6f, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 40c20cb6f0afd914f8fa0bb2dfb386c5, type: 2}
+      themePrefab: {fileID: 147589, guid: cfa1d6aad09b50648aed015469903c7c, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 83fec8dcd0805e94db07aa892842b9c6, type: 2}
+      themePrefab: {fileID: 147589, guid: 91fbac592d0900748b1430de087e8b56, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ba29663aa253d964b87236a9985bbcc8, type: 2}
+      themePrefab: {fileID: 147589, guid: a563f0f9db91fc74bb94861f99bff8c5, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ac9028165d08c7e44ab17252672c076c, type: 2}
+      themePrefab: {fileID: 147589, guid: 0da950effd6995b459c214f9e6e2b6d7, type: 2}
+    - genericPrefab: {fileID: 147589, guid: cc4268581b99b634d8d14e56b4e123a6, type: 2}
+      themePrefab: {fileID: 147589, guid: a160e003044c9fd468939be63d142261, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 789210fc8a958bf4f95ecaedfac95efd, type: 2}
+      themePrefab: {fileID: 147589, guid: 7ad42d203473ebb4f91cf93ca5d468cb, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 66db8e84cbe2d1047b41f3d2d4715ed3, type: 2}
+      themePrefab: {fileID: 147589, guid: 067b879720dc2a243975e0b30b2552a6, type: 2}
+    - genericPrefab: {fileID: 147589, guid: b9012dad2c174f643ae7aec289af163c, type: 2}
+      themePrefab: {fileID: 147589, guid: db40708a10cfcbb42802d422a2e7fcfe, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 803da318bb4501941ae36300260147d2, type: 2}
+      themePrefab: {fileID: 147589, guid: 5e0510ed36ca3104ea7ea0733e342854, type: 2}
+    - genericPrefab: {fileID: 147589, guid: eebc806f637bac64ba0ef34327169eb3, type: 2}
+      themePrefab: {fileID: 147589, guid: 83fc7c31075da2e46be099519dfbb916, type: 2}
+    - genericPrefab: {fileID: 147589, guid: e8d66ad773079664e927acb7ddb65c03, type: 2}
+      themePrefab: {fileID: 147589, guid: 948c1966511fcec4585b52b124e03e42, type: 2}
+  - name: Tunnels
+    prefabMappings:
+    - genericPrefab: {fileID: 147589, guid: b406d9cfe7c6bf747973a9a53349565e, type: 2}
+      themePrefab: {fileID: 147589, guid: 268024310571c574d89d6c4ef4be3b95, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 69bf877214e731a4683d24cb8a78034f, type: 2}
+      themePrefab: {fileID: 147589, guid: f0b83c77a6d928e48bcbf834022b6f79, type: 2}
+    - genericPrefab: {fileID: 147589, guid: ff8a2409a657b594584c9177ca1f2e93, type: 2}
+      themePrefab: {fileID: 147589, guid: e328cd6425db2b84bb01ba482e8c68fd, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 7ed4d37a08e3d9c408f8af6a5f02c8aa, type: 2}
+      themePrefab: {fileID: 147589, guid: 07158f1eb37054447ac39869c1dbe61a, type: 2}
+    - genericPrefab: {fileID: 147589, guid: e361548ee1053d147b50598625b61034, type: 2}
+      themePrefab: {fileID: 147589, guid: f76227b6a9764f24ba8c97cef2f45b38, type: 2}
+    - genericPrefab: {fileID: 147589, guid: d95cc4f8d1321c1498b8d978872f0594, type: 2}
+      themePrefab: {fileID: 147589, guid: 8bfb36f09956d334d90c434fa74689fc, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 6a1e9a2e654daf14f8c4b19bb5880791, type: 2}
+      themePrefab: {fileID: 147589, guid: 19123a4d5dfd6f745b5ef1b6eacd6960, type: 2}
+    - genericPrefab: {fileID: 147589, guid: 31ad69a8cabc1e446a2ce2c1506d2e39, type: 2}
+      themePrefab: {fileID: 147589, guid: f9962c5d46699dd4ab9930517268c24d, type: 2}
+    - genericPrefab: {fileID: 147589, guid: b80bbe61fd7235746946e5b9279fa985, type: 2}
+      themePrefab: {fileID: 147589, guid: e023ac0a7ab446b428758e2dbf622ae4, type: 2}
+  _routeEnvironmentModelAssets:
+  - RouteCategory: 0
+    EnvironmentAssets:
+    - Environment:
+        _type: 1
+        _density: 1
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 461526, guid: 726085b848975b84480af45708b6a230, type: 2}
+          Right: {fileID: 409266, guid: f1ac37c1691060b42a82edd8710b792f, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 405782, guid: 4aeabcc2737b0e54b896b363988f832e, type: 2}
+          Right: {fileID: 409266, guid: 4ec41345689404f42a8e41fc7ee70468, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+    - Environment:
+        _type: 1
+        _density: 2
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 405782, guid: 3f0911a0914b8d441a4a9022c1d6e168, type: 2}
+          Right: {fileID: 454010, guid: 0139457c9fa949f4083a6c69930b718e, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 405782, guid: 6684275b01ac2f24b8303bf65a810e16, type: 2}
+          Right: {fileID: 454010, guid: 584f356e143131c48a94b767bcde2369, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 405782, guid: a3ac99f119b262245b138f49c8b99372, type: 2}
+          Right: {fileID: 461526, guid: 916c97e162294dd40840e031bf7e57f9, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+    - Environment:
+        _type: 1
+        _density: 4
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 405782, guid: 0172595e2d3fe8d4089dae24091c6cb8, type: 2}
+          Right: {fileID: 409266, guid: c68e76d6ab2d4c046a454e6a2a6be261, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 405782, guid: 3130f8705fe6b6d46ac49c10c2bbfe70, type: 2}
+          Right: {fileID: 405782, guid: 2624223b4d2fba64fb00e903972c4391, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 461526, guid: ba88314a8e14634439287cec2ee6dd5c, type: 2}
+          Right: {fileID: 479954, guid: 5a0dce7f062dbf240821e90c762e4ceb, type: 2}
+          Joint: {fileID: 0}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+    - Environment:
+        _type: 2
+        _density: 0
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 484216, guid: e023ac0a7ab446b428758e2dbf622ae4, type: 2}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+    - Environment:
+        _type: 4
+        _density: 0
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 479954, guid: e328cd6425db2b84bb01ba482e8c68fd, type: 2}
+        Mid:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 405782, guid: f0b83c77a6d928e48bcbf834022b6f79, type: 2}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 479954, guid: 268024310571c574d89d6c4ef4be3b95, type: 2}
+    - Environment:
+        _type: 8
+        _density: 0
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+        Mid:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 405782, guid: 669c5fe47f55da145a50a284ca817cfb, type: 2}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 0}
+    - Environment:
+        _type: 16
+        _density: 0
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 479954, guid: f9962c5d46699dd4ab9930517268c24d, type: 2}
+        Mid:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 479954, guid: f76227b6a9764f24ba8c97cef2f45b38, type: 2}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 454010, guid: 07158f1eb37054447ac39869c1dbe61a, type: 2}
+    - Environment:
+        _type: 32
+        _density: 0
+      SequenceVariations:
+      - Start:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 443158, guid: 002ce9d15023a984f9b2b1f77dadd502, type: 2}
+        Mid:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 419550, guid: e3b83d10ee8f846428b1585c651b33d2, type: 2}
+        End:
+          Left: {fileID: 0}
+          Right: {fileID: 0}
+          Joint: {fileID: 443158, guid: d469b3f3cdb90434098ca95fe56b2978, type: 2}
+  _groundAssets:
+    Ground: {fileID: 479954, guid: f17e4c225095ad94c8d13875595bd828, type: 2}
+    GroundShadowStart: {fileID: 479954, guid: cfb60e2a630be9f49989fb0a7f0ebd6f, type: 2}
+    GroundShadowMid: {fileID: 479954, guid: 071278edbc25f36488ab0c3030e5edfd, type: 2}
+    GroundShadowEnd: {fileID: 479954, guid: cb7804ffe7721bb48a8b45d1e9fe1769, type: 2}
+    GroundShortShadowStart: {fileID: 479954, guid: 83fc7c31075da2e46be099519dfbb916, type: 2}
+    GroundShortShadowEnd: {fileID: 479954, guid: 948c1966511fcec4585b52b124e03e42, type: 2}
+    Track: {fileID: 479954, guid: cfa1d6aad09b50648aed015469903c7c, type: 2}
+    TrackShadowStart: {fileID: 479954, guid: 0da950effd6995b459c214f9e6e2b6d7, type: 2}
+    TrackShadowMid: {fileID: 479954, guid: a563f0f9db91fc74bb94861f99bff8c5, type: 2}
+    TrackShadowEnd: {fileID: 479954, guid: 91fbac592d0900748b1430de087e8b56, type: 2}
+    TrackShortShadowStart: {fileID: 479954, guid: db40708a10cfcbb42802d422a2e7fcfe, type: 2}
+    TrackShortShadowEnd: {fileID: 479954, guid: 5e0510ed36ca3104ea7ea0733e342854, type: 2}
+    TracksGates: {fileID: 479954, guid: 7ad42d203473ebb4f91cf93ca5d468cb, type: 2}
+    TracksGatesShadow: {fileID: 479954, guid: 067b879720dc2a243975e0b30b2552a6, type: 2}
+    TracksSpecial: {fileID: 479954, guid: a160e003044c9fd468939be63d142261, type: 2}
+  _baseIgnoredEnvironmentKinds: []

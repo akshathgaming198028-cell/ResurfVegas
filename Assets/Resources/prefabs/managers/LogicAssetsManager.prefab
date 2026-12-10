@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: LogicAssetsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ba7514f80429a211de8ca8760307c56, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  obstacles:
+    basicObstacles:
+    - Type: 0
+      Prefab: {fileID: 0}
+    - Type: 1
+      Prefab: {fileID: 0}
+    - Type: 2
+      Prefab: {fileID: 0}
+    - Type: 3
+      Prefab: {fileID: 0}
+    - Type: 4
+      Prefab: {fileID: 0}
+    basicObstaclesWithCoins:
+    - Type: 0
+      Prefab: {fileID: 0}
+    - Type: 1
+      Prefab: {fileID: 0}
+    - Type: 2
+      Prefab: {fileID: 0}
+    - Type: 3
+      Prefab: {fileID: 0}
+    - Type: 4
+      Prefab: {fileID: 0}
+    blockerObstacles:
+    - Type: 1
+      Prefab: {fileID: 0}
+    - Type: 4
+      Prefab: {fileID: 0}
+    - Type: 2
+      Prefab: {fileID: 0}
+    blockerObstaclesWithCoins:
+    - Type: 1
+      Prefab: {fileID: 0}
+    - Type: 4
+      Prefab: {fileID: 0}
+    - Type: 2
+      Prefab: {fileID: 0}
+    environmentObstacles:
+    - Type: 1
+      Prefab: {fileID: 0}
+    - Type: 2
+      Prefab: {fileID: 0}
+    - Type: 4
+      Prefab: {fileID: 0}
+    environmentObstaclesExtended:
+    - Type: 2
+      Prefab: {fileID: 0}
+  environment:
+    station:
+      Start: {fileID: 405782, guid: 7f3bbd3a0bc2e604295189aa32273ad5, type: 2}
+      Mid: {fileID: 405782, guid: 6c3d4b073686519438eb9c04fb2e6744, type: 2}
+      End: {fileID: 405782, guid: a1360d69ef80be6448c31c7843c7a0ce, type: 2}
+    tube:
+      Start: {fileID: 477035, guid: 9afd75c83e128fa4caffb38c7a858d2c, type: 2}
+      Mid: {fileID: 477035, guid: af95e43d62596c646bb4da522e3fd2df, type: 2}
+      End: {fileID: 496012, guid: 6e9ef54a5807fa844b9810ad1d93752e, type: 2}
+    pillars:
+      Start: {fileID: 405782, guid: 72f8fc241c075dd459accd5c03e2ea10, type: 2}
+      Mid: {fileID: 405782, guid: cb5ec13b3092bbd4d87bea94df974314, type: 2}
+      End: {fileID: 405782, guid: d673af385d38c7d4d89389374122ea3b, type: 2}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
