@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Extensions;
 using UnityEngine;
 
@@ -11,40 +12,58 @@ namespace Kiloo.Plugins.Supersonic.Internal
 
 		private AndroidJavaObject _androidBridge;
 
+		[method: MethodImpl(32)]
 		public event Action onRewardedVideoInitSuccess;
 
+		[method: MethodImpl(32)]
 		public event Action<string> onRewardedVideoInitFail;
 
+		[method: MethodImpl(32)]
 		public event Action<string> onRewardedVideoShowFail;
 
+		[method: MethodImpl(32)]
 		public event Action onRewardedVideoAdOpened;
 
+		[method: MethodImpl(32)]
 		public event Action onRewardedVideoAdClosed;
 
+		[method: MethodImpl(32)]
 		public event Action<bool> onVideoAvailabilityChanged;
 
+		[method: MethodImpl(32)]
 		public event Action onVideoStart;
 
+		[method: MethodImpl(32)]
 		public event Action onVideoEnd;
 
+		[method: MethodImpl(32)]
 		public event Action<string> onRewardedVideoAdRewarded;
 
+		[method: MethodImpl(32)]
 		public event Action onInterstitialInitSuccess;
 
+		[method: MethodImpl(32)]
 		public event Action<string> onInterstitialInitFailed;
 
+		[method: MethodImpl(32)]
 		public event Action onInterstitialReady;
 
+		[method: MethodImpl(32)]
 		public event Action<string> onInterstitialLoadFailed;
 
+		[method: MethodImpl(32)]
 		public event Action onInterstitialOpen;
 
+		[method: MethodImpl(32)]
 		public event Action onInterstitialClose;
 
+		[method: MethodImpl(32)]
 		public event Action onInterstitialShowSuccess;
 
+		[method: MethodImpl(32)]
 		public event Action<string> onInterstitialShowFailed;
 
+		[method: MethodImpl(32)]
 		public event Action onInterstitialClick;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -65,92 +84,92 @@ namespace Kiloo.Plugins.Supersonic.Internal
 
 		public void callback_onRewardedVideoInitSuccess()
 		{
-			onRewardedVideoInitSuccess.SafeInvoke();
+			this.onRewardedVideoInitSuccess.SafeInvoke();
 		}
 
 		public void callback_onRewardedVideoInitFail(string error)
 		{
-			onRewardedVideoInitFail.SafeInvoke(error);
+			this.onRewardedVideoInitFail.SafeInvoke(error);
 		}
 
 		public void callback_onRewardedVideoShowFail(string error)
 		{
-			onRewardedVideoShowFail.SafeInvoke(error);
+			this.onRewardedVideoShowFail.SafeInvoke(error);
 		}
 
 		public void callback_onRewardedVideoAdOpened()
 		{
-			onRewardedVideoAdOpened.SafeInvoke();
+			this.onRewardedVideoAdOpened.SafeInvoke();
 		}
 
 		public void callback_onRewardedVideoAdClosed()
 		{
-			onRewardedVideoAdClosed.SafeInvoke();
+			this.onRewardedVideoAdClosed.SafeInvoke();
 		}
 
 		public void callback_onVideoAvailabilityChanged(string state)
 		{
-			onVideoAvailabilityChanged.SafeInvoke(state == "true");
+			this.onVideoAvailabilityChanged.SafeInvoke(state == "true");
 		}
 
 		public void callback_onVideoStart()
 		{
-			onVideoStart.SafeInvoke();
+			this.onVideoStart.SafeInvoke();
 		}
 
 		public void callback_onVideoEnd()
 		{
-			onVideoEnd.SafeInvoke();
+			this.onVideoEnd.SafeInvoke();
 		}
 
 		public void callback_onRewardedVideoAdRewarded(string rewardInfo)
 		{
-			onRewardedVideoAdRewarded.SafeInvoke(rewardInfo);
+			this.onRewardedVideoAdRewarded.SafeInvoke(rewardInfo);
 		}
 
 		public void callback_onInterstitialInitSuccess()
 		{
-			onInterstitialInitSuccess.SafeInvoke();
+			this.onInterstitialInitSuccess.SafeInvoke();
 		}
 
 		public void callback_onInterstitialInitFailed(string error)
 		{
-			onInterstitialInitFailed.SafeInvoke(error);
+			this.onInterstitialInitFailed.SafeInvoke(error);
 		}
 
 		public void callback_onInterstitialReady()
 		{
-			onInterstitialReady.SafeInvoke();
+			this.onInterstitialReady.SafeInvoke();
 		}
 
 		public void callback_onInterstitialLoadFailed(string error)
 		{
-			onInterstitialLoadFailed.SafeInvoke(error);
+			this.onInterstitialLoadFailed.SafeInvoke(error);
 		}
 
 		public void callback_onInterstitialOpen()
 		{
-			onInterstitialOpen.SafeInvoke();
+			this.onInterstitialOpen.SafeInvoke();
 		}
 
 		public void callback_onInterstitialClose()
 		{
-			onInterstitialClose.SafeInvoke();
+			this.onInterstitialClose.SafeInvoke();
 		}
 
 		public void callback_onInterstitialShowSuccess()
 		{
-			onInterstitialShowSuccess.SafeInvoke();
+			this.onInterstitialShowSuccess.SafeInvoke();
 		}
 
 		public void callback_onInterstitialShowFailed(string error)
 		{
-			onInterstitialShowFailed.SafeInvoke(error);
+			this.onInterstitialShowFailed.SafeInvoke(error);
 		}
 
 		public void callback_onInterstitialClick()
 		{
-			onInterstitialClick.SafeInvoke();
+			this.onInterstitialClick.SafeInvoke();
 		}
 
 		public static SupersonicAndroid CreatePlugin()

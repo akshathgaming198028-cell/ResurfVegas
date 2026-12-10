@@ -38,7 +38,7 @@ public class FriendsOnlineScreen : UIScreen
 
 		public void setNewDataList(List<CollectCoinsCell> collectCoinsListT)
 		{
-			dataList = collectCoinsListT;
+			base.dataList = collectCoinsListT;
 			NotifyDataSetChanged();
 		}
 
@@ -205,7 +205,7 @@ public class FriendsOnlineScreen : UIScreen
 		base.Show();
 		SocialManager.instance.AddFriendsChangedHandler(ReloadFriends);
 		UIScreenController.OnApplicationResumed += ReloadFriends;
-		SocialManager.instance.UpdateFriendScores((bool didLoadFriends) =>
+		SocialManager.instance.UpdateFriendScores(delegate
 		{
 			ReloadFriends();
 		});

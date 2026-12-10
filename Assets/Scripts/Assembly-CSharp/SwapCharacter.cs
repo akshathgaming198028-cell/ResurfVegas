@@ -32,18 +32,18 @@ public class SwapCharacter : CharacterModifier
 	public override IEnumerator Begin()
 	{
 		GameStats.Instance.pickedUpPowerups++;
-		Paused = false;
+		base.Paused = false;
 		stop = StopSignal.DONT_STOP;
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.swapCharacter);
-		float duration = Powerup.timeLeft;
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.swapCharacter);
+		float duration = base.Powerup.timeLeft;
 		StartSwapCharacter();
-		while (Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
 		{
-			ratio = Powerup.timeLeft / duration;
+			ratio = base.Powerup.timeLeft / duration;
 			yield return null;
 		}
 		StopSwapCharacter();
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}
@@ -57,7 +57,7 @@ public class SwapCharacter : CharacterModifier
 
 	public void StartSwapCharacter()
 	{
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.swapCharacter);
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.swapCharacter);
 		swapCharacterEnabled = true;
 		DoTheSwap();
 		UIScreenController.Instance.messageHelper.ShowMessage(Strings.Get(Upgrades.upgrades[PowerupType.swapCharacter].name) + "\n" + newCharacterName, true);

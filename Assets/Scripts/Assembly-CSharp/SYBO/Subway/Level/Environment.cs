@@ -45,7 +45,7 @@ namespace SYBO.Subway.Level
 				float num = 90f * (float)_blockCount;
 				float num2 = 80f;
 				Gizmos.color = Color.blue;
-				Vector3 center = transform.position + 0.5f * (num * Vector3.forward + num2 * Vector3.up);
+				Vector3 center = base.transform.position + 0.5f * (num * Vector3.forward + num2 * Vector3.up);
 				Vector3 size = new Vector3(60f, num2, num);
 				Gizmos.DrawWireCube(center, size);
 			}

@@ -335,7 +335,7 @@ namespace Kiloo.HTTP.Internal
 		public bool ValidateServerCertificate(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
 		{
 			bool result = true;
-			if (sslPolicyErrors != SslPolicyErrors.None)
+			if (sslPolicyErrors != 0)
 			{
 				if ((sslPolicyErrors & SslPolicyErrors.RemoteCertificateNameMismatch) != 0)
 				{
@@ -449,7 +449,7 @@ namespace Kiloo.HTTP.Internal
 			{
 				float num = 0.5f;
 				Exception ex = null;
-				if (randomSimulatedRequestResult.socketError != SocketError.Success)
+				if (randomSimulatedRequestResult.socketError != 0)
 				{
 					ex = new SocketException((int)randomSimulatedRequestResult.socketError);
 					if (randomSimulatedRequestResult.socketError == SocketError.TimedOut)

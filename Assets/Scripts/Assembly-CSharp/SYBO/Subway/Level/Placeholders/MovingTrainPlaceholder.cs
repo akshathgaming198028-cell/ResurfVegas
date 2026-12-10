@@ -46,7 +46,7 @@ namespace SYBO.Subway.Level.Placeholders
 					Gizmos.color = Color.red;
 					Vector3 vector = componentsInChildren[0].size * 0.5f;
 					vector.x = 0f;
-					Gizmos.DrawWireCube(transform.position + vector, componentsInChildren[0].size);
+					Gizmos.DrawWireCube(base.transform.position + vector, componentsInChildren[0].size);
 				}
 			}
 		}

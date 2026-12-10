@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using InAppPurchase;
 using JetBrains.Annotations;
@@ -136,22 +137,31 @@ public class InAppManager : MonoBehaviour, IInAppManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnProductRequestDone onProductRequestDone;
 
+	[method: MethodImpl(32)]
 	public event OnPurchaseSuccess onPurchaseSuccess;
 
+	[method: MethodImpl(32)]
 	public event OnPurchaseFailure onPurchaseFailure;
 
+	[method: MethodImpl(32)]
 	public event OnPurchaseCanceled onPurchaseCanceled;
 
+	[method: MethodImpl(32)]
 	public event OnPurchaseItemNotAvailable onPurchaseItemNotAvailable;
 
+	[method: MethodImpl(32)]
 	public event OnItemRestored onItemRestored;
 
+	[method: MethodImpl(32)]
 	public event OnItemRefunded onItemRefunded;
 
+	[method: MethodImpl(32)]
 	public event OnItemRestoreFinished onItemRestoreFinished;
 
+	[method: MethodImpl(32)]
 	public static event OnInitializeFinished onInitializeFinished;
 
 	private InAppManager()

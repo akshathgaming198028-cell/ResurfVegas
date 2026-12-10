@@ -51,9 +51,9 @@ public class RandomizeOffset : MonoBehaviour
 		}
 		if (0 < _offsets.Count)
 		{
-			Vector3 localPosition = transform.localPosition;
+			Vector3 localPosition = base.transform.localPosition;
 			localPosition.x = _offsets[UnityEngine.Random.Range(0, _offsets.Count)];
-			transform.localPosition = localPosition;
+			base.transform.localPosition = localPosition;
 		}
 	}
 

@@ -35,7 +35,7 @@ public class UISlideInBundlesPack : UISlideIn
 			_packNameLabel.text = Strings.Get(StringID.INAPP_DATA_BUNDLE_TIER_FIVE);
 			_iconPack.spriteName = "icon_pack5";
 		}
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		SlideIn();
 	}
 }

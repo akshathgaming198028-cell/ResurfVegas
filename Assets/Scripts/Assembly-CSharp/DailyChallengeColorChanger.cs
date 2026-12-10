@@ -30,7 +30,7 @@ public class DailyChallengeColorChanger : MonoBehaviour
 
 	private void Awake()
 	{
-		_myLabel = gameObject.GetComponent<UILabel>();
+		_myLabel = base.gameObject.GetComponent<UILabel>();
 		_MyColorActive = NGUIText.EncodeColor(MyColorActive);
 		_MyColorInactive = NGUIText.EncodeColor(MyColorInactive);
 		_shadowColorActive = NGUIText.EncodeColor(shadowColorActive);
@@ -51,7 +51,7 @@ public class DailyChallengeColorChanger : MonoBehaviour
 	{
 		if (_myLabel == null)
 		{
-			_myLabel = gameObject.GetComponent<UILabel>();
+			_myLabel = base.gameObject.GetComponent<UILabel>();
 		}
 		string text = PlayerInfo.Instance.dailyWord;
 		if (string.IsNullOrEmpty(text))

@@ -93,7 +93,7 @@ namespace SYBO.Subway.Coins
 		{
 			get
 			{
-				return gameObject != null && transform.position.y > 70f;
+				return base.gameObject != null && base.transform.position.y > 70f;
 			}
 		}
 
@@ -107,29 +107,29 @@ namespace SYBO.Subway.Coins
 			_trackObject.PropagateActivationStateToChildren = true;
 			_character = Character.Instance;
 			_curveParent.ForceLinearZ(true);
-			_game.OnSpeedChanged += (float newSpeed) =>
+			_game.OnSpeedChanged += delegate(float newSpeed)
 			{
-				if (_trackObject.Active && _scaleMode != ScaleMode.NoScale)
+				if (_trackObject.Active && _scaleMode != 0)
 				{
 					Game_OnSpeedChanged(newSpeed);
 				}
 			};
 			PogoStickState pogoStickState = _game.PogoStickState;
-			pogoStickState.OnStart = (PogoStickState.OnStartDelegate)Delegate.Combine(pogoStickState.OnStart, (PogoStickState.OnStartDelegate)(() =>
+			pogoStickState.OnStart = (PogoStickState.OnStartDelegate)Delegate.Combine(pogoStickState.OnStart, (PogoStickState.OnStartDelegate)delegate
 			{
 				if (_trackObject.Active)
 				{
 					PogoStick_OnStart();
 				}
-			}));
+			});
 			JetpackState jetpackState = _game.JetpackState;
-			jetpackState.OnStart = (JetpackState.OnStartDelegate)Delegate.Combine(jetpackState.OnStart, (JetpackState.OnStartDelegate)((bool isHeadStart) =>
+			jetpackState.OnStart = (JetpackState.OnStartDelegate)Delegate.Combine(jetpackState.OnStart, (JetpackState.OnStartDelegate)delegate(bool isHeadStart)
 			{
 				if (_trackObject.Active)
 				{
 					Jetpack_OnStart(isHeadStart);
 				}
-			}));
+			});
 		}
 
 		protected void OnValidate()
@@ -146,7 +146,7 @@ namespace SYBO.Subway.Coins
 		{
 			if (_curveParent == null || NumberOfCoinsIgnoringSkip(speed) < 2)
 			{
-				return transform.position;
+				return base.transform.position;
 			}
 			float t = ((!_redistributeAlongCurveOnSpeedChange || !speedChanged) ? ((float)index * CoinSpacing(speed) / LengthOfCurve(speed)) : ((float)index / (float)(_coinsAtSpawn - 1)));
 			return EvaluateCurve(t, speed);
@@ -213,16 +213,16 @@ namespace SYBO.Subway.Coins
 
 		private Coin SpawnCoin(Vector3 spawnPos)
 		{
-			Coin coin = _coinManager.SpawnCoin(spawnPos, transform);
+			Coin coin = _coinManager.SpawnCoin(spawnPos, base.transform);
 			coin.OnDeactivated += Coin_OnDeactivated;
 			_placedCoins.Add(coin);
-			coin.transform.parent = transform;
+			coin.transform.parent = base.transform;
 			return coin;
 		}
 
 		private float ScaleZ(float speed, float z)
 		{
-			float num = ((_scaleMode != ScaleMode.NoScale) ? (speed / 110f) : 1f);
+			float num = ((_scaleMode != 0) ? (speed / 110f) : 1f);
 			return num * z;
 		}
 
@@ -351,7 +351,7 @@ namespace SYBO.Subway.Coins
 					Gizmos.DrawRay(coinPosition + zero, Vector3.left * 5f);
 				}
 			}
-			if (_scaleMode != ScaleMode.NoScale)
+			if (_scaleMode != 0)
 			{
 				DrawCurve(_game.speed.min, Color.white);
 				DrawCurve(_game.speed.max, Color.white);
@@ -362,13 +362,13 @@ namespace SYBO.Subway.Coins
 		{
 			Gizmos.color = color;
 			float num = _curveParent.CachedCurve.MaxTime - _curveParent.CachedCurve.MinTime;
-			Vector3 vector = EvaluateCurve(0f, speed);
+			Vector3 from = EvaluateCurve(0f, speed);
 			for (int i = 0; i < 13; i++)
 			{
 				float t = num * (float)i / 12f;
-				Vector3 vector2 = EvaluateCurve(t, speed);
-				Gizmos.DrawLine(vector, vector2);
-				vector = vector2;
+				Vector3 vector = EvaluateCurve(t, speed);
+				Gizmos.DrawLine(from, vector);
+				from = vector;
 			}
 		}
 

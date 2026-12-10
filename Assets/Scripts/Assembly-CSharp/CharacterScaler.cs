@@ -34,7 +34,7 @@ public class CharacterScaler : MonoBehaviour
 	{
 		if (_camera == null)
 		{
-			_camera = NGUITools.FindInParents<Camera>(gameObject);
+			_camera = NGUITools.FindInParents<Camera>(base.gameObject);
 		}
 		_root = UIScreenController.Instance.root;
 		SetScreenRelatedSettings();
@@ -113,7 +113,7 @@ public class CharacterScaler : MonoBehaviour
 			zero.x = 0f - num2;
 			zero.y = 0f;
 			zero.z = 0f;
-			gameObject.transform.localRotation = Quaternion.Euler(zero);
+			base.gameObject.transform.localRotation = Quaternion.Euler(zero);
 		}
 	}
 

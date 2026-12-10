@@ -1,5 +1,6 @@
 #define ENABLE_ERROR_LOGS
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Plugins.Chartboost.Internal;
 using UnityEngine;
 
@@ -9,32 +10,46 @@ namespace Kiloo.Plugins.Chartboost
 	{
 		private static IChartboostPlatformBridge _platformBridge;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onCacheInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onFailToLoadInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onDismissInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onCloseInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onClickInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onShowInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onCacheRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onFailToLoadRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onDismissRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onCloseRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onClickRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onCompleteRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onDisplayRewardedVideo;
 
+		[method: MethodImpl(32)]
 		public static event ChartboostLocationCallback onWillDisplayVideo;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -107,61 +122,61 @@ namespace Kiloo.Plugins.Chartboost
 			}
 			if (_platformBridge != null)
 			{
-				_platformBridge.didCacheInterstitial += (string obj) =>
+				_platformBridge.didCacheInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onCacheInterstitial, obj);
+					TriggerEvent(Chartboost.onCacheInterstitial, obj);
 				};
-				_platformBridge.didClickInterstitial += (string obj) =>
+				_platformBridge.didClickInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onClickInterstitial, obj);
+					TriggerEvent(Chartboost.onClickInterstitial, obj);
 				};
-				_platformBridge.didCloseInterstitial += (string obj) =>
+				_platformBridge.didCloseInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onCloseInterstitial, obj);
+					TriggerEvent(Chartboost.onCloseInterstitial, obj);
 				};
-				_platformBridge.didDismissInterstitial += (string obj) =>
+				_platformBridge.didDismissInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onDismissInterstitial, obj);
+					TriggerEvent(Chartboost.onDismissInterstitial, obj);
 				};
-				_platformBridge.didFailToLoadInterstitial += (string obj) =>
+				_platformBridge.didFailToLoadInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onFailToLoadInterstitial, obj);
+					TriggerEvent(Chartboost.onFailToLoadInterstitial, obj);
 				};
-				_platformBridge.didShowInterstitial += (string obj) =>
+				_platformBridge.didShowInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onShowInterstitial, obj);
+					TriggerEvent(Chartboost.onShowInterstitial, obj);
 				};
-				_platformBridge.didCacheRewardedVideo += (string obj) =>
+				_platformBridge.didCacheRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onCacheRewardedVideo, obj);
+					TriggerEvent(Chartboost.onCacheRewardedVideo, obj);
 				};
-				_platformBridge.didFailToLoadRewardedVideo += (string obj) =>
+				_platformBridge.didFailToLoadRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onFailToLoadRewardedVideo, obj);
+					TriggerEvent(Chartboost.onFailToLoadRewardedVideo, obj);
 				};
-				_platformBridge.didDismissRewardedVideo += (string obj) =>
+				_platformBridge.didDismissRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onDismissRewardedVideo, obj);
+					TriggerEvent(Chartboost.onDismissRewardedVideo, obj);
 				};
-				_platformBridge.didCloseRewardedVideo += (string obj) =>
+				_platformBridge.didCloseRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onCloseRewardedVideo, obj);
+					TriggerEvent(Chartboost.onCloseRewardedVideo, obj);
 				};
-				_platformBridge.didClickRewardedVideo += (string obj) =>
+				_platformBridge.didClickRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onClickRewardedVideo, obj);
+					TriggerEvent(Chartboost.onClickRewardedVideo, obj);
 				};
-				_platformBridge.didCompleteRewardedVideo += (string obj) =>
+				_platformBridge.didCompleteRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onCompleteRewardedVideo, obj);
+					TriggerEvent(Chartboost.onCompleteRewardedVideo, obj);
 				};
-				_platformBridge.didDisplayRewardedVideo += (string obj) =>
+				_platformBridge.didDisplayRewardedVideo += delegate(string obj)
 				{
-					TriggerEvent(onDisplayRewardedVideo, obj);
+					TriggerEvent(Chartboost.onDisplayRewardedVideo, obj);
 				};
-				_platformBridge.willDisplayVideo += (string obj) =>
+				_platformBridge.willDisplayVideo += delegate(string obj)
 				{
-					TriggerEvent(onWillDisplayVideo, obj);
+					TriggerEvent(Chartboost.onWillDisplayVideo, obj);
 				};
 				_platformBridge.StartSession(appId, appSignature);
 			}

@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 using Kiloo.Plugins.DeviceUtility;
 using SYBO.Common.Components.Singleton;
@@ -394,15 +395,25 @@ public class UIScreenController : MonoBehaviour
 		}
 	}
 
-	public static event Action<string> OnNavigateToScreen = null;
+	[method: MethodImpl(32)]
+	public static event Action<string> OnNavigateToScreen;
 
+	[method: MethodImpl(32)]
 	public static event Action OnApplicationResumed;
 
+	[method: MethodImpl(32)]
 	public event Action<string> OnPopupShown;
 
+	[method: MethodImpl(32)]
 	public event Action OnLastPopupClosed;
 
+	[method: MethodImpl(32)]
 	public event Action<string> OnPopupClosed;
+
+	static UIScreenController()
+	{
+		UIScreenController.OnNavigateToScreen = null;
+	}
 
 	private void Awake()
 	{
@@ -490,7 +501,7 @@ public class UIScreenController : MonoBehaviour
 	private void _SetApplicationFocus(bool _isApplicationFocus)
 	{
 		_isApplicationFocused = _isApplicationFocus;
-		if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.OSXEditor)
+		if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != 0)
 		{
 			_SetApplicationPause(!_isApplicationFocus);
 			if (Application.platform == RuntimePlatform.Android && !DeviceUtility.isKindleDevice && !_isApplicationFocus && Peek(_screenStack) == "IngameUI" && !Game.Instance.isDead)
@@ -519,9 +530,9 @@ public class UIScreenController : MonoBehaviour
 			{
 				PushScreen(null, "PauseUI");
 			}
-			if (OnApplicationResumed != null)
+			if (UIScreenController.OnApplicationResumed != null)
 			{
-				OnApplicationResumed();
+				UIScreenController.OnApplicationResumed();
 			}
 		}
 	}
@@ -550,15 +561,7 @@ public class UIScreenController : MonoBehaviour
 	{
 		string currentPopupName = GetCurrentPopupName();
 		string topScreenName = GetTopScreenName();
-		string eventName;
-		if (Application.platform == RuntimePlatform.Android)
-		{
-			eventName = "Home button pressed";
-		}
-		else
-		{
-			eventName = ((Application.platform != RuntimePlatform.IPhonePlayer) ? "Editor back btn pressed" : "Back button pressed");
-		}
+		string eventName = ((Application.platform == RuntimePlatform.Android) ? "Home button pressed" : ((Application.platform != RuntimePlatform.IPhonePlayer) ? "Editor back btn pressed" : "Back button pressed"));
 		if (!string.IsNullOrEmpty(currentPopupName))
 		{
 			if (!string.IsNullOrEmpty(currentPopupName) && !string.IsNullOrEmpty(topScreenName))
@@ -845,7 +848,7 @@ public class UIScreenController : MonoBehaviour
 		{
 			onChangedScreen(screenName);
 		}
-		Action<string> onNavigateToScreen = OnNavigateToScreen;
+		Action<string> onNavigateToScreen = UIScreenController.OnNavigateToScreen;
 		if (onNavigateToScreen != null)
 		{
 			onNavigateToScreen(screenName);
@@ -1225,9 +1228,9 @@ public class UIScreenController : MonoBehaviour
 			}
 			empty = string.Empty;
 		}
-		if (OnPopupShown != null)
+		if (this.OnPopupShown != null)
 		{
-			OnPopupShown(empty);
+			this.OnPopupShown(empty);
 		}
 	}
 
@@ -1448,7 +1451,7 @@ public class UIScreenController : MonoBehaviour
 		{
 			BoardScreenManager.Instance.willResetBoardAnimation = true;
 		}
-		Action<string> onPopupClosed = OnPopupClosed;
+		Action<string> onPopupClosed = this.OnPopupClosed;
 		if (onPopupClosed != null)
 		{
 			onPopupClosed(screenName);
@@ -1482,11 +1485,11 @@ public class UIScreenController : MonoBehaviour
 				_cachedScreens["GameoverUI"].GetComponent<GameOverScreen>().SetupAfterMysteryBox();
 			}
 		}
-		if (_popupQueue.Count == 0 && OnLastPopupClosed != null)
+		if (_popupQueue.Count == 0 && this.OnLastPopupClosed != null)
 		{
 			if (!ignoreLastPopupClosed)
 			{
-				OnLastPopupClosed();
+				this.OnLastPopupClosed();
 			}
 			else
 			{
@@ -1508,7 +1511,7 @@ public class UIScreenController : MonoBehaviour
 		uILabel.keepCrispWhenShrunk = UILabel.Crispness.Always;
 		uILabel.overflowMethod = UILabel.Overflow.ResizeFreely;
 		uILabel.MakePixelPerfect();
-		uILabel.color = new Color(250f / 255f, 198f / 255f, 60f / 255f, 0f);
+		uILabel.color = new Color(50f / 51f, 66f / 85f, 0.23529412f, 0f);
 		uILabel.gameObject.AddComponent<UIPanel>().depth = 11;
 		StartCoroutine(AnimateCollectText(uILabel));
 	}
@@ -1528,12 +1531,12 @@ public class UIScreenController : MonoBehaviour
 	private IEnumerator AnimateAlpha(UILabel label, float duration, float toAlpha)
 	{
 		float fromAlpha = label.alpha;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			label.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			label.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
 			yield return null;
 		}
 	}
@@ -1541,12 +1544,12 @@ public class UIScreenController : MonoBehaviour
 	private IEnumerator MoveTransform(Transform trans, float duration, Vector3 toPos)
 	{
 		Vector3 fromPos = trans.localPosition;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			trans.localPosition = Vector3.Lerp(fromPos, toPos, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			trans.localPosition = Vector3.Lerp(fromPos, toPos, factor2);
 			yield return null;
 		}
 	}
@@ -1603,10 +1606,10 @@ public class UIScreenController : MonoBehaviour
 			Flurry.LogEventWithAParameter("Character unlocked", "Id", Strings.Get(Characters.characterData[type].name).ToLower());
 			Statistics stats;
 			Statistics statistics = (stats = PlayerInfo.Instance.stats);
-			Stat stat2;
-			Stat stat = (stat2 = Stat.OwnCharacters);
-			int num = stats[stat2];
-			statistics[stat] = num + 1;
+			Stat stat;
+			Stat stat2 = (stat = Stat.OwnCharacters);
+			int num = stats[stat];
+			statistics[stat2] = num + 1;
 			if (Characters.characterData[type].unlockType == Characters.UnlockType.tokens)
 			{
 				RewardManager.canShowMultipleQueuedCelebrations = true;

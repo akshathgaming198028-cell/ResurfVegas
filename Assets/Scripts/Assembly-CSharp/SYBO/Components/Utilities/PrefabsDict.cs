@@ -13,7 +13,7 @@ namespace SYBO.Components.Utilities
 		{
 			get
 			{
-				return System_002ECollections_002EGeneric_002EICollection_003CSystem_002ECollections_002EGeneric_002EKeyValuePair_003Cstring_002CUnityEngine_002ETransform_003E_003E_002Eget_IsReadOnly();
+				return true;
 			}
 		}
 
@@ -67,11 +67,6 @@ namespace SYBO.Components.Utilities
 			{
 				return true;
 			}
-		}
-
-		private bool System_002ECollections_002EGeneric_002EICollection_003CSystem_002ECollections_002EGeneric_002EKeyValuePair_003Cstring_002CUnityEngine_002ETransform_003E_003E_002Eget_IsReadOnly()
-		{
-			return true;
 		}
 
 		void ICollection<KeyValuePair<string, Transform>>.CopyTo(KeyValuePair<string, Transform>[] array, int arrayIndex)

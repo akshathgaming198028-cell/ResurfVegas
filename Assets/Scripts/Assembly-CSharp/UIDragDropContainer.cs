@@ -9,7 +9,7 @@ public class UIDragDropContainer : MonoBehaviour
 	{
 		if (reparentTarget == null)
 		{
-			reparentTarget = transform;
+			reparentTarget = base.transform;
 		}
 	}
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Utilities;
 using SYBO.Components.Utilities;
@@ -289,6 +290,7 @@ namespace SYBO.Subway.Routes
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event Action OnDeactivate;
 
 		public void Initialize(RouteBuilder builder, RouteSection section)
@@ -299,7 +301,7 @@ namespace SYBO.Subway.Routes
 
 		protected void Awake()
 		{
-			_transform = transform;
+			_transform = base.transform;
 			_logicAssetManager = SingletonMonobehavior<LogicAssetsManager>.Instance;
 			_themeManager = ThemeManager.Instance;
 			_environmentTransform = new GameObject("GeneratedEnvironment").transform;
@@ -348,8 +350,8 @@ namespace SYBO.Subway.Routes
 		{
 			int num = ((_limitedAllowedEnvironmentKinds == null || !_limitedAllowedEnvironmentKinds.Contains(EnvironmentKind.Epic)) ? 180 : 360);
 			float zStep = 90f;
-			DrawSegments(transform.position, Length, 0f, zStep, Color.white, Color.white, Color.white);
-			DrawSegments(transform.position, Length, 90f, num, Color.green, Color.white, Color.red);
+			DrawSegments(base.transform.position, Length, 0f, zStep, Color.white, Color.white, Color.white);
+			DrawSegments(base.transform.position, Length, 90f, num, Color.green, Color.white, Color.red);
 		}
 
 		public void DrawSegments(Vector3 from, float length, float ySize, float zStep, Color startColor, Color midColor, Color endColor)
@@ -414,34 +416,34 @@ namespace SYBO.Subway.Routes
 			{
 				routeType = _builder.Route.Type;
 			}
-			return string.Format("[RouteChunk: name={0} routeType={1}, length={2}, z={3}]", name, routeType, Length, transform.position.z);
+			return string.Format("[RouteChunk: name={0} routeType={1}, length={2}, z={3}]", base.name, routeType, Length, base.transform.position.z);
 		}
 
 		public IEnumerator ASync_ActivateTrackObjects()
 		{
-			for (int i = 0; i < _trackObjects.Count; i++)
+			for (int j = 0; j < _trackObjects.Count; j++)
 			{
-				TrackObject to = _trackObjects[i];
-				if (to == null)
-				{
-					SDebug.LogErrorFormat(this, "{0} inst {1} ActivateTrackObjects found destroyed track object at index {2}", name, GetInstanceID(), i);
-				}
-				else if (to.gameObject.activeInHierarchy)
-				{
-					to.Activate();
-					yield return 0;
-				}
-			}
-			for (int j = 0; j < _environmentTrackObjects.Count; j++)
-			{
-				TrackObject to2 = _environmentTrackObjects[j];
+				TrackObject to2 = _trackObjects[j];
 				if (to2 == null)
 				{
-					SDebug.LogErrorFormat(this, "{0} inst {1} ActivateTrackObjects found destroyed track object at index {2}", name, GetInstanceID(), j);
+					SDebug.LogErrorFormat(this, "{0} inst {1} ActivateTrackObjects found destroyed track object at index {2}", base.name, GetInstanceID(), j);
 				}
 				else if (to2.gameObject.activeInHierarchy)
 				{
 					to2.Activate();
+					yield return 0;
+				}
+			}
+			for (int i = 0; i < _environmentTrackObjects.Count; i++)
+			{
+				TrackObject to = _environmentTrackObjects[i];
+				if (to == null)
+				{
+					SDebug.LogErrorFormat(this, "{0} inst {1} ActivateTrackObjects found destroyed track object at index {2}", base.name, GetInstanceID(), i);
+				}
+				else if (to.gameObject.activeInHierarchy)
+				{
+					to.Activate();
 					yield return 0;
 				}
 			}
@@ -454,7 +456,7 @@ namespace SYBO.Subway.Routes
 				TrackObject trackObject = _trackObjects[i];
 				if (trackObject == null)
 				{
-					SDebug.LogErrorFormat(this, "{0} inst {1} DeactivateTrackObjects found destroyed track object at index {2}", name, GetInstanceID(), i);
+					SDebug.LogErrorFormat(this, "{0} inst {1} DeactivateTrackObjects found destroyed track object at index {2}", base.name, GetInstanceID(), i);
 				}
 				else if (trackObject.gameObject.activeInHierarchy && trackObject.Active)
 				{
@@ -466,7 +468,7 @@ namespace SYBO.Subway.Routes
 				TrackObject trackObject2 = _environmentTrackObjects[j];
 				if (trackObject2 == null)
 				{
-					SDebug.LogErrorFormat(this, "{0} inst {1} DeactivateTrackObjects found destroyed track object at index {2}", name, GetInstanceID(), j);
+					SDebug.LogErrorFormat(this, "{0} inst {1} DeactivateTrackObjects found destroyed track object at index {2}", base.name, GetInstanceID(), j);
 				}
 				else if (trackObject2.gameObject.activeInHierarchy && trackObject2.Active)
 				{
@@ -474,9 +476,9 @@ namespace SYBO.Subway.Routes
 				}
 			}
 			_environmentTrackObjects.Clear();
-			if (OnDeactivate != null)
+			if (this.OnDeactivate != null)
 			{
-				OnDeactivate();
+				this.OnDeactivate();
 			}
 		}
 
@@ -568,22 +570,8 @@ namespace SYBO.Subway.Routes
 				}
 				environmentKind2 = environmentKind3;
 				num3++;
-				if (num >= _blockCount)
-				{
-					environmentKind = ((!(Next != null)) ? EnvironmentKind.None : Next._blockConstraints[0].EnvironmentKind);
-				}
-				else
-				{
-					environmentKind = _blockConstraints[num].EnvironmentKind;
-				}
-				if (num3 >= _blockCount - 1)
-				{
-					environmentBaseKind = ((!(Next != null)) ? EnvironmentBaseKind.None : Next._blockConstraints[0].EnvironmentBaseKind);
-				}
-				else
-				{
-					environmentBaseKind = _blockConstraints[num3].EnvironmentBaseKind;
-				}
+				environmentKind = ((num >= _blockCount) ? ((!(Next != null)) ? EnvironmentKind.None : Next._blockConstraints[0].EnvironmentKind) : _blockConstraints[num].EnvironmentKind);
+				environmentBaseKind = ((num3 >= _blockCount - 1) ? ((!(Next != null)) ? EnvironmentBaseKind.None : Next._blockConstraints[0].EnvironmentBaseKind) : _blockConstraints[num3].EnvironmentBaseKind);
 			}
 			_built = true;
 		}

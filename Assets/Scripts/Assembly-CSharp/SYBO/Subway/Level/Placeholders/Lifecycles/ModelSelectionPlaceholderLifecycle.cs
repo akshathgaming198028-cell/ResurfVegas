@@ -98,21 +98,21 @@ namespace SYBO.Subway.Level.Placeholders.Lifecycles
 		private void CombineMeshes(IList<CombineableMesh> combineableMeshes)
 		{
 			IList<ObjectModelInfo> meshInfos = MeshUtil.GetMeshInfos(combineableMeshes);
-			ModelInfo combinedMeshes = MeshUtil.CombineMeshes(gameObject, meshInfos);
+			ModelInfo combinedMeshes = MeshUtil.CombineMeshes(base.gameObject, meshInfos);
 			ReceiveCombinedMeshAndDespawn(combinedMeshes);
 		}
 
 		private IEnumerator CombineMeshesAsync(IList<CombineableMesh> combineableMeshes)
 		{
 			_isCombiningMeshes = true;
-			yield return MeshUtil.CombineMeshesAsync(meshInfos: MeshUtil.GetMeshInfos(combineableMeshes), parentGO: gameObject, meshReceiveCallback: ReceiveCombinedMeshAndDespawn);
+			yield return MeshUtil.CombineMeshesAsync(meshInfos: MeshUtil.GetMeshInfos(combineableMeshes), parentGO: base.gameObject, meshReceiveCallback: ReceiveCombinedMeshAndDespawn);
 		}
 
 		private void UpdateToCombinedMesh(ModelInfo combinedMeshes)
 		{
 			if (combinedMeshes != null)
 			{
-				combinedMeshes.Mesh.name = name + "_combined";
+				combinedMeshes.Mesh.name = base.name + "_combined";
 				_meshFilter.mesh = combinedMeshes.Mesh;
 				_meshRenderer.materials = combinedMeshes.Materials;
 				_meshRenderer.enabled = true;
@@ -178,7 +178,7 @@ namespace SYBO.Subway.Level.Placeholders.Lifecycles
 			PlaceholderPrefabProviderBase component = GetComponent<PlaceholderPrefabProviderBase>();
 			if (component == null)
 			{
-				SDebug.LogError("ModelSelectionPlaceholderLifecycle: Missing a PlaceholderPrefabProvider at " + Utils.GetLongName(transform), this);
+				SDebug.LogError("ModelSelectionPlaceholderLifecycle: Missing a PlaceholderPrefabProvider at " + Utils.GetLongName(base.transform), this);
 				return;
 			}
 			for (int i = 0; i < component.PrefabCount; i++)

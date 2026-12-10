@@ -52,13 +52,13 @@ public class TutorialEndGameMissionPopup : CharacterPopup
 	private void OkClicked()
 	{
 		UIScreenController.Instance.QueuePopup("Mission_popup");
-		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 		UIScreenController.Instance.CloseActivePopups(screenName);
 	}
 
 	private void CloseClicked()
 	{
-		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 		UIScreenController.Instance.CloseActivePopups(screenName);
 	}
 }

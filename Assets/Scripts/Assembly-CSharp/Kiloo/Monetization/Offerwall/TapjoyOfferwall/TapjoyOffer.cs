@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
@@ -101,14 +102,15 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				if (_texture != value)
 				{
 					_texture = value;
-					if (textureChanged != null)
+					if (this.textureChanged != null)
 					{
-						textureChanged();
+						this.textureChanged();
 					}
 				}
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event Action textureChanged;
 
 		public TapjoyOffer(string name, string amount, string cost, string payout, string iconURL, string iconURLMedium, string redirectURL, string storeID, string type)

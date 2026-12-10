@@ -13,7 +13,7 @@ namespace SYBO.Subway.Managers
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 			CombineGroundModels();
 		}
 

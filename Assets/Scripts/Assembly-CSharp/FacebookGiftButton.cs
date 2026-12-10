@@ -19,7 +19,7 @@ public class FacebookGiftButton : MonoBehaviour
 		title.text = earnerTitle;
 		description.text = earnerDesc;
 		_onClickDelegate = onClickDelegate;
-		gameObject.GetComponent<UIDragScrollView>().scrollView = _panel;
+		base.gameObject.GetComponent<UIDragScrollView>().scrollView = _panel;
 	}
 
 	private void OnClick()

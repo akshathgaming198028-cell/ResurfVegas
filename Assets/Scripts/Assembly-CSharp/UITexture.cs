@@ -165,7 +165,7 @@ public class UITexture : UIBasicSprite
 	{
 		get
 		{
-			Vector2 vector = pivotOffset;
+			Vector2 vector = base.pivotOffset;
 			float num = (0f - vector.x) * (float)mWidth;
 			float num2 = (0f - vector.y) * (float)mHeight;
 			float num3 = num + (float)mWidth;
@@ -180,11 +180,11 @@ public class UITexture : UIBasicSprite
 				float num10 = 1f;
 				if (num5 > 0 && num6 > 0 && (mType == Type.Simple || mType == Type.Filled))
 				{
-					if ((num5 & 1) != 0)
+					if (((uint)num5 & (true ? 1u : 0u)) != 0)
 					{
 						num7++;
 					}
-					if ((num6 & 1) != 0)
+					if (((uint)num6 & (true ? 1u : 0u)) != 0)
 					{
 						num8++;
 					}
@@ -254,7 +254,7 @@ public class UITexture : UIBasicSprite
 			return;
 		}
 		Texture texture = mainTexture;
-		if (!(texture == null) && (mType == Type.Simple || mType == Type.Filled || !hasBorder) && texture != null)
+		if (!(texture == null) && (mType == Type.Simple || mType == Type.Filled || !base.hasBorder) && texture != null)
 		{
 			int num = texture.width;
 			int num2 = texture.height;
@@ -266,8 +266,8 @@ public class UITexture : UIBasicSprite
 			{
 				num2++;
 			}
-			width = num;
-			height = num2;
+			base.width = num;
+			base.height = num2;
 		}
 	}
 
@@ -298,12 +298,12 @@ public class UITexture : UIBasicSprite
 			if (num6 < num5)
 			{
 				float num7 = (num3 - num4 * num6) / num3 * 0.5f;
-				drawRegion = new Vector4(num7, 0f, 1f - num7, 1f);
+				base.drawRegion = new Vector4(num7, 0f, 1f - num7, 1f);
 			}
 			else
 			{
 				float num8 = (num4 - num3 / num6) / num4 * 0.5f;
-				drawRegion = new Vector4(0f, num8, 1f, 1f - num8);
+				base.drawRegion = new Vector4(0f, num8, 1f, 1f - num8);
 			}
 		}
 	}

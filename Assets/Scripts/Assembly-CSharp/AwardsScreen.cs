@@ -93,7 +93,7 @@ public class AwardsScreen : UIScreen
 					awardCellReferences2.awardFinishedCellHelper.InitCell(item.award);
 					break;
 				case AwardCellType.TITLE:
-					awardCellReferences2.awarsTitleHelper.Setup(Strings.Get(StringID.AWARDS_LIST_HEADER), new Color(0f, 74f / 255f, 128f / 255f, 1f), -150f);
+					awardCellReferences2.awarsTitleHelper.Setup(Strings.Get(StringID.AWARDS_LIST_HEADER), new Color(0f, 0.2901961f, 0.5019608f, 1f), -150f);
 					break;
 				}
 			}

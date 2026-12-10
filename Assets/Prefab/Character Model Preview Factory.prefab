@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1338168286755801}
+  m_IsPrefabParent: 1
+--- !u!1 &1338168286755801
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4174388002385354}
+  - 114: {fileID: 114550876190306846}
+  - 114: {fileID: 114165235570773003}
+  m_Layer: 29
+  m_Name: Character Model Preview Factory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4174388002385354
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1338168286755801}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.873657, y: 3.651001, z: 9.166016}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114550876190306846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1338168286755801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9265b1d60cde8f802b10e3d67adf925, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  characterModelPreviewPrefab: {fileID: 1781737289486033, guid: 5b5bae4137051044fa5e867cab60ae4b, type: 2}
+  characterAssetFactory: {fileID: 114165235570773003}
+  facebookIdle: {fileID: 7400000, guid: ff8af8d59aca10e4abe7aa6cd2bd8c18, type: 2}
+  defaultEventScreenPose: {fileID: 7400000, guid: 4291f46704bd7f047905d9c988dd15a7, type: 2}
+  defaultEnventScreenIdle: {fileID: 0}
+  eventScreenShader: {fileID: 4800000, guid: c71c8cbd556576847bc260b90df056c3, type: 3}
+  eventScreenOutfitShader: {fileID: 0}
+  _nameEventScreenCharacterFadeFactor: 0.6
+  _nameEventScreenShadowFadeFactor: 0.7
+--- !u!114 &114165235570773003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1338168286755801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b510bcd2a9c633cf1c7b9055ed8519f1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

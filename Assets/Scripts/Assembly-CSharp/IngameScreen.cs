@@ -95,13 +95,13 @@ public class IngameScreen : UIScreen
 
 	private bool _isMultiplierLabelUpdated;
 
-	public Color SCOREBOOSTER_ACTIVE_COLOR = new Color(191f / 255f, 233f / 255f, 253f / 255f);
+	public Color SCOREBOOSTER_ACTIVE_COLOR = new Color(0.7490196f, 0.9137255f, 0.99215686f);
 
-	private Color SCOREBOOSTER_ELECTRICBLUE = new Color(0f, 156f / 255f, 1f);
+	private Color SCOREBOOSTER_ELECTRICBLUE = new Color(0f, 52f / 85f, 1f);
 
 	private Color SCOREBOOSTER_WHITE = new Color(1f, 1f, 1f);
 
-	public Color MULTIPLIER_LABEL_ORIGINAL_COLOR = new Color(1f, 219f / 255f, 0f);
+	public Color MULTIPLIER_LABEL_ORIGINAL_COLOR = new Color(1f, 73f / 85f, 0f);
 
 	[SerializeField]
 	private GameObject itemHuntCounter;
@@ -268,7 +268,7 @@ public class IngameScreen : UIScreen
 
 	private void OnPauseChange(bool pause)
 	{
-		if (!pause && gameObject.activeSelf && gameObject.activeInHierarchy)
+		if (!pause && base.gameObject.activeSelf && base.gameObject.activeInHierarchy)
 		{
 			if (_currentHeadstartState == SpeedometerState.active)
 			{
@@ -475,7 +475,7 @@ public class IngameScreen : UIScreen
 
 	private void DeactivateScoreboosterSpeedometer()
 	{
-		if (gameObject.activeSelf)
+		if (base.gameObject.activeSelf)
 		{
 			if (_currentScoreboosterState == SpeedometerState.active && !_jetpackIsActive)
 			{

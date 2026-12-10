@@ -30,18 +30,18 @@ public class DoubleCoins : CharacterModifier
 	{
 		numberOfAnimationBlinks = 0;
 		GameStats.Instance.pickedUpPowerups++;
-		Paused = false;
+		base.Paused = false;
 		stop = StopSignal.DONT_STOP;
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleCoinsMysteryPowerup);
-		float duration = Powerup.timeLeft;
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleCoinsMysteryPowerup);
+		float duration = base.Powerup.timeLeft;
 		StartDoubleCoins();
-		while (Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
 		{
-			ratio = Powerup.timeLeft / duration;
+			ratio = base.Powerup.timeLeft / duration;
 			yield return null;
 		}
 		StopDoubleCoins();
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}
@@ -49,7 +49,7 @@ public class DoubleCoins : CharacterModifier
 
 	public override void ExpireSoon()
 	{
-		Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
+		base.Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
 	}
 
 	public override void Reset()
@@ -60,7 +60,7 @@ public class DoubleCoins : CharacterModifier
 
 	public void StartDoubleCoins()
 	{
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleCoinsMysteryPowerup);
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleCoinsMysteryPowerup);
 		UIScreenController.Instance.messageHelper.ShowMessage(Strings.Get(Upgrades.upgrades[PowerupType.doubleCoinsMysteryPowerup].name), true);
 		HasDoubleCoinsModifier = true;
 	}

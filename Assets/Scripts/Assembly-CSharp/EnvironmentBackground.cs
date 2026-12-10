@@ -35,7 +35,7 @@ public class EnvironmentBackground : MonoBehaviour
 
 	private void Awake()
 	{
-		_transform = transform;
+		_transform = base.transform;
 		_plane.SetActive(true);
 		if (DemoVideoModeManager.IsEnabled)
 		{

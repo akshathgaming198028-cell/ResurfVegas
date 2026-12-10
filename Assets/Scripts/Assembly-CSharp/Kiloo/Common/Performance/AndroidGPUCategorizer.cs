@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -27,6 +28,7 @@ namespace Kiloo.Common.Performance
 			}
 		}
 
+		[method: MethodImpl(32)]
 		private static event UknownGPUHandler _unknownGPUHandler;
 
 		public static bool IsSupportedOnPlatform()
@@ -37,7 +39,7 @@ namespace Kiloo.Common.Performance
 		public static void Initialize(CategoryThresholds thresholds, UknownGPUHandler unknownGPUHandler = null)
 		{
 			_gpuScores = LoadGPUScores();
-			_unknownGPUHandler = unknownGPUHandler;
+			AndroidGPUCategorizer._unknownGPUHandler = unknownGPUHandler;
 			_isInitialized = true;
 			CalculateGpuCaterogy(thresholds);
 		}
@@ -46,7 +48,7 @@ namespace Kiloo.Common.Performance
 		{
 			if (_isInitialized)
 			{
-				gpuCategory = GetCategory(_gpuScores, thresholds, _unknownGPUHandler);
+				gpuCategory = GetCategory(_gpuScores, thresholds, AndroidGPUCategorizer._unknownGPUHandler);
 			}
 		}
 

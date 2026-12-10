@@ -16,7 +16,7 @@ namespace InAppPurchase.Internal
 					receipt = transactionReceiptBase64
 				};
 				string itemRequested = InAppManager.instance.itemRequested;
-				purchaseValidationServer.ValidatePurchase(purchaseValidationRequest, (PurchaseValidationRequest request) =>
+				purchaseValidationServer.ValidatePurchase(purchaseValidationRequest, delegate(PurchaseValidationRequest request)
 				{
 					completeHandler(purchaseValidationRequest.result);
 					if (request.result.receiptStatus == ReceiptStatus.Valid)

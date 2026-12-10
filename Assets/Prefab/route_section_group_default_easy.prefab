@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1213399350682987}
+  m_IsPrefabParent: 1
+--- !u!1 &1213399350682987
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4944408104632365}
+  - 114: {fileID: 114282550874338395}
+  m_Layer: 0
+  m_Name: route_section_group_default_easy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4944408104632365
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1213399350682987}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114282550874338395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1213399350682987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c311ae1bb29dd99b4a345c44f86ac259, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _routeSections:
+  - Weight: 10
+    Prefab: {fileID: 114472090018149302, guid: bc1e815053648a94da4fe8521c29554a, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114309867068328592, guid: 5966d53b0a731e24abe21422592901f4, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114722043237225020, guid: b2ab8092448a7d94fa3c18bce8276ee2, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114498869450623334, guid: 92895f071f760da4fbef0d999fa8386f, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114181541862419021, guid: d445dc5f7d2c86e4e9256965b5d24722, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114750416101111261, guid: 98c281ac5e2ab00489f581777969653e, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114627640470431530, guid: cf0724fe30a143443a192b156a386109, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114006327100746009, guid: 18c585365f4a3d94c86e23a28424694c, type: 2}

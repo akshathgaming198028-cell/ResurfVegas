@@ -45,7 +45,7 @@ public class Glow : MonoBehaviour
 			if (meshRenderer != null)
 			{
 				meshRenderer.enabled = false;
-				enabled = false;
+				base.enabled = false;
 				Object.Destroy(meshRenderer);
 				meshRenderer = null;
 			}
@@ -61,7 +61,7 @@ public class Glow : MonoBehaviour
 		if (meshRenderer != null)
 		{
 			meshRenderer.enabled = visible;
-			enabled = visible;
+			base.enabled = visible;
 		}
 	}
 }

@@ -54,7 +54,7 @@ public class NotEnoughCurencyPopup : UIScreen
 		{
 			uiContentCoins.SetActive(true);
 			uiContentKeys.SetActive(false);
-			if (parentScreen == "CharacterNameEventPopup")
+			if (base.parentScreen == "CharacterNameEventPopup")
 			{
 				Flurry.LogEvent("Attempt to buy coins for Wordy Weekend");
 			}
@@ -63,7 +63,7 @@ public class NotEnoughCurencyPopup : UIScreen
 		{
 			uiContentCoins.SetActive(false);
 			uiContentKeys.SetActive(true);
-			if (parentScreen == "CharacterNameEventPopup")
+			if (base.parentScreen == "CharacterNameEventPopup")
 			{
 				Flurry.LogEvent("Attempt to buy keys for the Wordy Weekend");
 			}
@@ -134,7 +134,7 @@ public class NotEnoughCurencyPopup : UIScreen
 		case PopupClosingAction.buy:
 			InAppManager.instance.NativePurchaseInappPack("1");
 			InAppManager.instance.DeletePopupData();
-			if (parentScreen == "CharacterNameEventPopup" && !_popupData.isErrorMessage)
+			if (base.parentScreen == "CharacterNameEventPopup" && !_popupData.isErrorMessage)
 			{
 				if (_popupData.isCoinsPack)
 				{
@@ -149,7 +149,7 @@ public class NotEnoughCurencyPopup : UIScreen
 		case PopupClosingAction.ok:
 			InAppManager.instance.NativePurchaseFail("0");
 			InAppManager.instance.DeletePopupData();
-			if (parentScreen == "CharacterNameEventPopup" && !_popupData.isErrorMessage)
+			if (base.parentScreen == "CharacterNameEventPopup" && !_popupData.isErrorMessage)
 			{
 				if (_popupData.isCoinsPack)
 				{
@@ -164,7 +164,7 @@ public class NotEnoughCurencyPopup : UIScreen
 		case PopupClosingAction.cancel:
 			InAppManager.instance.NativePurchaseInappPack("0");
 			InAppManager.instance.DeletePopupData();
-			if (parentScreen == "CharacterNameEventPopup" && !_popupData.isErrorMessage)
+			if (base.parentScreen == "CharacterNameEventPopup" && !_popupData.isErrorMessage)
 			{
 				if (_popupData.isCoinsPack)
 				{

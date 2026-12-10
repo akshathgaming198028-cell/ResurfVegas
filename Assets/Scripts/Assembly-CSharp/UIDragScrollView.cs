@@ -19,7 +19,7 @@ public class UIDragScrollView : MonoBehaviour
 
 	private void OnEnable()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 		if (scrollView == null && draggablePanel != null)
 		{
 			scrollView = draggablePanel;
@@ -59,7 +59,7 @@ public class UIDragScrollView : MonoBehaviour
 			mScroll = scrollView;
 			mAutoFind = false;
 		}
-		if ((bool)scrollView && enabled && NGUITools.GetActive(gameObject))
+		if ((bool)scrollView && base.enabled && NGUITools.GetActive(base.gameObject))
 		{
 			scrollView.Press(pressed);
 			if (!pressed && mAutoFind)

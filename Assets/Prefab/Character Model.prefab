@@ -1,0 +1,453 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1874885937167113}
+  m_IsPrefabParent: 1
+--- !u!1 &1874885937167113
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4797204195881062}
+  - 114: {fileID: 114923089007090663}
+  m_Layer: 0
+  m_Name: Character Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4797204195881062
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1874885937167113}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4430269288929899}
+  - {fileID: 4762810381540253}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114923089007090663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1874885937167113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0bf1c0983385695b397053872a83b08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _rigPrefab: {fileID: 1447918997946143, guid: 5446e712c310d474080a7e80b52d9ba8, type: 2}
+  ShadowPrefab: {fileID: 1394266864150531, guid: b8c71460c5dfd70489805b3b8ab5eac6, type: 2}
+  rigController: {fileID: 1345987657390200}
+  focusPoint: {fileID: 1166356861097408}
+  charaterAssetFactoryPrefab: {fileID: 0}
+  topRunIdleAnimation: {fileID: 114157257406374716}
+  _shadowPrefab: {fileID: 1394266864150531, guid: b8c71460c5dfd70489805b3b8ab5eac6, type: 2}
+  _rigController: {fileID: 1345987657390200}
+  _focusPoint: {fileID: 1166356861097408}
+  _sprayCanPrefab: {fileID: 1912890217118221, guid: 88f83043a5f4e2245bea8fa041520e0b, type: 2}
+  _coinMagnetPrefab: {fileID: 1938837947570019, guid: 3d382f54f14a1c3439ae4104111049b2, type: 2}
+  _jetpackPrefab: {fileID: 1464828866832405, guid: c1f713b76ea18ea4896e98514b56077b, type: 2}
+  _pogostickPrefab: {fileID: 1851336547658746, guid: efa6f469fa177eb4caaf22fc00fe0085, type: 2}
+  _topRunIdleAnimation: {fileID: 114157257406374716}
+--- !u!1 &1166356861097408
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4430269288929899}
+  m_Layer: 0
+  m_Name: FocusPoint_
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4430269288929899
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1166356861097408}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.80000025, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4797204195881062}
+  m_RootOrder: 0
+--- !u!1 &1345987657390200
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4762810381540253}
+  - 114: {fileID: 114616822388181526}
+  - 114: {fileID: 114474858064819391}
+  - 114: {fileID: 114528466007394557}
+  - 114: {fileID: 114157257406374716}
+  m_Layer: 0
+  m_Name: RigController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4762810381540253
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1345987657390200}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4797204195881062}
+  m_RootOrder: 1
+--- !u!114 &114616822388181526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1345987657390200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78c3d2be02deb9a9a1957681f4929030, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  AnimationSpeedUpFactor: 0.5
+--- !u!114 &114474858064819391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1345987657390200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ab3ca0a3e49d98ad449166e484144c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  TargetAnimation: {fileID: 0}
+  AudioClips: []
+  run__LeftFoot:
+    Clip: {fileID: 8300000, guid: 39d8258cd24040b49adaed09537f011d, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.06
+    maxVolume: 0.4
+    Rollof: 1
+  run__RightFoot:
+    Clip: {fileID: 8300000, guid: 7a7e3f1bffb158245b666ab5ad00b268, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.06
+    maxVolume: 0.4
+    Rollof: 1
+  superRun__LeftFoot:
+    Clip: {fileID: 8300000, guid: 945507f0a737b0d42841536d0b8ec3f2, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.6
+    maxVolume: 0.95
+    Rollof: 1
+  superRun__RightFoot:
+    Clip: {fileID: 8300000, guid: 423af81563cf5f8438a58519a05ea6b0, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.6
+    maxVolume: 0.95
+    Rollof: 1
+  groundLeft:
+    Clip: {fileID: 8300000, guid: 39d8258cd24040b49adaed09537f011d, type: 3}
+    minPitch: 0.8
+    maxPitch: 0.95
+    minVolume: 0.1
+    maxVolume: 0.7
+    Rollof: 1
+  groundRight:
+    Clip: {fileID: 8300000, guid: 7a7e3f1bffb158245b666ab5ad00b268, type: 3}
+    minPitch: 0.95
+    maxPitch: 1.1
+    minVolume: 0.1
+    maxVolume: 0.7
+    Rollof: 1
+  groundLeft_super:
+    Clip: {fileID: 8300000, guid: 945507f0a737b0d42841536d0b8ec3f2, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0
+    maxVolume: 1
+    Rollof: 1
+  groundRight_super:
+    Clip: {fileID: 8300000, guid: 423af81563cf5f8438a58519a05ea6b0, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0
+    maxVolume: 1
+    Rollof: 1
+  jump:
+    Clip: {fileID: 8300000, guid: 5092be9b07ecbea43865639878fe1680, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.6
+    maxVolume: 0.8
+    Rollof: 1
+  roll:
+    Clip: {fileID: 8300000, guid: b15cd26e1d7b2634780b912b33b205b8, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.5
+    maxVolume: 0.7
+    Rollof: 1
+  landing:
+    Clip: {fileID: 8300000, guid: 1f5f49009a4204f43a8efd79dc94fa98, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.4
+    maxVolume: 0.6
+    Rollof: 1
+  h_jump:
+    Clip: {fileID: 0}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.5
+    maxVolume: 0.7
+    Rollof: 1
+  h_roll:
+    Clip: {fileID: 8300000, guid: 3420f20bbe925d54a913bf5d0772394d, type: 3}
+    minPitch: 1.2
+    maxPitch: 1.5
+    minVolume: 0.1
+    maxVolume: 0.4
+    Rollof: 1
+  h_kick:
+    Clip: {fileID: 8300000, guid: 5fd0a9c0c777b6c48ab7b1d60b976cec, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.3
+    maxVolume: 0.6
+    Rollof: 1
+  h_miniKick:
+    Clip: {fileID: 8300000, guid: 5fd0a9c0c777b6c48ab7b1d60b976cec, type: 3}
+    minPitch: 0.6
+    maxPitch: 0.8
+    minVolume: 0
+    maxVolume: 0.23
+    Rollof: 1
+  h_long:
+    Clip: {fileID: 8300000, guid: defa05e1f61384342aca505c85963fdf, type: 3}
+    minPitch: 0.5
+    maxPitch: 3
+    minVolume: 0.2
+    maxVolume: 0.8
+    Rollof: 1
+  h_mid:
+    Clip: {fileID: 8300000, guid: 3dd2e4f127cb2e84bae5b901358f57e8, type: 3}
+    minPitch: 0.5
+    maxPitch: 3
+    minVolume: 0.2
+    maxVolume: 0.8
+    Rollof: 1
+  h_short:
+    Clip: {fileID: 8300000, guid: 3420f20bbe925d54a913bf5d0772394d, type: 3}
+    minPitch: 0.5
+    maxPitch: 3
+    minVolume: 0.3
+    maxVolume: 0.9
+    Rollof: 1
+  h_landingGrind:
+    Clip: {fileID: 8300000, guid: 1a66c511f3122d44cbf10084ca48eeaf, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.5
+    maxVolume: 0.7
+    Rollof: 1
+  superJump:
+    Clip: {fileID: 8300000, guid: 952f813b47deaa341853880c8d33e95e, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.7
+    maxVolume: 1
+    Rollof: 1
+  idlePaintSpray:
+    Clip: {fileID: 8300000, guid: 2722fb18426b8424ca1e1cf27271ca04, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.4
+    minVolume: 0.055
+    maxVolume: 0.12
+    Rollof: 1
+  idlePaintSprayHigh:
+    Clip: {fileID: 8300000, guid: 2722fb18426b8424ca1e1cf27271ca04, type: 3}
+    minPitch: 1.1
+    maxPitch: 1.4
+    minVolume: 0.055
+    maxVolume: 0.12
+    Rollof: 1
+  idlePaintShake:
+    Clip: {fileID: 8300000, guid: a86234c205bec324eb33fa1c1f370ef4, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.1
+    maxVolume: 0.2
+    Rollof: 1
+  deathMovingTrain:
+    Clip: {fileID: 8300000, guid: 9324608f159d2cf4daea73cec799cf7e, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.8
+    maxVolume: 0.9
+    Rollof: 1
+  deathBodyfall:
+    Clip: {fileID: 8300000, guid: dc8d294c5773c714f98210b57d3565a2, type: 3}
+    minPitch: 0.8
+    maxPitch: 1.1
+    minVolume: 0.8
+    maxVolume: 0.9
+    Rollof: 1
+  audioStateLoop: {fileID: 0}
+  playPaintSound: 1
+--- !u!114 &114528466007394557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1345987657390200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b7af6ccc8a793c420cfd81b685fa69, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  TargetObjects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  Actions:
+  - clip: idlePaintOld
+    KeyFrame: 1
+    state: 0
+  - clip: idlePaintOld
+    KeyFrame: 12
+    state: 0
+  - clip: idlePaintOld
+    KeyFrame: 150
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 156
+    state: 0
+  - clip: idlePaintOld
+    KeyFrame: 200
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 212
+    state: 0
+  - clip: idlePaintOld
+    KeyFrame: 350
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 235
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 240
+    state: 0
+  - clip: idlePaintOld
+    KeyFrame: 237
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 310
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 315
+    state: 0
+  - clip: idlePaintOld
+    KeyFrame: 350
+    state: 1
+  - clip: idlePaintOld
+    KeyFrame: 360
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 5
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 22
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 114
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 119
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 136
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 148
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 207
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 225
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 271
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 279
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 304
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 321
+    state: 0
+  - clip: idlePaint
+    KeyFrame: 518
+    state: 1
+  - clip: idlePaint
+    KeyFrame: 534
+    state: 0
+--- !u!114 &114157257406374716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1345987657390200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 247f7c24122d1368ec0e9a314f9a9c2b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  PlayIdleAnimations: 0
+  paused: 0
+  topRunStart: {fileID: 7400000, guid: 66c276b6502d54c4cac71d5488df4bfe, type: 2}
+  topRunIdles:
+  - {fileID: 7400000, guid: c54812072237858468ef32b1be56fc2c, type: 2}
+  topRunHandMiss:
+  - {fileID: 7400000, guid: 5b89b7cf65899b046b92ba505a158085, type: 2}
+  topRunHandHit:
+  - clip: {fileID: 7400000, guid: ba58e69026ec95d4083e8d1b0c324b72, type: 2}
+    propability: 40
+  - clip: {fileID: 7400000, guid: 95ab1f7b8e61a5b458582e9a0b788491, type: 2}
+    propability: 20
+  - clip: {fileID: 7400000, guid: 0c478ab049c67bd458a7e6e3ee61e72a, type: 2}
+    propability: 40

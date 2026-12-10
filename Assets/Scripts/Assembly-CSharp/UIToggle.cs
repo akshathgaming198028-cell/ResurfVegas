@@ -166,7 +166,7 @@ public class UIToggle : UIWidgetContainer
 
 	private void OnClick()
 	{
-		if (enabled && isColliderEnabled && UICamera.currentTouchID != -2)
+		if (base.enabled && isColliderEnabled && UICamera.currentTouchID != -2)
 		{
 			value = !value;
 		}

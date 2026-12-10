@@ -36,7 +36,7 @@ public class PropertyBinding : MonoBehaviour
 		UpdateTarget();
 		if (update == UpdateCondition.OnStart)
 		{
-			enabled = false;
+			base.enabled = false;
 		}
 	}
 

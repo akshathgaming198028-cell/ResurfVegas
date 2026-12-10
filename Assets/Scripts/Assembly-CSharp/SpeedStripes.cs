@@ -168,7 +168,7 @@ public class SpeedStripes : MonoBehaviour, IRouteEffectGUIListener
 		{
 			_animator.SetBool(id_Active, true);
 		}
-		StartCoroutine(pTween.To(time, (float t) =>
+		StartCoroutine(pTween.To(time, delegate(float t)
 		{
 			_material.SetColor("_MainColor", Color.Lerp(currentColor, colorTargetColor, t));
 		}));
@@ -177,7 +177,7 @@ public class SpeedStripes : MonoBehaviour, IRouteEffectGUIListener
 	private void Deactivate(float time, Color colorTarget)
 	{
 		Color currentColor = _material.GetColor("_MainColor");
-		StartCoroutine(pTween.To(time, (float t) =>
+		StartCoroutine(pTween.To(time, delegate(float t)
 		{
 			_material.SetColor("_MainColor", Color.Lerp(currentColor, colorTarget, t));
 			if (t == 1f)

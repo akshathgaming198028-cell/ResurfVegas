@@ -55,7 +55,7 @@ public class UIProgressBar : UIWidgetContainer
 		{
 			if (mTrans == null)
 			{
-				mTrans = transform;
+				mTrans = base.transform;
 			}
 			return mTrans;
 		}
@@ -67,7 +67,7 @@ public class UIProgressBar : UIWidgetContainer
 		{
 			if (mCam == null)
 			{
-				mCam = NGUITools.FindCameraForLayer(gameObject.layer);
+				mCam = NGUITools.FindCameraForLayer(base.gameObject.layer);
 			}
 			return mCam;
 		}
@@ -433,32 +433,32 @@ public class UIProgressBar : UIWidgetContainer
 
 	public virtual void OnPan(Vector2 delta)
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			switch (mFill)
 			{
 			case FillDirection.LeftToRight:
 			{
-				float num7 = (value = Mathf.Clamp01(mValue + delta.x));
-				mValue = num7;
+				float num8 = (value = Mathf.Clamp01(mValue + delta.x));
+				mValue = num8;
 				break;
 			}
 			case FillDirection.RightToLeft:
 			{
-				float num5 = (value = Mathf.Clamp01(mValue - delta.x));
-				mValue = num5;
+				float num6 = (value = Mathf.Clamp01(mValue - delta.x));
+				mValue = num6;
 				break;
 			}
 			case FillDirection.BottomToTop:
 			{
-				float num3 = (value = Mathf.Clamp01(mValue + delta.y));
-				mValue = num3;
+				float num4 = (value = Mathf.Clamp01(mValue + delta.y));
+				mValue = num4;
 				break;
 			}
 			case FillDirection.TopToBottom:
 			{
-				float num = (value = Mathf.Clamp01(mValue - delta.y));
-				mValue = num;
+				float num2 = (value = Mathf.Clamp01(mValue - delta.y));
+				mValue = num2;
 				break;
 			}
 			}

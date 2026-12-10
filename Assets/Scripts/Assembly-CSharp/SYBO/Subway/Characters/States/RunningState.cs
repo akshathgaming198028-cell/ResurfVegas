@@ -76,7 +76,7 @@ namespace SYBO.Subway.Characters.States
 		{
 			base.Awake();
 			_characterTransform = _character.transform;
-			_character.OnStumble += (Character.StumbleType stumbleType, Character.StumbleHorizontalHit horizontalHit, Character.StumbleVerticalHit verticalHit, string colliderName, bool safeStumble) =>
+			_character.OnStumble += delegate
 			{
 				_character.CharacterCamera.Shake();
 			};

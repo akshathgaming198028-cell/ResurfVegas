@@ -1,5 +1,6 @@
 #define ENABLE_ERROR_LOGS
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Plugins.AdColony.Internal;
 using UnityEngine;
 
@@ -9,10 +10,13 @@ namespace Kiloo.Plugins.AdColony
 	{
 		private static IAdColonyPlatformBridge _platformBridge;
 
+		[method: MethodImpl(32)]
 		public static event AdColonyV4VCRewardEvent onV4VCReward;
 
+		[method: MethodImpl(32)]
 		public static event AdColonyAdAttemptFinishEvent onAdAttemptFinished;
 
+		[method: MethodImpl(32)]
 		public static event AdColonyAdStartEvent onAdStarted;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -33,25 +37,25 @@ namespace Kiloo.Plugins.AdColony
 
 		private static void OnV4VCRewardCallback(bool success)
 		{
-			if (onV4VCReward != null)
+			if (AdColony.onV4VCReward != null)
 			{
-				onV4VCReward(success);
+				AdColony.onV4VCReward(success);
 			}
 		}
 
 		private static void OnAdAttemptFinishedCallback()
 		{
-			if (onAdAttemptFinished != null)
+			if (AdColony.onAdAttemptFinished != null)
 			{
-				onAdAttemptFinished();
+				AdColony.onAdAttemptFinished();
 			}
 		}
 
 		private static void OnAdStartedCallback()
 		{
-			if (onAdStarted != null)
+			if (AdColony.onAdStarted != null)
 			{
-				onAdStarted();
+				AdColony.onAdStarted();
 			}
 		}
 

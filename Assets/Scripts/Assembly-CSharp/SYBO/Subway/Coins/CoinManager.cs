@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Utilities;
 using SYBO.Components.Utilities;
@@ -21,11 +22,12 @@ namespace SYBO.Subway.Coins
 
 		private Character _character;
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnCoinCollected;
 
 		protected void Start()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 			_character = Character.Instance;
 			_gameStats = GameStats.Instance;
 		}
@@ -120,9 +122,9 @@ namespace SYBO.Subway.Coins
 
 		private void RaiseOnCoinCollected()
 		{
-			if (OnCoinCollected != null)
+			if (this.OnCoinCollected != null)
 			{
-				OnCoinCollected(this, EventArgs.Empty);
+				this.OnCoinCollected(this, EventArgs.Empty);
 			}
 		}
 

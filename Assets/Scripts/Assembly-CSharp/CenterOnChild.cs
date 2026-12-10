@@ -32,7 +32,7 @@ public class CenterOnChild : MonoBehaviour
 
 	private void OnDragFinished()
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			Recenter();
 		}
@@ -47,10 +47,10 @@ public class CenterOnChild : MonoBehaviour
 	{
 		if (mDrag == null)
 		{
-			mDrag = NGUITools.FindInParents<UIScrollView>(gameObject);
+			mDrag = NGUITools.FindInParents<UIScrollView>(base.gameObject);
 			if (mDrag == null)
 			{
-				enabled = false;
+				base.enabled = false;
 				return;
 			}
 			mDrag.onDragFinished = OnDragFinished;
@@ -108,10 +108,10 @@ public class CenterOnChild : MonoBehaviour
 	{
 		if (mDrag == null)
 		{
-			mDrag = NGUITools.FindInParents<UIScrollView>(gameObject);
+			mDrag = NGUITools.FindInParents<UIScrollView>(base.gameObject);
 			if (mDrag == null)
 			{
-				enabled = false;
+				base.enabled = false;
 				return;
 			}
 			mDrag.onDragFinished = OnDragFinished;
@@ -183,10 +183,10 @@ public class CenterOnChild : MonoBehaviour
 	{
 		if (mDrag == null)
 		{
-			mDrag = NGUITools.FindInParents<UIScrollView>(gameObject);
+			mDrag = NGUITools.FindInParents<UIScrollView>(base.gameObject);
 			if (mDrag == null)
 			{
-				enabled = false;
+				base.enabled = false;
 				return false;
 			}
 			mDrag.onDragFinished = OnDragFinished;

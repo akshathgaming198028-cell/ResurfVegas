@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using JetBrains.Annotations;
@@ -183,6 +184,7 @@ namespace Kiloo.Plugins.GameCenter
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public static event AuthenticateHandler authenticationEvent;
 
 		private static void _GameCenterInit(string gameObject)
@@ -389,7 +391,7 @@ namespace Kiloo.Plugins.GameCenter
 				if (_instance != null)
 				{
 					int context = 0;
-					context = PluginUtil.CheckInHandler((InternalLoadPhotoCompletionHandler)((int imgWidth, int imgHeight, string error) =>
+					context = PluginUtil.CheckInHandler((InternalLoadPhotoCompletionHandler)delegate(int imgWidth, int imgHeight, string error)
 					{
 						Texture2D texture2D = null;
 						if (imgWidth != 0 && imgHeight != 0)
@@ -410,7 +412,7 @@ namespace Kiloo.Plugins.GameCenter
 						{
 							completionHandler(playerID, texture2D, error);
 						}
-					}), _instance);
+					}, _instance);
 					_GameCenterLoadPhoto(playerID, (int)size, context);
 				}
 				else
@@ -471,7 +473,7 @@ namespace Kiloo.Plugins.GameCenter
 			{
 				if (_instance != null)
 				{
-					int handlerContext = PluginUtil.CheckInHandler((LoadLeaderboardCompletionHandler)((Leaderboard leaderboard, string error) =>
+					int handlerContext = PluginUtil.CheckInHandler((LoadLeaderboardCompletionHandler)delegate(Leaderboard leaderboard, string error)
 					{
 						if (completionHandler != null)
 						{
@@ -485,7 +487,7 @@ namespace Kiloo.Plugins.GameCenter
 							}
 							completionHandler(leaderboard, error);
 						}
-					}), _instance);
+					}, _instance);
 					_GameCenterLoadLeaderboard(category, (int)playerScope, (int)timeScope, rangeBegin, rangeCount, handlerContext);
 				}
 				else
@@ -505,7 +507,7 @@ namespace Kiloo.Plugins.GameCenter
 			{
 				if (_instance != null)
 				{
-					int handlerContext = PluginUtil.CheckInHandler((LoadLeaderboardCompletionHandler)((Leaderboard leaderboard, string error) =>
+					int handlerContext = PluginUtil.CheckInHandler((LoadLeaderboardCompletionHandler)delegate(Leaderboard leaderboard, string error)
 					{
 						if (completionHandler != null)
 						{
@@ -516,7 +518,7 @@ namespace Kiloo.Plugins.GameCenter
 							}
 							completionHandler(leaderboard, error);
 						}
-					}), _instance);
+					}, _instance);
 					_GameCenterLoadLeaderboardForIDs(category, string.Join('|'.ToString(CultureInfo.InvariantCulture), playerIDs), (int)timeScope, handlerContext);
 				}
 				else
@@ -653,7 +655,7 @@ namespace Kiloo.Plugins.GameCenter
 		private void OnGameCenterAuthenticationEvent(string param)
 		{
 			_initialAuthenticationComplete = true;
-			AuthenticateHandler authenticateHandler = authenticationEvent;
+			AuthenticateHandler authenticateHandler = GameCenter.authenticationEvent;
 			if (authenticateHandler != null)
 			{
 				string[] array = param.Split('|');

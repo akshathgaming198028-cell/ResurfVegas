@@ -25,24 +25,24 @@ namespace SYBO.Components.Utilities.Examples
 
 		private IEnumerator MusicSpawner()
 		{
-			AudioSource music = pool.Spawn(musicPrefab);
+			AudioSource music3 = pool.Spawn(musicPrefab);
 			yield return new WaitForSeconds(2f);
-			pool.Despawn(music.transform);
+			pool.Despawn(music3.transform);
 			yield return new WaitForSeconds(1f);
-			music = pool.Spawn(musicPrefab);
+			music3 = pool.Spawn(musicPrefab);
 			yield return new WaitForSeconds(2f);
-			music.Stop();
+			music3.Stop();
 			yield return new WaitForSeconds(1f);
-			music = pool.Spawn(musicPrefab);
+			music3 = pool.Spawn(musicPrefab);
 			yield return new WaitForSeconds(2f);
-			music.Stop();
+			music3.Stop();
 		}
 
 		private IEnumerator Spawner()
 		{
 			while (true)
 			{
-				AudioSource current = pool.Spawn(prefab, transform.position, transform.rotation);
+				AudioSource current = pool.Spawn(prefab, base.transform.position, base.transform.rotation);
 				current.pitch = Random.Range(0.7f, 1.4f);
 				yield return new WaitForSeconds(spawnInterval);
 			}

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Events;
 using SYBO.Common.Utilities;
 using UnityEngine;
@@ -92,6 +93,7 @@ namespace SYBO.Common.Data
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<ValueChangedEventArgs> OnValueChanged;
 
 		public GatedValue(float minimumValue, float maximumValue, float defaultValue, float[] gateValues)
@@ -104,9 +106,9 @@ namespace SYBO.Common.Data
 
 		private void RaiseOnValueChanged(ValueChangedEventArgs valueChangedEventArgs)
 		{
-			if (OnValueChanged != null)
+			if (this.OnValueChanged != null)
 			{
-				OnValueChanged(this, valueChangedEventArgs);
+				this.OnValueChanged(this, valueChangedEventArgs);
 			}
 		}
 	}

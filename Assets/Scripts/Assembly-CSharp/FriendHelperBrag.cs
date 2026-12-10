@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FriendHelperBrag : MonoBehaviour
 {
-	private Color localPlayerColor = new Color(1f / 15f, 101f / 255f, 157f / 255f, 1f);
+	private Color localPlayerColor = new Color(1f / 15f, 0.39607844f, 0.6156863f, 1f);
 
 	public UILabel friendRank;
 

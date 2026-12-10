@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Subway.Info;
 
 public class CharacterScreenManager
@@ -52,6 +53,7 @@ public class CharacterScreenManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnCharacterSelected;
 
 	private CharacterScreenManager()
@@ -135,9 +137,9 @@ public class CharacterScreenManager
 	{
 		UIModelController.Instance.SelectCharacterForPlay(charType, themeIndex);
 		CharacterScreen.forceCenterOnCurrentlySelectedCharacter = true;
-		if (OnCharacterSelected != null)
+		if (CharacterScreenManager.OnCharacterSelected != null)
 		{
-			OnCharacterSelected();
+			CharacterScreenManager.OnCharacterSelected();
 		}
 	}
 

@@ -313,7 +313,7 @@ namespace SYBO.Subway.Routes
 			if (routeChunk == null)
 			{
 				routeChunk = builder.FallbackRouteChunk;
-				SDebug.LogError("RouteSection " + name + ": No compatible chunks at " + builder.SpawnedLeadingEdgeWorldZ + ". Chunk repeatability disabled? Use generic fallback " + routeChunk, this);
+				SDebug.LogError("RouteSection " + base.name + ": No compatible chunks at " + builder.SpawnedLeadingEdgeWorldZ + ". Chunk repeatability disabled? Use generic fallback " + routeChunk, this);
 			}
 			if (_progressState == RouteBuildProgress.Mid)
 			{
@@ -358,19 +358,19 @@ namespace SYBO.Subway.Routes
 				}
 				else if (spawnedChunk.RouteTransitionTrigger != null)
 				{
-					SDebug.LogErrorFormat(this, "{0}: Found more than one RouteTransitionTrigger. Returning first.", name);
+					SDebug.LogErrorFormat(this, "{0}: Found more than one RouteTransitionTrigger. Returning first.", base.name);
 				}
 			}
 			if (routeTransitionTrigger == null)
 			{
-				SDebug.LogErrorFormat(this, "{0}: Couldn't find a RouteTransitionTrigger", name);
+				SDebug.LogErrorFormat(this, "{0}: Couldn't find a RouteTransitionTrigger", base.name);
 			}
 			return routeTransitionTrigger;
 		}
 
 		public override string ToString()
 		{
-			return name;
+			return base.name;
 		}
 
 		private bool CanSpawnChunk(RouteChunk chunk)

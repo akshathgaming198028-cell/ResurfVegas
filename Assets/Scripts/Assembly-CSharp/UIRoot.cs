@@ -153,7 +153,7 @@ public class UIRoot : MonoBehaviour
 
 	protected virtual void Awake()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 	}
 
 	protected virtual void OnEnable()

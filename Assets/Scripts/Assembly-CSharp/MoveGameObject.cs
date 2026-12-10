@@ -22,8 +22,8 @@ public class MoveGameObject : MonoBehaviour
 		}
 		if (characterCamera.Speed > 0f && !float.IsInfinity(characterCamera.Speed))
 		{
-			transform.Translate(vector * characterCamera.Speed * Time.deltaTime);
-			float num = startScale + transform.localPosition.x * scaleFactor;
+			base.transform.Translate(vector * characterCamera.Speed * Time.deltaTime);
+			float num = startScale + base.transform.localPosition.x * scaleFactor;
 			model.localScale = new Vector3(num, num, num);
 		}
 	}

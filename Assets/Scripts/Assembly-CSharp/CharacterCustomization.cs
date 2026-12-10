@@ -68,20 +68,20 @@ public class CharacterCustomization : MonoBehaviour
 		currentCharacterVersion = customizedVersion;
 		outfitRenderer = outfitMesh;
 		outfitRenderer.enabled = false;
-		CharacterCustomizationAssetsFactory.GetAssetPrefab(name, customizedVersion, (CharacterCustomizationBundle bundledAsset) =>
+		CharacterCustomizationAssetsFactory.GetAssetPrefab(name, customizedVersion, delegate(CharacterCustomizationBundle bundledAsset)
 		{
 			if (bundledAsset != null)
 			{
 				_characterCustomizationBundle = bundledAsset;
 				CharacterCustomizationBundle.OutfitInfo outfitInfo = _characterCustomizationBundle.Outfit;
 				DestroyMaterials();
-				CharacterMaterial.Request(outfitInfo.MainMaterialInfo.TextureName, outfitInfo.MainMaterialInfo.ShaderType, forceLOD0, DeviceInfo.PerformanceLevel.Low, (Material material) =>
+				CharacterMaterial.Request(outfitInfo.MainMaterialInfo.TextureName, outfitInfo.MainMaterialInfo.ShaderType, forceLOD0, DeviceInfo.PerformanceLevel.Low, delegate(Material material)
 				{
 					model.material = material;
 					if (headMesh.sharedMesh != null)
 					{
 						cachedMaterials.Add(material);
-						for (int i = 0; i < headMesh.sharedMesh.subMeshCount; i++)
+						for (int j = 0; j < headMesh.sharedMesh.subMeshCount; j++)
 						{
 							headMaterials.Add(material);
 						}
@@ -99,12 +99,12 @@ public class CharacterCustomization : MonoBehaviour
 					outfitRenderer.enabled = true;
 					if (0 < outfitInfo.ExtraMaterialInfo.Length)
 					{
-						CharacterMaterial.Request(outfitInfo.ExtraMaterialInfo[0].TextureName, outfitInfo.ExtraMaterialInfo[0].ShaderType, forceLOD0, DeviceInfo.PerformanceLevel.Low, (Material customMaterial) =>
+						CharacterMaterial.Request(outfitInfo.ExtraMaterialInfo[0].TextureName, outfitInfo.ExtraMaterialInfo[0].ShaderType, forceLOD0, DeviceInfo.PerformanceLevel.Low, delegate(Material customMaterial)
 						{
 							cachedMaterials.Add(customMaterial);
 							if (1 < outfitInfo.ExtraMaterialInfo.Length)
 							{
-								CharacterMaterial.Request(outfitInfo.ExtraMaterialInfo[1].TextureName, outfitInfo.ExtraMaterialInfo[1].ShaderType, forceLOD0, DeviceInfo.PerformanceLevel.Low, (Material customExtraMaterial) =>
+								CharacterMaterial.Request(outfitInfo.ExtraMaterialInfo[1].TextureName, outfitInfo.ExtraMaterialInfo[1].ShaderType, forceLOD0, DeviceInfo.PerformanceLevel.Low, delegate(Material customExtraMaterial)
 								{
 									customMaterials.Add(customMaterial);
 									customMaterials.Add(customExtraMaterial);

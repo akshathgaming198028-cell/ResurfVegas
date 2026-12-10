@@ -10,7 +10,7 @@ public class DailyLetterPickup : LetterPickup
 			{
 				LetterMesh.mesh = Letters[num];
 			}
-			if (gameObject.activeInHierarchy)
+			if (base.gameObject.activeInHierarchy)
 			{
 				SetVisible(value != '\0');
 			}

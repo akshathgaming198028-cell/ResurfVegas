@@ -53,7 +53,7 @@ public class UpdateApp : CharacterPopup
 	{
 		UIScreenController.Instance.CloseActivePopups(screenName);
 		isUpdateNowOnScreen = false;
-		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 	}
 
 	private void OkClicked()
@@ -61,7 +61,7 @@ public class UpdateApp : CharacterPopup
 		Application.OpenURL(Globals.AppStoreURL);
 		UIScreenController.Instance.CloseActivePopups(screenName);
 		isUpdateNowOnScreen = false;
-		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 	}
 
 	public static void AllowAgainThisSession()

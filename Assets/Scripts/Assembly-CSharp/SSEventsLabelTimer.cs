@@ -28,7 +28,7 @@ public class SSEventsLabelTimer : MonoBehaviour
 	{
 		if (_thisLabel == null)
 		{
-			_thisLabel = gameObject.GetComponent<UILabel>();
+			_thisLabel = base.gameObject.GetComponent<UILabel>();
 			if (_thisLabel == null)
 			{
 				SDebug.LogError("This MonoBehavior should be put only on UILabels!");

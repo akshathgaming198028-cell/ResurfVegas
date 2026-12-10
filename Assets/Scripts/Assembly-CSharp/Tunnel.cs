@@ -15,10 +15,10 @@ public class Tunnel : MonoBehaviour
 	private void Awake()
 	{
 		Game instance = Game.Instance;
-		instance.OnStageMenuSequence = (Game.OnStageMenuSequenceDelegate)Delegate.Combine(instance.OnStageMenuSequence, (Game.OnStageMenuSequenceDelegate)(() =>
+		instance.OnStageMenuSequence = (Game.OnStageMenuSequenceDelegate)Delegate.Combine(instance.OnStageMenuSequence, (Game.OnStageMenuSequenceDelegate)delegate
 		{
 			CharacterCamera.Instance.ExitCameraModifierCollider();
-		}));
+		});
 		_tunnelLength = GetComponent<Collider>().bounds.size.z;
 	}
 

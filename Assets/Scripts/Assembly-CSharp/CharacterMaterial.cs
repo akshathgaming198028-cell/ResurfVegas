@@ -64,11 +64,11 @@ public class CharacterMaterial : MonoBehaviour
 	{
 		Material material = new Material(mat);
 		string text = textureName + "_low";
-		SingletonMonobehavior<Factories>.Instance.TextureFactory.RequestItemInstance(text, (Texture2D tex) =>
+		SingletonMonobehavior<Factories>.Instance.TextureFactory.RequestItemInstance(text, delegate(Texture2D tex)
 		{
 			if (tex == null)
 			{
-				SingletonMonobehavior<Factories>.Instance.TextureFactory.RequestItemInstance(textureName + "_low", (Texture2D texLow) =>
+				SingletonMonobehavior<Factories>.Instance.TextureFactory.RequestItemInstance(textureName + "_low", delegate(Texture2D texLow)
 				{
 					material.SetTexture("_MainTex", texLow);
 					if (onSucces != null)

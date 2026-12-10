@@ -176,7 +176,7 @@ public abstract class UIRect : MonoBehaviour
 		{
 			if (mGo == null)
 			{
-				mGo = gameObject;
+				mGo = base.gameObject;
 			}
 			return mGo;
 		}
@@ -188,7 +188,7 @@ public abstract class UIRect : MonoBehaviour
 		{
 			if (mTrans == null)
 			{
-				mTrans = transform;
+				mTrans = base.transform;
 			}
 			return mTrans;
 		}

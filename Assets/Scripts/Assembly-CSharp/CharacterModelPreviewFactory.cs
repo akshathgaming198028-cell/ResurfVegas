@@ -61,7 +61,7 @@ public class CharacterModelPreviewFactory : MonoBehaviour
 
 	public void GetCharacterModelPreview(string name, int version, Action<GameObject> onSucess)
 	{
-		BuildCharacter(name, version, false, false, true, (ModelSetupObject go) =>
+		BuildCharacter(name, version, false, false, true, delegate(ModelSetupObject go)
 		{
 			if (go != null)
 			{
@@ -96,7 +96,7 @@ public class CharacterModelPreviewFactory : MonoBehaviour
 
 	public void GetEventScreenModel(string name, int version, Action<GameObject> onSucess)
 	{
-		BuildCharacter(name, version, false, true, false, (ModelSetupObject MSO) =>
+		BuildCharacter(name, version, false, true, false, delegate(ModelSetupObject MSO)
 		{
 			if (MSO != null)
 			{
@@ -120,7 +120,7 @@ public class CharacterModelPreviewFactory : MonoBehaviour
 
 	public void GetFacebookScreenModel(string name, Action<GameObject> onSucess)
 	{
-		BuildCharacter(name, 0, false, false, false, (ModelSetupObject go) =>
+		BuildCharacter(name, 0, false, false, false, delegate(ModelSetupObject go)
 		{
 			if (go != null)
 			{
@@ -137,7 +137,7 @@ public class CharacterModelPreviewFactory : MonoBehaviour
 
 	public void GetCharacterEventScreenModel(string name, int version, Action<CharacterScreenController> onSucess)
 	{
-		BuildCharacter(name, version, true, true, false, (ModelSetupObject mso) =>
+		BuildCharacter(name, version, true, true, false, delegate(ModelSetupObject mso)
 		{
 			if (mso != null)
 			{
@@ -156,7 +156,7 @@ public class CharacterModelPreviewFactory : MonoBehaviour
 
 	public void BuildCharacter(string name, int version, bool useSpecialAsset, bool useAnimatedEyes, bool forceLOD0, Action<ModelSetupObject> onSucess)
 	{
-		CharacterAssetFactory.GetAssetPrefab(name, (CharacterAssetsBundle modelBundle) =>
+		CharacterAssetFactory.GetAssetPrefab(name, delegate(CharacterAssetsBundle modelBundle)
 		{
 			if (modelBundle != null)
 			{

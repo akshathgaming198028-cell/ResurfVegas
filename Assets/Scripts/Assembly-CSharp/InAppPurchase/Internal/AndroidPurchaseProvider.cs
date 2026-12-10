@@ -256,15 +256,15 @@ namespace InAppPurchase.Internal
 				text = array[0];
 				text2 = array[1];
 			}
-			string value = PlayerPrefs.GetString("SHOULD_CONSUME_" + text);
-			string value2 = PlayerPrefs.GetString("SHOULD_CONSUME_TOKEN_" + text2);
+			string @string = PlayerPrefs.GetString("SHOULD_CONSUME_" + text);
+			string string2 = PlayerPrefs.GetString("SHOULD_CONSUME_TOKEN_" + text2);
 			bool flag = false;
-			if (!string.IsNullOrEmpty(value))
+			if (!string.IsNullOrEmpty(@string))
 			{
 				PlayerPrefs.DeleteKey("SHOULD_CONSUME_" + text);
 				flag = true;
 			}
-			if (!string.IsNullOrEmpty(value2))
+			if (!string.IsNullOrEmpty(string2))
 			{
 				PlayerPrefs.DeleteKey("SHOULD_CONSUME_TOKEN_" + text2);
 				flag = true;
@@ -315,12 +315,12 @@ namespace InAppPurchase.Internal
 					}
 					return;
 				}
-				string value = PlayerPrefs.GetString("SHOULD_CONSUME_" + transactionId);
-				if (_inAppManager.IsProductConsumable(productId) == IsIAPConsumableValue.NotConsumable || string.IsNullOrEmpty(value))
+				string @string = PlayerPrefs.GetString("SHOULD_CONSUME_" + transactionId);
+				if (_inAppManager.IsProductConsumable(productId) == IsIAPConsumableValue.NotConsumable || string.IsNullOrEmpty(@string))
 				{
 					if (_purchaseValidationServer != null && internalPurchaseResult == InternalPurchaseResult.Completed)
 					{
-						_purchaseValidationServer.ValidateTransaction(productId, receipt, (IPurchaseValidationResult validationResult) =>
+						_purchaseValidationServer.ValidateTransaction(productId, receipt, delegate(IPurchaseValidationResult validationResult)
 						{
 							PurchaseDelegate purchaseDelegate3 = _purchaseDelegate;
 							if (purchaseDelegate3 != null)

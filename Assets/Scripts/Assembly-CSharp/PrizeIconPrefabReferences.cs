@@ -24,12 +24,12 @@ public class PrizeIconPrefabReferences : MonoBehaviour
 				GameObject iconPrefab = modelReferences[i].iconPrefab;
 				if (!iconPrefab)
 				{
-					SDebug.LogError(string.Format("Prize '{0}' doesn't have a model set", weeklyHuntPrize.ToString()), gameObject);
+					SDebug.LogError(string.Format("Prize '{0}' doesn't have a model set", weeklyHuntPrize.ToString()), base.gameObject);
 				}
 				return iconPrefab;
 			}
 		}
-		SDebug.LogError(string.Format("Unable to find icon prefab for prize '{0}'", prizeData.rewardType.ToString()), gameObject);
+		SDebug.LogError(string.Format("Unable to find icon prefab for prize '{0}'", prizeData.rewardType.ToString()), base.gameObject);
 		return null;
 	}
 }

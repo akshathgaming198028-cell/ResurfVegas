@@ -40,8 +40,8 @@ namespace SYBO.Subway.Routes.Builders
 		public override void Initialize(RouteManager routeManager, Route route, SectionSpawnMode sectionSpawnMode, ChunkBuildMode chunkBuildMode, RouteType previousRouteType, SyboRandom randomGenerator)
 		{
 			base.Initialize(routeManager, route, sectionSpawnMode, chunkBuildMode, previousRouteType, randomGenerator);
-			_randomizedEnvironmentRepeatConfigs.Build(_environmentRepeatSettings, RandomGenerator);
-			_currentEnvironmentRepeatConfig = _randomizedEnvironmentRepeatConfigs.GetNext(RandomGenerator);
+			_randomizedEnvironmentRepeatConfigs.Build(_environmentRepeatSettings, base.RandomGenerator);
+			_currentEnvironmentRepeatConfig = _randomizedEnvironmentRepeatConfigs.GetNext(base.RandomGenerator);
 			if (_currentEnvironmentRepeatConfig != null)
 			{
 				_desiredEnvironmentChangeDistance = _currentEnvironmentRepeatConfig.RepeatDistance;
@@ -56,28 +56,28 @@ namespace SYBO.Subway.Routes.Builders
 
 		public override bool WillChangeEnvironment(int addedDistance)
 		{
-			return DistanceBuilt + addedDistance >= _desiredEnvironmentChangeDistance;
+			return base.DistanceBuilt + addedDistance >= _desiredEnvironmentChangeDistance;
 		}
 
 		protected override EnvironmentKind EvalNextChunkDesiredEnvironment(RouteChunk spawnedChunk)
 		{
 			EnvironmentKind environmentKind = ((_currentEnvironmentRepeatConfig == null) ? EnvironmentKind.None : _currentEnvironmentRepeatConfig.EnvironmentKind);
 			EnvironmentKind result = environmentKind;
-			IConstrainingRouteBuilder builderConstrainingStartAt = GetBuilderConstrainingStartAt(BuiltLeadingEdgeWorldZ);
+			IConstrainingRouteBuilder builderConstrainingStartAt = GetBuilderConstrainingStartAt(base.BuiltLeadingEdgeWorldZ);
 			if (builderConstrainingStartAt != null)
 			{
-				RouteConstraint constraint = builderConstrainingStartAt.GetConstraint(Route.Type);
-				_randomizedEnvironmentRepeatConfigs.Reset(RandomGenerator);
-				EnvironmentKindRepeatConfig nextMatching = _randomizedEnvironmentRepeatConfigs.GetNextMatching(RandomGenerator, (EnvironmentKindRepeatConfig envRepeatConfig) => constraint.AllowedEnvironmentKinds.Contains(envRepeatConfig.EnvironmentKind));
+				RouteConstraint constraint = builderConstrainingStartAt.GetConstraint(base.Route.Type);
+				_randomizedEnvironmentRepeatConfigs.Reset(base.RandomGenerator);
+				EnvironmentKindRepeatConfig nextMatching = _randomizedEnvironmentRepeatConfigs.GetNextMatching(base.RandomGenerator, (EnvironmentKindRepeatConfig envRepeatConfig) => constraint.AllowedEnvironmentKinds.Contains(envRepeatConfig.EnvironmentKind));
 				if (nextMatching != null && nextMatching != _currentEnvironmentRepeatConfig)
 				{
 					result = nextMatching.EnvironmentKind;
-					_desiredEnvironmentChangeDistance = DistanceBuilt + _currentEnvironmentRepeatConfig.RepeatDistance;
+					_desiredEnvironmentChangeDistance = base.DistanceBuilt + _currentEnvironmentRepeatConfig.RepeatDistance;
 					_currentEnvironmentRepeatConfig = nextMatching;
 				}
 				else if (nextMatching == null)
 				{
-					int num = RandomGenerator.Range(0, constraint.AllowedEnvironmentKinds.Length - 1);
+					int num = base.RandomGenerator.Range(0, constraint.AllowedEnvironmentKinds.Length - 1);
 					result = constraint.AllowedEnvironmentKinds[num];
 				}
 			}
@@ -86,7 +86,7 @@ namespace SYBO.Subway.Routes.Builders
 				bool flag = 0 < _randomizedEnvironmentRepeatConfigs.AllEntries.Count;
 				bool flag2 = _currentEnvironmentRepeatConfig != null && _currentEnvironmentRepeatConfig.EnvironmentKind != EnvironmentKind.None;
 				bool flag3 = _randomizedEnvironmentRepeatConfigs.AllEntries.Any((EnvironmentKindRepeatConfig ec) => spawnedChunk.SupportsEnvironment(ec.EnvironmentKind));
-				bool flag4 = _desiredEnvironmentChangeDistance <= DistanceBuilt;
+				bool flag4 = _desiredEnvironmentChangeDistance <= base.DistanceBuilt;
 				bool flag5 = environmentKind != EnvironmentKind.None && spawnedChunk.SupportsEnvironment(environmentKind);
 				bool flag6 = ChunkLengthForcingEnvironmentSwitch <= spawnedChunk.Length && !flag5;
 				bool flag7 = flag && flag3 && (flag4 || !flag2 || flag6);
@@ -97,29 +97,29 @@ namespace SYBO.Subway.Routes.Builders
 					EnvironmentKindRepeatConfig environmentKindRepeatConfig = null;
 					if (spawnedChunk.LimitedAllowedEnvironmentKinds.Count == 0)
 					{
-						environmentKindRepeatConfig = _randomizedEnvironmentRepeatConfigs.GetNext(RandomGenerator);
+						environmentKindRepeatConfig = _randomizedEnvironmentRepeatConfigs.GetNext(base.RandomGenerator);
 					}
 					else
 					{
-						_randomizedEnvironmentRepeatConfigs.Reset(RandomGenerator);
+						_randomizedEnvironmentRepeatConfigs.Reset(base.RandomGenerator);
 						bool oneEnvironmentAllowed = 1 == spawnedChunk.LimitedAllowedEnvironmentKinds.Count;
-						Func<EnvironmentKindRepeatConfig, bool> matchSelector = (EnvironmentKindRepeatConfig envRepeatConfig) =>
+						Func<EnvironmentKindRepeatConfig, bool> matchSelector = delegate(EnvironmentKindRepeatConfig envRepeatConfig)
 						{
 							bool flag10 = _currentEnvironmentRepeatConfig == null || _currentEnvironmentRepeatConfig.EnvironmentKind != envRepeatConfig.EnvironmentKind;
 							return spawnedChunk.SupportsEnvironment(envRepeatConfig.EnvironmentKind) && (oneEnvironmentAllowed || flag10);
 						};
-						environmentKindRepeatConfig = _randomizedEnvironmentRepeatConfigs.GetNextMatching(RandomGenerator, matchSelector);
+						environmentKindRepeatConfig = _randomizedEnvironmentRepeatConfigs.GetNextMatching(base.RandomGenerator, matchSelector);
 					}
 					if (environmentKindRepeatConfig != null && environmentKindRepeatConfig != _currentEnvironmentRepeatConfig)
 					{
 						result = environmentKindRepeatConfig.EnvironmentKind;
-						_desiredEnvironmentChangeDistance = DistanceBuilt + _currentEnvironmentRepeatConfig.RepeatDistance;
+						_desiredEnvironmentChangeDistance = base.DistanceBuilt + _currentEnvironmentRepeatConfig.RepeatDistance;
 						_currentEnvironmentRepeatConfig = environmentKindRepeatConfig;
 					}
 					else if (environmentKindRepeatConfig == null)
 					{
 						result = EnvironmentKind.None;
-						SDebug.LogErrorFormat(spawnedChunk, "Couldn't pick environment for chunk {0} at {1}", environmentKind, BuiltLeadingEdgeWorldZ);
+						SDebug.LogErrorFormat(spawnedChunk, "Couldn't pick environment for chunk {0} at {1}", environmentKind, base.BuiltLeadingEdgeWorldZ);
 					}
 				}
 				else if (flag8)
@@ -128,12 +128,12 @@ namespace SYBO.Subway.Routes.Builders
 				}
 				else if (flag9)
 				{
-					result = spawnedChunk.GetRandomAllowedEnvironmentKind(RandomGenerator);
+					result = spawnedChunk.GetRandomAllowedEnvironmentKind(base.RandomGenerator);
 				}
 				else
 				{
 					int num2 = EnvironmentKind.AllUnconstrained.Length;
-					result = EnvironmentKind.AllUnconstrained[RandomGenerator.Range(0, num2 - 1)];
+					result = EnvironmentKind.AllUnconstrained[base.RandomGenerator.Range(0, num2 - 1)];
 				}
 			}
 			return result;
@@ -183,7 +183,7 @@ namespace SYBO.Subway.Routes.Builders
 			{
 				return flag;
 			}
-			int spawnedLeadingEdgeWorldZ = SpawnedLeadingEdgeWorldZ;
+			int spawnedLeadingEdgeWorldZ = base.SpawnedLeadingEdgeWorldZ;
 			if (!IsStartPositionConstrained(spawnedLeadingEdgeWorldZ))
 			{
 				return true;
@@ -191,11 +191,11 @@ namespace SYBO.Subway.Routes.Builders
 			IConstrainingRouteBuilder builderConstrainingStartAt = GetBuilderConstrainingStartAt(spawnedLeadingEdgeWorldZ);
 			if (section.LengthMin != section.LengthMax)
 			{
-				SDebug.LogErrorFormat(Route, "{0} CanSpawnSection() - default route sections should not have varying min/max lengths {1]/{2}. Make sure to not have random number of Mid chunks.", Route.name, section.LengthMin, section.LengthMax);
+				SDebug.LogErrorFormat(base.Route, "{0} CanSpawnSection() - default route sections should not have varying min/max lengths {1]/{2}. Make sure to not have random number of Mid chunks.", base.Route.name, section.LengthMin, section.LengthMax);
 			}
 			int num = builderConstrainingStartAt.ConstraintEndZ - spawnedLeadingEdgeWorldZ;
 			bool flag2 = section.LengthMin <= num;
-			RouteConstraint constraint = builderConstrainingStartAt.GetConstraint(Route.Type);
+			RouteConstraint constraint = builderConstrainingStartAt.GetConstraint(base.Route.Type);
 			bool flag3 = constraint.AllowedEnvironmentKinds.Any((EnvironmentKind ae) => section.SupportsEnvironment(ae));
 			bool flag4 = section.ForcedEnvironmentKinds.All((EnvironmentKind le) => constraint.AllowedEnvironmentKinds.Contains(le));
 			return flag2 && flag3 && flag4;

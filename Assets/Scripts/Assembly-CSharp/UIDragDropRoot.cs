@@ -7,12 +7,12 @@ public class UIDragDropRoot : MonoBehaviour
 
 	private void OnEnable()
 	{
-		root = transform;
+		root = base.transform;
 	}
 
 	private void OnDisable()
 	{
-		if (root == transform)
+		if (root == base.transform)
 		{
 			root = null;
 		}

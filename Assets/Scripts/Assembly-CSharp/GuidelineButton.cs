@@ -173,7 +173,7 @@ public class GuidelineButton : MonoBehaviour
 			}
 			else if (guidelineButtonType == GuidelineButtonType._notSet)
 			{
-				SDebug.LogError("A guideline button wiggler is not set properly.", gameObject);
+				SDebug.LogError("A guideline button wiggler is not set properly.", base.gameObject);
 			}
 		}
 		else if (guidelineButtonType == GuidelineButtonType.facebookOrCollect)
@@ -232,7 +232,7 @@ public class GuidelineButton : MonoBehaviour
 		}
 		else if (guidelineButtonType == GuidelineButtonType._notSet)
 		{
-			SDebug.LogError("A guideline button wiggler is not set properly.", gameObject);
+			SDebug.LogError("A guideline button wiggler is not set properly.", base.gameObject);
 		}
 		return result;
 	}

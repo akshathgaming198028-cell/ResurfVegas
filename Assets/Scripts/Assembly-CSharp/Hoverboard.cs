@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Managers;
 using SYBO.Subway;
@@ -221,16 +222,22 @@ public class Hoverboard : CharacterModifier
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnSwitchToHoverboardDelegate OnSwitchToHoverboard;
 
+	[method: MethodImpl(32)]
 	public event OnEndHoverboardDelegate OnEndHoverboard;
 
+	[method: MethodImpl(32)]
 	public event OnHoverboardJumpDelegate OnJump;
 
+	[method: MethodImpl(32)]
 	public event OnRunDelegate OnRun;
 
+	[method: MethodImpl(32)]
 	public event OnSpeedStartDelegate OnSpeedStart;
 
+	[method: MethodImpl(32)]
 	public event OnSpeedEndDelegate OnSpeedEnd;
 
 	public void Awake()
@@ -244,7 +251,7 @@ public class Hoverboard : CharacterModifier
 		character = Character.Instance;
 		characterModel = character.CharacterModel;
 		hoverboardRoot = characterModel.AttachPoint1.gameObject;
-		longMagnet = gameObject.GetComponent<LongMagnet>();
+		longMagnet = base.gameObject.GetComponent<LongMagnet>();
 	}
 
 	private void Game_OnCharacterModelRecreated()
@@ -318,18 +325,18 @@ public class Hoverboard : CharacterModifier
 				}
 				else if (customSets[i].ability == BoardAbility.HighSpeed)
 				{
-					if (OnSpeedStart != null)
+					if (this.OnSpeedStart != null)
 					{
-						OnSpeedStart();
+						this.OnSpeedStart();
 					}
 					isHighSpeedBoard = true;
 					Game.Instance.ActivateHighSpeed(Game.SpeedBoostType.High);
 				}
 				else if (customSets[i].ability == BoardAbility.Speed)
 				{
-					if (OnSpeedStart != null)
+					if (this.OnSpeedStart != null)
 					{
-						OnSpeedStart();
+						this.OnSpeedStart();
 					}
 					isSpeedBoard = true;
 					Game.Instance.ActivateHighSpeed(Game.SpeedBoostType.Normal);
@@ -363,9 +370,9 @@ public class Hoverboard : CharacterModifier
 				}
 			}
 		}
-		if (OnSwitchToHoverboard != null)
+		if (this.OnSwitchToHoverboard != null)
 		{
-			OnSwitchToHoverboard(hoverboardBundle, list.ToArray());
+			this.OnSwitchToHoverboard(hoverboardBundle, list.ToArray());
 		}
 	}
 
@@ -395,18 +402,18 @@ public class Hoverboard : CharacterModifier
 		}
 		if (isHighSpeedBoard)
 		{
-			if (OnSpeedEnd != null)
+			if (this.OnSpeedEnd != null)
 			{
-				OnSpeedEnd();
+				this.OnSpeedEnd();
 			}
 			Game.Instance.DeactivateHighSpeed();
 			isHighSpeedBoard = false;
 		}
 		if (isSpeedBoard)
 		{
-			if (OnSpeedEnd != null)
+			if (this.OnSpeedEnd != null)
 			{
-				OnSpeedEnd();
+				this.OnSpeedEnd();
 			}
 			Game.Instance.DeactivateHighSpeed();
 			isSpeedBoard = false;
@@ -436,23 +443,23 @@ public class Hoverboard : CharacterModifier
 			yield break;
 		}
 		hoverboardRoot.SetActive(true);
-		HoverboardBundle newBoard = null;
+		HoverboardBundle newBoard2 = null;
 		if (!_isARewardFromMysteryPowerup)
 		{
 			PlayerInfo.Instance.UseUpgrade(PowerupType.hoverboard);
-			newBoard = character.CharacterModel.AddEquippedHoverboard();
+			newBoard2 = character.CharacterModel.AddEquippedHoverboard();
 		}
 		else
 		{
 			ResetBoardAndAbilitys();
-			newBoard = character.CharacterModel.AddRandomHoverboard();
-			_currentRandomBoard = newBoard.GetComponent<HoverboardBundle>().BoardType;
+			newBoard2 = character.CharacterModel.AddRandomHoverboard();
+			_currentRandomBoard = newBoard2.GetComponent<HoverboardBundle>().BoardType;
 			UIScreenController.Instance.messageHelper.ShowMessage(Strings.Get(Hoverboards.boardData[_currentRandomBoard].name) + " " + Strings.Get(StringID.MYSTERY_POWERUP_RANDOM_HOVERBOARD_TEXT), true);
 		}
-		SetupAbilitiesAndVisuals(newBoard);
+		SetupAbilitiesAndVisuals(newBoard2);
 		MissionsManager.Instance.PlayerDidThis(MissionTarget.HoverBoard);
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.hoverboard);
-		Paused = false;
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.hoverboard);
+		base.Paused = false;
 		if (character.IsStumbling)
 		{
 			character.StopStumble();
@@ -462,7 +469,7 @@ public class Hoverboard : CharacterModifier
 		character.CharacterPickupParticleSystem.PickedUpDefaultPowerUp();
 		character.ImmuneToCriticalHit = true;
 		stop = StopSignal.DONT_STOP;
-		while (Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
 		{
 			yield return null;
 		}
@@ -477,16 +484,16 @@ public class Hoverboard : CharacterModifier
 			RaiseOnEndHoverboard();
 			if (character.IsFalling || character.IsJumping)
 			{
-				if (OnJump != null)
+				if (this.OnJump != null)
 				{
-					OnJump();
+					this.OnJump();
 				}
 			}
-			else if (OnRun != null)
+			else if (this.OnRun != null)
 			{
-				OnRun();
+				this.OnRun();
 			}
-			Object.Destroy(newBoard);
+			Object.Destroy(newBoard2);
 		}
 		if (stop != StopSignal.STOP)
 		{
@@ -499,11 +506,11 @@ public class Hoverboard : CharacterModifier
 		character.HoverboardCrashParticleSystem.Play();
 		PlayCrashSound();
 		RaiseOnEndHoverboard();
-		if (OnJump != null)
+		if (this.OnJump != null)
 		{
-			OnJump();
+			this.OnJump();
 		}
-		Object.Destroy(newBoard);
+		Object.Destroy(newBoard2);
 		float timeLeft = WaitForParticlesDelay;
 		while (timeLeft > 0f)
 		{
@@ -566,7 +573,7 @@ public class Hoverboard : CharacterModifier
 
 	public override void ExpireSoon()
 	{
-		Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
+		base.Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
 	}
 
 	public void HardReset()
@@ -587,9 +594,9 @@ public class Hoverboard : CharacterModifier
 
 	private void RaiseOnEndHoverboard()
 	{
-		if (OnEndHoverboard != null)
+		if (this.OnEndHoverboard != null)
 		{
-			OnEndHoverboard();
+			this.OnEndHoverboard();
 		}
 	}
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using SYBO.Subway;
 using SYBO.Subway.Characters.States;
 using UnityEngine;
@@ -83,8 +84,10 @@ public class SlideinPowerupHelper : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action<int> OnHeadstartActivated;
 
+	[method: MethodImpl(32)]
 	public static event Action<int> OnScoreBoostActivated;
 
 	private void Start()
@@ -234,7 +237,7 @@ public class SlideinPowerupHelper : MonoBehaviour
 
 	private void ResumeButtonsGlowColor()
 	{
-		if ((powerup2Button.GetComponent<Collider>().enabled || powerup1Button.GetComponent<Collider>().enabled) && gameObject.activeInHierarchy && gameObject.activeSelf)
+		if ((powerup2Button.GetComponent<Collider>().enabled || powerup1Button.GetComponent<Collider>().enabled) && base.gameObject.activeInHierarchy && base.gameObject.activeSelf)
 		{
 			_powerup2ButtonGlow.color = GlobalColors.INITIAL_HEADSTART_BUTTON_GLOW_COLOR;
 			_powerup1ButtonGlow.color = GlobalColors.INITIAL_HEADSTART_BUTTON_GLOW_COLOR;
@@ -268,7 +271,7 @@ public class SlideinPowerupHelper : MonoBehaviour
 				_currentScoreboosterGear++;
 				if (_currentScoreboosterGear <= 3)
 				{
-					Action<int> onScoreBoostActivated = OnScoreBoostActivated;
+					Action<int> onScoreBoostActivated = SlideinPowerupHelper.OnScoreBoostActivated;
 					if (onScoreBoostActivated != null)
 					{
 						onScoreBoostActivated(_currentScoreboosterGear);
@@ -305,7 +308,7 @@ public class SlideinPowerupHelper : MonoBehaviour
 				_currentHeadstartGear++;
 				if (_currentHeadstartGear <= 3)
 				{
-					Action<int> onHeadstartActivated = OnHeadstartActivated;
+					Action<int> onHeadstartActivated = SlideinPowerupHelper.OnHeadstartActivated;
 					if (onHeadstartActivated != null)
 					{
 						onHeadstartActivated(_currentHeadstartGear);

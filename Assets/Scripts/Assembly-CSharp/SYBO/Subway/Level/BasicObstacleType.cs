@@ -8,7 +8,7 @@ namespace SYBO.Subway.Level
 		LightSignal = 0,
 		Bush = 1,
 		BushMix = 2,
-		BushAndPowerbox = Bush | BushMix,
+		BushAndPowerbox = 3,
 		Dumpster = 4
 	}
 }

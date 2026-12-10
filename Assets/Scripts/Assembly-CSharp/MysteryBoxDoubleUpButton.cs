@@ -195,12 +195,12 @@ public class MysteryBoxDoubleUpButton : MonoBehaviour
 	private IEnumerator AnimateAlpha(UIWidget widget, float duration, float from, float to)
 	{
 		widget.alpha = from;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			widget.alpha = Mathf.Lerp(from, to, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			widget.alpha = Mathf.Lerp(from, to, factor2);
 			yield return null;
 		}
 	}

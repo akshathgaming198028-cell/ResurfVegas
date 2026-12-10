@@ -55,7 +55,7 @@ public class UITable : UIWidgetContainer
 			if (value)
 			{
 				mReposition = true;
-				enabled = true;
+				base.enabled = true;
 			}
 		}
 	}
@@ -72,7 +72,7 @@ public class UITable : UIWidgetContainer
 				list.Add(child);
 			}
 		}
-		if (sorting != Sorting.None)
+		if (sorting != 0)
 		{
 			if (sorting == Sorting.Alphabetic)
 			{
@@ -107,13 +107,13 @@ public class UITable : UIWidgetContainer
 	{
 		Init();
 		Reposition();
-		enabled = false;
+		base.enabled = false;
 	}
 
 	protected virtual void Init()
 	{
 		mInitDone = true;
-		mPanel = NGUITools.FindInParents<UIPanel>(gameObject);
+		mPanel = NGUITools.FindInParents<UIPanel>(base.gameObject);
 	}
 
 	protected virtual void LateUpdate()
@@ -122,7 +122,7 @@ public class UITable : UIWidgetContainer
 		{
 			Reposition();
 		}
-		enabled = false;
+		base.enabled = false;
 	}
 
 	private void OnValidate()
@@ -228,7 +228,7 @@ public class UITable : UIWidgetContainer
 			Init();
 		}
 		mReposition = false;
-		Transform target = transform;
+		Transform target = base.transform;
 		List<Transform> childList = GetChildList();
 		if (childList.Count > 0)
 		{

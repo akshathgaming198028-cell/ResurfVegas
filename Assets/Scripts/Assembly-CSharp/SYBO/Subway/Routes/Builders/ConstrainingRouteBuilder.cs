@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace SYBO.Subway.Routes.Builders
@@ -31,11 +32,11 @@ namespace SYBO.Subway.Routes.Builders
 		{
 			get
 			{
-				if (SectionCountUsed == 0)
+				if (base.SectionCountUsed == 0)
 				{
 					return ConstraintStartZ + 180;
 				}
-				return (!_stopped) ? SpawnedLeadingEdgeWorldZ : BuiltLeadingEdgeWorldZ;
+				return (!_stopped) ? base.SpawnedLeadingEdgeWorldZ : base.BuiltLeadingEdgeWorldZ;
 			}
 		}
 
@@ -49,6 +50,7 @@ namespace SYBO.Subway.Routes.Builders
 
 		public abstract ICollection<RouteType> ConstrainedRouteTypes { get; }
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnReachedLengthVisibleFromEntry;
 
 		public abstract RouteConstraint GetConstraint(RouteType routeType);
@@ -57,18 +59,18 @@ namespace SYBO.Subway.Routes.Builders
 		{
 			bool hasReachedLengthVisibleFromEntry = HasReachedLengthVisibleFromEntry;
 			base.UpdateBuilder(characterWorldZ);
-			if (!hasReachedLengthVisibleFromEntry && HasReachedLengthVisibleFromEntry && OnReachedLengthVisibleFromEntry != null)
+			if (!hasReachedLengthVisibleFromEntry && HasReachedLengthVisibleFromEntry && this.OnReachedLengthVisibleFromEntry != null)
 			{
-				OnReachedLengthVisibleFromEntry(this, EventArgs.Empty);
+				this.OnReachedLengthVisibleFromEntry(this, EventArgs.Empty);
 			}
 		}
 
 		public void CollectConstrained()
 		{
 			_constrainedRouteBuilders.Clear();
-			AddFromListIfConstrained(BuildersAbove);
-			AddFromListIfConstrained(BuildersBelow);
-			AddIfConstrained(BuilderForward);
+			AddFromListIfConstrained(base.BuildersAbove);
+			AddFromListIfConstrained(base.BuildersBelow);
+			AddIfConstrained(base.BuilderForward);
 		}
 
 		private void AddFromListIfConstrained(ICollection<RouteBuilder> builders)

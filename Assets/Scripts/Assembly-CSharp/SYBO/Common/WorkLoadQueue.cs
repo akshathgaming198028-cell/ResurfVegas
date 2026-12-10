@@ -23,7 +23,7 @@ namespace SYBO.Common
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.Dynamic);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.Dynamic);
 		}
 
 		public void EnqueueWork(IEnumerator workItem)

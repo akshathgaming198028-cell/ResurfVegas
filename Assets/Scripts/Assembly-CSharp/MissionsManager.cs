@@ -232,10 +232,10 @@ public class MissionsManager
 			}
 			Statistics stats;
 			Statistics statistics = (stats = PlayerInfo.Instance.stats);
-			Stat stat2;
-			Stat stat = (stat2 = Stat.MissionCompleted);
-			int num2 = stats[stat2];
-			statistics[stat] = num2 + 1;
+			Stat stat;
+			Stat stat2 = (stat = Stat.MissionCompleted);
+			int num2 = stats[stat];
+			statistics[stat2] = num2 + 1;
 			bool flag = true;
 			int num3 = 0;
 			for (int i = 0; i < 3; i++)
@@ -461,7 +461,7 @@ public class MissionsManager
 		}
 		foreach (KeyValuePair<Characters.CharacterType, Characters.Model> characterDatum in Characters.characterData)
 		{
-			if (characterDatum.Value.missionTargetKey != MissionTarget.none)
+			if (characterDatum.Value.missionTargetKey != 0)
 			{
 				OverWriteAchievementsProgress(characterDatum.Value.missionTargetKey, playerinfo.GetCollectedTokens(characterDatum.Key));
 			}

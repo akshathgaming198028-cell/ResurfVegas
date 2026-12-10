@@ -61,7 +61,7 @@ public class TopRunOfflineStateHelper : MonoBehaviour
 		UIAnchor component = _connectionLabel.GetComponent<UIAnchor>();
 		component.side = UIAnchor.Side.Left;
 		component.pixelOffset = new Vector2(20f, 0f);
-		gameObject.GetComponent<UIButtonOverlayOff>().enabled = true;
+		base.gameObject.GetComponent<UIButtonOverlayOff>().enabled = true;
 	}
 
 	private void SetLoadingState()
@@ -75,7 +75,7 @@ public class TopRunOfflineStateHelper : MonoBehaviour
 		UIAnchor component = _connectionLabel.GetComponent<UIAnchor>();
 		component.side = UIAnchor.Side.Center;
 		component.pixelOffset = new Vector2(-12f, 0f);
-		gameObject.GetComponent<UIButtonOverlayOff>().enabled = false;
+		base.gameObject.GetComponent<UIButtonOverlayOff>().enabled = false;
 	}
 
 	private void OnClick()

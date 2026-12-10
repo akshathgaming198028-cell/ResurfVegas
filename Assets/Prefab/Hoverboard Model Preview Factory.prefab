@@ -1,0 +1,391 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1434981153702893}
+  m_IsPrefabParent: 1
+--- !u!1 &1434981153702893
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4774578696926666}
+  - 114: {fileID: 114863489595973396}
+  - 95: {fileID: 95912474830595408}
+  m_Layer: 29
+  m_Name: Hoverboard Model Preview Factory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4774578696926666
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1434981153702893}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.873657, y: 3.651001, z: 9.166016}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114863489595973396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1434981153702893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6ffcc8c71b804df270e25d60c9776a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  hoverboards:
+  - name: Hoverboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Lowrider
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 3
+    clipHangtime: {fileID: 7400000, guid: 0adb3510a72036a42adf68d41d68ff43, type: 2}
+    clipRun: {fileID: 7400000, guid: cb60b5ce451dde4489d95956f594b842, type: 2}
+  - name: Snowboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 2.6
+    clipHangtime: {fileID: 7400000, guid: f56a147ff486356498ebd8a2b7a758ac, type: 2}
+    clipRun: {fileID: 7400000, guid: 02a8640161b9f324d9cb6f0da264f67b, type: 2}
+  - name: Surfboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 4
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 332cb519c942b1f4fa78c1aa0e657141, type: 2}
+  - name: GreatWhiteWakeboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 1
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 332cb519c942b1f4fa78c1aa0e657141, type: 2}
+  - name: Jumpboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0
+    clipHangtime: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Daredevil
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 4.5
+    clipHangtime: {fileID: 7400000, guid: bbd8a6c0ac0e5b943beceb418b44957b, type: 2}
+    clipRun: {fileID: 7400000, guid: 4c1648ffc874e3940bc29e158297ec94, type: 2}
+  - name: Bamboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Starboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 8ea879d7755ba8f4ea1eacdfac1ffad1, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Monster
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 96b6190b357690f428f3e1cdb61d8a8c, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: SkullFire
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: ab97fab7eab47b14abba3bc45b18694b, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Miami
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 493994af392cdb44ca51171ca6d7f880, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Liberty
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: RioBoard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 213a72650f6915e449e436ace7469365, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Treehugger
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 96b6190b357690f428f3e1cdb61d8a8c, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Chick
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 213a72650f6915e449e436ace7469365, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Rome
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Soccer
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: TheOutback
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Cherry
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Fortune
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: HotRod
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 7994c8491e868ce4aa77e90634779ace, type: 2}
+  - name: Flamingo
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 213a72650f6915e449e436ace7469365, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Rose
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 213a72650f6915e449e436ace7469365, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Panda
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Dragon
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Teddy
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: Pumpkin
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: londonBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: londonBoard02
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 213a72650f6915e449e436ace7469365, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: mumbaiBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: teleboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: gliderboard
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 90ba355edcc5cb44c871fbab54dec9e6, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: seoulBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: mexicoBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 213a72650f6915e449e436ace7469365, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: vancouverBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: saopauloBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3008b56f295e4cc499aa683fceb9350d, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: losangelesBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: cairoBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: bangkokBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: londonBoard03
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: lasVegasBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: hawaiiBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: arabiaBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 4dacdfaf2d9cf3f4e93913fac7669210, type: 2}
+  - name: veniceBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 4dacdfaf2d9cf3f4e93913fac7669210, type: 2}
+  - name: rioBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: sydneyBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 4dacdfaf2d9cf3f4e93913fac7669210, type: 2}
+  - name: greeceBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: kenyaBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: transylvaniaBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: d6a386ecb49bea24c8a08a34f3d2c893, type: 2}
+    clipRun: {fileID: 7400000, guid: 4dacdfaf2d9cf3f4e93913fac7669210, type: 2}
+  - name: northpoleBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: d6a386ecb49bea24c8a08a34f3d2c893, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: sanfranciscoBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: d6a386ecb49bea24c8a08a34f3d2c893, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: pragueBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: sydneyBoard02
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: madagascarBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: peruBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: singaporeBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: veniceBoard02
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: rioBoard02
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: icelandBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: havanaBoard01
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  - name: halloweenBoard02
+    eulerAngles: {x: 14, y: 110.5, z: 0}
+    menuYPosition: 0.7
+    clipHangtime: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    clipRun: {fileID: 7400000, guid: 78b9e02b35bf74e449c438bcc7a1573d, type: 2}
+  jumperSignature: {fileID: 7400000, guid: c8448f0b4ae031048b9b21a032c893dc, type: 2}
+  speederSignature: {fileID: 7400000, guid: ce06ec36bae77e74082fb2d7d50eba3f, type: 2}
+  doublejumperSignature: {fileID: 7400000, guid: 37392dced5fa0f94fb8905c89f974682, type: 2}
+  lowriderSignature: {fileID: 7400000, guid: 0adb3510a72036a42adf68d41d68ff43, type: 2}
+  lowriderRunIdle: {fileID: 7400000, guid: cb60b5ce451dde4489d95956f594b842, type: 2}
+  teleporterSignature: {fileID: 7400000, guid: 674e96ba10a7ede42967fa0cd34c4d98, type: 2}
+  gliderSignature: {fileID: 7400000, guid: 90ba355edcc5cb44c871fbab54dec9e6, type: 2}
+  vanitySignature: {fileID: 7400000, guid: 96eaa1cc9815cbc468dce69bacdde81b, type: 2}
+  teleboardWarpPrefab: {fileID: 1431133518924831, guid: 13b75e5620dbe074b9de8ab4cf127454, type: 2}
+  teleboardFXMaterial: {fileID: 2100000, guid: 6f2c35d261cffea47a5158359b1c3c11, type: 2}
+--- !u!95 &95912474830595408
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1434981153702893}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 520814d26fd1c064f9d3aa91956ba91c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1

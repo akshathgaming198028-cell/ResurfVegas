@@ -1,14 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &147589
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1974568908320132}
+  m_IsPrefabParent: 1
+--- !u!1 &1974568908320132
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 479954}
-  - 114: {fileID: 11409266}
+  - 4: {fileID: 4666736929692422}
+  - 114: {fileID: 114553275181558258}
   m_Layer: 0
   m_Name: LogicAssetsManager
   m_TagString: Untagged
@@ -16,24 +27,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &479954
+--- !u!4 &4666736929692422
 Transform:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1974568908320132}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
---- !u!114 &11409266
+--- !u!114 &114553275181558258
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1974568908320132}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9ba7514f80429a211de8ca8760307c56, type: 3}
@@ -88,25 +99,14 @@ MonoBehaviour:
       Prefab: {fileID: 0}
   environment:
     station:
-      Start: {fileID: 405782, guid: 7f3bbd3a0bc2e604295189aa32273ad5, type: 2}
-      Mid: {fileID: 405782, guid: 6c3d4b073686519438eb9c04fb2e6744, type: 2}
-      End: {fileID: 405782, guid: a1360d69ef80be6448c31c7843c7a0ce, type: 2}
+      Start: {fileID: 4988760092398039, guid: 5af9c4b4c135aad4e92e2339230547ca, type: 2}
+      Mid: {fileID: 4525813832499820, guid: 74345a503595e4c449f822b2514d8713, type: 2}
+      End: {fileID: 4020800496129020, guid: f02f57fbc51b3e2438fd4ae2e013caa6, type: 2}
     tube:
-      Start: {fileID: 477035, guid: 9afd75c83e128fa4caffb38c7a858d2c, type: 2}
-      Mid: {fileID: 477035, guid: af95e43d62596c646bb4da522e3fd2df, type: 2}
-      End: {fileID: 496012, guid: 6e9ef54a5807fa844b9810ad1d93752e, type: 2}
+      Start: {fileID: 4854024786515561, guid: bf5b6d08977ed454eb2dd8360ef8b0d8, type: 2}
+      Mid: {fileID: 4775400239334100, guid: 002b6797d2f3ddf428dd760ddaff68f1, type: 2}
+      End: {fileID: 4929209193048821, guid: 0605e5ddb1a763144a8604caee1033b9, type: 2}
     pillars:
-      Start: {fileID: 405782, guid: 72f8fc241c075dd459accd5c03e2ea10, type: 2}
-      Mid: {fileID: 405782, guid: cb5ec13b3092bbd4d87bea94df974314, type: 2}
-      End: {fileID: 405782, guid: d673af385d38c7d4d89389374122ea3b, type: 2}
---- !u!1001 &100100000
-Prefab:
-  serializedVersion: 2
-  m_ObjectHideFlags: 1
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 147589}
-  m_IsPrefabParent: 1
+      Start: {fileID: 4395056162762231, guid: b17849599a4fdb04abe8a2805cac362e, type: 2}
+      Mid: {fileID: 4102741686634433, guid: d42d8b686b27cec478d781b6eeb19850, type: 2}
+      End: {fileID: 4870513320669967, guid: 4eda7b13f40d7f84198005d967d81f33, type: 2}

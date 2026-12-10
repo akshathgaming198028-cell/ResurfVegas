@@ -121,7 +121,7 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 
 	public void Awake()
 	{
-		animator = gameObject.GetComponent<Animator>();
+		animator = base.gameObject.GetComponent<Animator>();
 		UIScreenController.OnNavigateToScreen += HandleOnNavigateToScreen;
 		UIScreenController.Instance.OnPopupShown += HandleOnPopupShown;
 		UIScreenController.OnApplicationResumed += UIScreenController_OnApplicationResumed;
@@ -141,7 +141,7 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 	private void HandleOnPopupShown(string popupName)
 	{
 		ResetAnimator();
-		if (!name.Equals("BoardScreen") && _teleboardMenuEffect != null)
+		if (!base.name.Equals("BoardScreen") && _teleboardMenuEffect != null)
 		{
 			UnityEngine.Object.Destroy(_teleboardMenuEffect.gameObject);
 		}
@@ -153,7 +153,7 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 		{
 			ResetAnimator();
 		}
-		if (!name.Equals("BoardScreen") && _teleboardMenuEffect != null)
+		if (!base.name.Equals("BoardScreen") && _teleboardMenuEffect != null)
 		{
 			UnityEngine.Object.Destroy(_teleboardMenuEffect.gameObject);
 		}
@@ -336,7 +336,7 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 		}
 		if (customSets.Length == 1 && willAllowSignatureAnimation)
 		{
-			if (customSets[0].ability != Hoverboard.BoardAbility.None)
+			if (customSets[0].ability != 0)
 			{
 				if (customSets[0].ability == Hoverboard.BoardAbility.Teleport)
 				{
@@ -730,17 +730,17 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 	private IEnumerator TeleportFXStartScale(float duration)
 	{
 		float time = 0f;
-		float t = 0f;
+		float t2 = 0f;
 		while (time < duration)
 		{
 			time += Time.deltaTime;
-			t = Mathf.Clamp01(time / duration);
+			t2 = Mathf.Clamp01(time / duration);
 			if (characterModel == null)
 			{
 				break;
 			}
-			characterModel.transform.localScale = new Vector3((1f - 0.5f * t) * intialScale.x, (1f + 0.5f * t) * intialScale.y, (1f - t) * intialScale.z);
-			if (t == 1f && teleportFxActive)
+			characterModel.transform.localScale = new Vector3((1f - 0.5f * t2) * intialScale.x, (1f + 0.5f * t2) * intialScale.y, (1f - t2) * intialScale.z);
+			if (t2 == 1f && teleportFxActive)
 			{
 				characterModel.transform.localScale = Vector3.zero;
 				cachedHoverboardBaseModelRenderer.enabled = false;
@@ -781,7 +781,7 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 		{
 			teleboardWarp.transform.position = root.position;
 		}
-		StartCoroutine(pTween.To(teleboardAnimation.length, (float t) =>
+		StartCoroutine(pTween.To(teleboardAnimation.length, delegate(float t)
 		{
 			if (t == 1f)
 			{
@@ -789,7 +789,7 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 				animator.StopPlayback();
 			}
 		}));
-		StartCoroutine(pTween.To(duration, (float t) =>
+		StartCoroutine(pTween.To(duration, delegate(float t)
 		{
 			if (t == 1f && teleportFxActive)
 			{
@@ -801,12 +801,12 @@ public class HoverboardModelPreviewFactory : MonoBehaviour
 	private IEnumerator TeleboardEndTimer(float duration)
 	{
 		float time = 0f;
-		float t = 0f;
+		float t2 = 0f;
 		while (time < duration)
 		{
 			time += Time.deltaTime;
-			t = Mathf.Clamp01(time / duration);
-			if (t == 1f && teleportFxActive)
+			t2 = Mathf.Clamp01(time / duration);
+			if (t2 == 1f && teleportFxActive)
 			{
 				teleboardWarp.SetActive(false);
 				animator.StopPlayback();

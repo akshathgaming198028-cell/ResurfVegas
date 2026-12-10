@@ -213,7 +213,7 @@ namespace SYBO.Subway.Level.Placeholders.PrefabProviders
 				gameObject = _prefabPickingList[index].Target;
 				if (_spawnWeighted)
 				{
-					SDebug.LogError("Failed to pick prefab based on weight and resorted on uniform choice. Something wrong at " + Utils.GetLongName(transform));
+					SDebug.LogError("Failed to pick prefab based on weight and resorted on uniform choice. Something wrong at " + Utils.GetLongName(base.transform));
 				}
 			}
 			return gameObject;

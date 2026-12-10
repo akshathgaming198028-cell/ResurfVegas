@@ -226,7 +226,7 @@ public class CoinEarnerLoadingOffer : MonoBehaviour
 		{
 			UnityEngine.Object.Destroy(_btColor);
 		}
-		_btColor = gameObject.AddComponent<UIButtonColor>();
+		_btColor = base.gameObject.AddComponent<UIButtonColor>();
 		_btColor.tweenTarget = tweenTarget.gameObject;
 		_btColor.hover = GlobalColors.COLOR_WHITE;
 		_btColor.duration = 0.05f;

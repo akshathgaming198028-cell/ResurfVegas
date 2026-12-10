@@ -14,7 +14,7 @@ public class LanguageSelection : MonoBehaviour
 
 	private void Start()
 	{
-		EventDelegate.Add(mList.onChange, () =>
+		EventDelegate.Add(mList.onChange, delegate
 		{
 			Localization.language = UIPopupList.current.value;
 		});

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Utilities;
 using UnityEngine;
@@ -22,11 +23,12 @@ namespace SYBO.Subway.Managers
 
 		private const string _QUALITY_LEVEL_NAME_DEMO_VIDEO_MODE = "Demo Video Mode";
 
+		[method: MethodImpl(32)]
 		public event EventHandler<QualityTypeChangedEventArgs> OnQualityTypeChanged;
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 		}
 
 		protected void Awake()
@@ -95,9 +97,9 @@ namespace SYBO.Subway.Managers
 
 		private void RaiseOnQualityLevelChanged(QualityTypeChangedEventArgs e)
 		{
-			if (OnQualityTypeChanged != null)
+			if (this.OnQualityTypeChanged != null)
 			{
-				OnQualityTypeChanged(this, e);
+				this.OnQualityTypeChanged(this, e);
 			}
 		}
 	}

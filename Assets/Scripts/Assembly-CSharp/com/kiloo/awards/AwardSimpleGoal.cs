@@ -4,7 +4,7 @@ namespace com.kiloo.awards
 	{
 		public AwardSimpleGoal()
 		{
-			hasIcon = false;
+			base.hasIcon = false;
 		}
 	}
 }

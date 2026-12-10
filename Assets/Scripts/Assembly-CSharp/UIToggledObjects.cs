@@ -43,7 +43,7 @@ public class UIToggledObjects : MonoBehaviour
 	public void Toggle()
 	{
 		bool value = UIToggle.current.value;
-		if (enabled)
+		if (base.enabled)
 		{
 			for (int i = 0; i < activate.Count; i++)
 			{

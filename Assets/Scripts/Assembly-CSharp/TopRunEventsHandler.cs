@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using TopRun;
 
 public class TopRunEventsHandler
@@ -18,6 +19,7 @@ public class TopRunEventsHandler
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event EventHandler<TournamentChangedEventArgs> OnTopRunChangedEvent;
 
 	private TopRunEventsHandler()
@@ -28,13 +30,13 @@ public class TopRunEventsHandler
 	{
 		if (eventArg == null)
 		{
-			TournamentChangedEventArgs e = new TournamentChangedEventArgs();
-			e.tournamentWasUpdated = true;
-			eventArg = e;
+			TournamentChangedEventArgs tournamentChangedEventArgs = new TournamentChangedEventArgs();
+			tournamentChangedEventArgs.tournamentWasUpdated = true;
+			eventArg = tournamentChangedEventArgs;
 		}
-		if (OnTopRunChangedEvent != null)
+		if (this.OnTopRunChangedEvent != null)
 		{
-			OnTopRunChangedEvent(this, eventArg);
+			this.OnTopRunChangedEvent(this, eventArg);
 		}
 	}
 }

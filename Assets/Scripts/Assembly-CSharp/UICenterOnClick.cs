@@ -5,19 +5,19 @@ public class UICenterOnClick : MonoBehaviour
 {
 	private void OnClick()
 	{
-		UICenterOnChild uICenterOnChild = NGUITools.FindInParents<UICenterOnChild>(gameObject);
-		UIPanel uIPanel = NGUITools.FindInParents<UIPanel>(gameObject);
+		UICenterOnChild uICenterOnChild = NGUITools.FindInParents<UICenterOnChild>(base.gameObject);
+		UIPanel uIPanel = NGUITools.FindInParents<UIPanel>(base.gameObject);
 		if (uICenterOnChild != null)
 		{
 			if (uICenterOnChild.enabled)
 			{
-				uICenterOnChild.CenterOn(transform);
+				uICenterOnChild.CenterOn(base.transform);
 			}
 		}
-		else if (uIPanel != null && uIPanel.clipping != UIDrawCall.Clipping.None)
+		else if (uIPanel != null && uIPanel.clipping != 0)
 		{
 			UIScrollView component = uIPanel.GetComponent<UIScrollView>();
-			Vector3 pos = -uIPanel.cachedTransform.InverseTransformPoint(transform.position);
+			Vector3 pos = -uIPanel.cachedTransform.InverseTransformPoint(base.transform.position);
 			if (!component.canMoveHorizontally)
 			{
 				pos.x = uIPanel.cachedTransform.localPosition.x;

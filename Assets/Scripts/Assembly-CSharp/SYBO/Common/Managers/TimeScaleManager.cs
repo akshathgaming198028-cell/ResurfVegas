@@ -59,7 +59,7 @@ namespace SYBO.Common.Managers
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 		}
 
 		private void InputManager_OnInputEvent(object sender, InputEventArgs inputEventArgs)

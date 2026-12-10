@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 
 public class EventTesterManager
@@ -28,6 +29,7 @@ public class EventTesterManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnEventTesterInfoChanged;
 
 	private EventTesterManager()
@@ -103,7 +105,7 @@ public class EventTesterManager
 			break;
 		}
 		UpdateSettingValue("event_value", value);
-		Action onEventTesterInfoChanged = OnEventTesterInfoChanged;
+		Action onEventTesterInfoChanged = EventTesterManager.OnEventTesterInfoChanged;
 		if (onEventTesterInfoChanged != null)
 		{
 			onEventTesterInfoChanged();

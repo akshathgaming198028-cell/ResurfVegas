@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Subway.Characters;
 using SYBO.Subway.Pickups;
@@ -31,6 +32,7 @@ namespace SYBO.Subway.Coins
 
 			private float _duration;
 
+			[method: MethodImpl(32)]
 			public event Action OnComplete;
 
 			public CoinMagnetMovement(Transform coinTransform, Transform magnetTransform, Vector3 endPositionOffset)
@@ -61,9 +63,9 @@ namespace SYBO.Subway.Coins
 				_coinTransform.position = Vector3.Lerp(_startPosition, _magnetTransform.position + _endPositionOffset, num * num);
 				if (num >= 1f)
 				{
-					if (OnComplete != null)
+					if (this.OnComplete != null)
 					{
-						OnComplete();
+						this.OnComplete();
 					}
 					_active = false;
 				}
@@ -114,8 +116,10 @@ namespace SYBO.Subway.Coins
 
 		private static bool _deactivateThisFrame;
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnPickedUp;
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnDeactivated;
 
 		protected void Awake()
@@ -140,7 +144,7 @@ namespace SYBO.Subway.Coins
 			if (!_deactivateThisFrame && _deactivationCheckCooldown <= 0f)
 			{
 				_deactivationCheckCooldown = 1.5f;
-				if (transform.position.z <= _character.transform.position.z - 10f)
+				if (base.transform.position.z <= _character.transform.position.z - 10f)
 				{
 					Deactivate();
 					_deactivateThisFrame = true;
@@ -246,8 +250,8 @@ namespace SYBO.Subway.Coins
 				_trackObject.OnActivate += TrackObject_OnActivate;
 				_trackObject.OnDeactivate += TrackObject_OnDeactivate;
 				_character = Character.Instance;
-				_coinMagnetMovement = new CoinMagnetMovement(transform, _character.CharacterRendering.CharacterModel.MeshCoinMagnet.transform, Vector3.down * 6f);
-				_superSneakerMagnetMovement = new CoinMagnetMovement(transform, _character.CharacterRendering.CharacterModel.MeshSuperSneaker.transform, Vector3.down * 6f);
+				_coinMagnetMovement = new CoinMagnetMovement(base.transform, _character.CharacterRendering.CharacterModel.MeshCoinMagnet.transform, Vector3.down * 6f);
+				_superSneakerMagnetMovement = new CoinMagnetMovement(base.transform, _character.CharacterRendering.CharacterModel.MeshSuperSneaker.transform, Vector3.down * 6f);
 				_coinMagnetMovement.OnComplete += MagnetMovement_OnComplete;
 				_superSneakerMagnetMovement.OnComplete += SuperSneakersMagnetMovement_OnComplete;
 				CoinStats.New.NotifyCoinCreated();
@@ -267,7 +271,7 @@ namespace SYBO.Subway.Coins
 		public void Pickup(CharacterPickupParticles pickupParticles)
 		{
 			RaiseOnPickedUp();
-			pickupParticles.PickedUpCoin(transform);
+			pickupParticles.PickedUpCoin(base.transform);
 			Deactivate();
 		}
 
@@ -286,17 +290,17 @@ namespace SYBO.Subway.Coins
 
 		private void RaiseOnPickedUp()
 		{
-			if (OnPickedUp != null)
+			if (this.OnPickedUp != null)
 			{
-				OnPickedUp(this, EventArgs.Empty);
+				this.OnPickedUp(this, EventArgs.Empty);
 			}
 		}
 
 		private void RaiseOnDeactivated()
 		{
-			if (OnDeactivated != null)
+			if (this.OnDeactivated != null)
 			{
-				OnDeactivated(this, EventArgs.Empty);
+				this.OnDeactivated(this, EventArgs.Empty);
 			}
 		}
 	}

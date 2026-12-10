@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Plugins.DeviceUtility;
 using UnityEngine;
 
@@ -14,14 +15,19 @@ namespace Kiloo.Monetization.Offerwall
 
 		private IOfferWallDataManager _dataManager;
 
+		[method: MethodImpl(32)]
 		public event Action<List<IDisplayableOffer>, bool> onOffersReceived;
 
+		[method: MethodImpl(32)]
 		public event Action onOffersRequestFailed;
 
+		[method: MethodImpl(32)]
 		public event Action<int> onPendingRewardsReceived;
 
+		[method: MethodImpl(32)]
 		public event Action onPendingRewardsRequestFailed;
 
+		[method: MethodImpl(32)]
 		public event Action<OffersResponseData> notifyOffersReceivedVSOffersRequested;
 
 		public bool AreOffersAllowedOnDevice()
@@ -117,30 +123,30 @@ namespace Kiloo.Monetization.Offerwall
 		{
 			if (_activeProvider != null && (newProvider == null || _activeProvider.providerID != newProvider.providerID))
 			{
-				_activeProvider.onOffersReceived -= onOffersReceived;
-				_activeProvider.onOffersRequestFailed -= onOffersRequestFailed;
-				_activeProvider.onPendingRewardsReceived -= onPendingRewardsReceived;
-				_activeProvider.onPendingRewardsRequestFailed -= onPendingRewardsRequestFailed;
-				_activeProvider.notifyOffersReceivedVSOffersRequested -= notifyOffersReceivedVSOffersRequested;
+				_activeProvider.onOffersReceived -= this.onOffersReceived;
+				_activeProvider.onOffersRequestFailed -= this.onOffersRequestFailed;
+				_activeProvider.onPendingRewardsReceived -= this.onPendingRewardsReceived;
+				_activeProvider.onPendingRewardsRequestFailed -= this.onPendingRewardsRequestFailed;
+				_activeProvider.notifyOffersReceivedVSOffersRequested -= this.notifyOffersReceivedVSOffersRequested;
 				_activeProvider.UnloadProvider();
 			}
 			_activeProvider = newProvider;
 			if (_activeProvider != null)
 			{
 				_activeProvider.onOffersReceived += OnOffersReceived;
-				_activeProvider.onOffersRequestFailed += onOffersRequestFailed;
-				_activeProvider.onPendingRewardsReceived += onPendingRewardsReceived;
-				_activeProvider.onPendingRewardsRequestFailed += onPendingRewardsRequestFailed;
-				_activeProvider.notifyOffersReceivedVSOffersRequested += notifyOffersReceivedVSOffersRequested;
+				_activeProvider.onOffersRequestFailed += this.onOffersRequestFailed;
+				_activeProvider.onPendingRewardsReceived += this.onPendingRewardsReceived;
+				_activeProvider.onPendingRewardsRequestFailed += this.onPendingRewardsRequestFailed;
+				_activeProvider.notifyOffersReceivedVSOffersRequested += this.notifyOffersReceivedVSOffersRequested;
 				_activeProvider.InitProvider(_dataManager);
 			}
 		}
 
 		private void OnOffersReceived(List<IDisplayableOffer> offers, bool cached)
 		{
-			if (onOffersReceived != null)
+			if (this.onOffersReceived != null)
 			{
-				onOffersReceived(offers, cached);
+				this.onOffersReceived(offers, cached);
 			}
 		}
 

@@ -86,17 +86,17 @@ public class CoinBoxSizer : MonoBehaviour
 	public void Init(UIWidget widgetAnchor, bool fundsEnabled, bool coinsEnabled, bool keysEnabled, float xOffset_custom = 0f, float yOffset_custom = 0f, float zOffset_custom = 0f)
 	{
 		EnableElements(fundsEnabled, coinsEnabled, keysEnabled);
-		parentAnchor = gameObject.transform.parent.GetComponent<UIAnchor>();
+		parentAnchor = base.gameObject.transform.parent.GetComponent<UIAnchor>();
 		if (widgetAnchor != null)
 		{
 			parentAnchor.side = UIAnchor.Side.Center;
-			transform.localPosition = CalculateCoinboxPosition(widgetAnchor, UIScreenController.POPUP_DEFAULT_POSITION, xOffset_custom, yOffset_custom);
+			base.transform.localPosition = CalculateCoinboxPosition(widgetAnchor, UIScreenController.POPUP_DEFAULT_POSITION, xOffset_custom, yOffset_custom);
 			parentAnchor.container = widgetAnchor.gameObject;
 		}
 		else
 		{
 			parentAnchor.side = UIAnchor.Side.Top;
-			transform.localPosition = CalculateCoinboxPosition(widgetAnchor, UIScreenController.SCREEN_DEFAULT_POSITION, xOffset_custom, yOffset_custom);
+			base.transform.localPosition = CalculateCoinboxPosition(widgetAnchor, UIScreenController.SCREEN_DEFAULT_POSITION, xOffset_custom, yOffset_custom);
 			_depthOffset_default += zOffset_custom;
 		}
 		parentAnchor.transform.localPosition = new Vector3(parentAnchor.transform.localPosition.x, parentAnchor.transform.localPosition.y, _depthOffset_default);
@@ -141,7 +141,7 @@ public class CoinBoxSizer : MonoBehaviour
 	{
 		_shadowEnabled = fundsEnabled;
 		_shadow.enabled = _shadowEnabled;
-		gameObject.GetComponent<BoxCollider>().enabled = fundsEnabled;
+		base.gameObject.GetComponent<BoxCollider>().enabled = fundsEnabled;
 		_fundsParent.SetActive(fundsEnabled);
 		_coinsParent.SetActive(coinsEnabled);
 		_keysParent.SetActive(keysEnabled);
@@ -216,7 +216,7 @@ public class CoinBoxSizer : MonoBehaviour
 	{
 		AdjustCoinsSegmentSize();
 		_AdjustKeysSegmentSize();
-		_panel = NGUITools.FindInParents<UIPanel>(gameObject);
+		_panel = NGUITools.FindInParents<UIPanel>(base.gameObject);
 	}
 
 	private void OnCoinsChanged()

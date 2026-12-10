@@ -19,7 +19,7 @@ namespace SYBO.Common.Components.Renderers
 				float minTime = _curveParent.MinTime;
 				float num = 0.0125f;
 				GameObject gameObject = new GameObject("CurveNodes");
-				HierarchyUtility.Reparent(gameObject.transform, transform);
+				HierarchyUtility.Reparent(gameObject.transform, base.transform);
 				for (float num2 = minTime; num2 <= maxTime; num2 += num)
 				{
 					Vector3 worldPositionForTime = _curveParent.GetWorldPositionForTime(num2);

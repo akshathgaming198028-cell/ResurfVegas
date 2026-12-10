@@ -195,7 +195,7 @@ namespace Kiloo.Common.Utility
 				int num = files.Length;
 				if (num > 0)
 				{
-					files = Array.FindAll(files, (FileInfo file) =>
+					files = Array.FindAll(files, delegate(FileInfo file)
 					{
 						string name2 = file.Name;
 						return (!slotsOnly && name2.Equals(name, StringComparison.OrdinalIgnoreCase)) || GetSlotForPath(name2) >= 0;

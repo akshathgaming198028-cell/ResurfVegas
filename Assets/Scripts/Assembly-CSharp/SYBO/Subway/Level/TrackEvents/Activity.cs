@@ -33,7 +33,7 @@ namespace SYBO.Subway.Level.TrackEvents
 
 		protected virtual void Initialize()
 		{
-			_transform = transform;
+			_transform = base.transform;
 			_initialized = true;
 		}
 

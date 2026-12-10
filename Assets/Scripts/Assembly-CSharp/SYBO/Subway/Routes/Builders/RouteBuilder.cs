@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Exceptions;
 using SYBO.Common.Math;
@@ -392,6 +393,7 @@ namespace SYBO.Subway.Routes.Builders
 
 		protected int DistanceBuilt { get; private set; }
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnCompletedLayingSections;
 
 		public RouteBuilder()
@@ -644,9 +646,9 @@ namespace SYBO.Subway.Routes.Builders
 				DespawnUnbuiltChunks(characterWorldZ);
 			}
 			RemoveEmptySections(characterWorldZ);
-			if (_completedSectionLayingThisUpdate && OnCompletedLayingSections != null)
+			if (_completedSectionLayingThisUpdate && this.OnCompletedLayingSections != null)
 			{
-				OnCompletedLayingSections(this, EventArgs.Empty);
+				this.OnCompletedLayingSections(this, EventArgs.Empty);
 			}
 			_worker.UpdateWorker(num2);
 		}
@@ -1030,7 +1032,7 @@ namespace SYBO.Subway.Routes.Builders
 			{
 				SDebug.LogErrorFormat(Route, "Attempted to add transition section to {0} even though, current section {1} is not Done", routeType, _currentSection.name);
 			}
-			if (routeType != RouteType.None)
+			if (routeType != 0)
 			{
 				TransitionSectionInfo transitionSectionInfo = _endSectionPrefabs.Find((TransitionSectionInfo s) => s.TransitionRouteType == routeType);
 				if (transitionSectionInfo != null && transitionSectionInfo.Section != null)
@@ -1205,14 +1207,14 @@ namespace SYBO.Subway.Routes.Builders
 			objectsToVisit.Clear();
 			yield return ASync_Internal_RecursiveSelection(chunk.EnvironmentSelectors, objectsToVisit, spawnPoints);
 			objectsToVisit.Clear();
-			for (int i = 0; i < spawnPoints.Count; i++)
+			for (int j = 0; j < spawnPoints.Count; j++)
 			{
-				spawnPoints[i].PerformSelection(objectsToVisit);
+				spawnPoints[j].PerformSelection(objectsToVisit);
 				yield return 0;
 			}
-			for (int j = 0; j < objectsToVisit.Count; j++)
+			for (int i = 0; i < objectsToVisit.Count; i++)
 			{
-				objectsToVisit[j].SetActive(true);
+				objectsToVisit[i].SetActive(true);
 				yield return 0;
 			}
 		}

@@ -12,7 +12,7 @@ namespace SYBO.Subway.Visuals
 
 		private void Awake()
 		{
-			material = gameObject.GetComponent<Renderer>().material;
+			material = base.gameObject.GetComponent<Renderer>().material;
 			material.mainTextureOffset = new Vector2(startOffset, 0f);
 		}
 

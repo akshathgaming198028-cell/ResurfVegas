@@ -313,7 +313,7 @@ public class BreadCrumbHelper : MonoBehaviour
 	{
 		IEventManager activeEventManager = SSEventsManagerController.instance.GetActiveEventManager();
 		bool flag = activeEventManager != null;
-		if (gameObject.activeInHierarchy && !flag && (_currentState == BreadCrumbStates.boardEventActive || _currentState == BreadCrumbStates.characterDay || _currentState == BreadCrumbStates.expiredLimitedCharacter || _currentState == BreadCrumbStates.biggerJackpot))
+		if (base.gameObject.activeInHierarchy && !flag && (_currentState == BreadCrumbStates.boardEventActive || _currentState == BreadCrumbStates.characterDay || _currentState == BreadCrumbStates.expiredLimitedCharacter || _currentState == BreadCrumbStates.biggerJackpot))
 		{
 			setLabelsDisabled();
 		}

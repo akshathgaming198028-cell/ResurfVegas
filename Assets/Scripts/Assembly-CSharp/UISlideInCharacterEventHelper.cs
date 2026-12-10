@@ -41,7 +41,7 @@ public class UISlideInCharacterEventHelper : UISlideIn
 
 	public void SetupCharacterEventLetters(int letterMask, string extraInfo)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		UpdateCharacterEventWord(letterMask, extraInfo);
 		AdjustSlideInNotificationWidth();
 		SlideIn();

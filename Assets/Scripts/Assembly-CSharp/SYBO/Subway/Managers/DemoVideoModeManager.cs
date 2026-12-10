@@ -11,8 +11,8 @@ namespace SYBO.Subway.Managers
 		{
 			get
 			{
-				int num = PlayerPrefs.GetInt("DEMO_VIDEO_MODE_IS_ENABLED", 0);
-				return num == 1;
+				int @int = PlayerPrefs.GetInt("DEMO_VIDEO_MODE_IS_ENABLED", 0);
+				return @int == 1;
 			}
 			set
 			{

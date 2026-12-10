@@ -9,7 +9,7 @@ public class UIButtonMessageCenter : UIBasicButton
 
 	protected override void Send()
 	{
-		if (!enabled || !gameObject.activeInHierarchy || string.IsNullOrEmpty(functionName))
+		if (!base.enabled || !base.gameObject.activeInHierarchy || string.IsNullOrEmpty(functionName))
 		{
 			return;
 		}
@@ -28,7 +28,7 @@ public class UIButtonMessageCenter : UIBasicButton
 		Transform[] array = componentsInChildren;
 		foreach (Transform transform in array)
 		{
-			transform.gameObject.SendMessage(functionName, gameObject, SendMessageOptions.DontRequireReceiver);
+			transform.gameObject.SendMessage(functionName, base.gameObject, SendMessageOptions.DontRequireReceiver);
 		}
 	}
 }

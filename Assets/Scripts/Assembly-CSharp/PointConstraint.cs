@@ -16,7 +16,7 @@ public class PointConstraint : MonoBehaviour
 	{
 		if (!(transformCached == null))
 		{
-			transform.localPosition = new Vector3(transformCached.localPosition.x, 0f, transformCached.localPosition.z);
+			base.transform.localPosition = new Vector3(transformCached.localPosition.x, 0f, transformCached.localPosition.z);
 		}
 	}
 }

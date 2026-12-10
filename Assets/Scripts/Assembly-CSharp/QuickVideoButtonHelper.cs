@@ -52,7 +52,7 @@ public class QuickVideoButtonHelper : MonoBehaviour
 
 	private void OnTakeoverEndedHandler(VideoAdProvider provider)
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 		UIScreenController.Instance.HideVideoAdsOverlay();
 	}
 

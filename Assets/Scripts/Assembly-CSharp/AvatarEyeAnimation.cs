@@ -124,7 +124,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 		if (testTargetPoint != null)
 		{
 			targetPosition = testTargetPoint;
-			targetPosition.transform.LookAt(transform.position);
+			targetPosition.transform.LookAt(base.transform.position);
 		}
 		else if (eyeFocus != null)
 		{
@@ -149,7 +149,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 		case UIModelController.ModelScreen.DuelResultPopup:
 			targetPosition.transform.parent = _duelsScreensPrefab.transform;
 			targetPosition.transform.localPosition = duelsScreenFocusPointOffset;
-			targetPosition.transform.LookAt(transform.position);
+			targetPosition.transform.LookAt(base.transform.position);
 			originalPosition = new Vector3(targetPosition.transform.localPosition.x, targetPosition.transform.localPosition.y, targetPosition.transform.localPosition.z);
 			originalRotation = new Vector3(targetPosition.transform.localRotation.x, targetPosition.transform.localRotation.y, targetPosition.transform.localRotation.z);
 			break;
@@ -158,7 +158,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 			{
 				HierarchyUtility.ReparentByHierarchyPathType(targetPosition.transform, HierarchyPathType.Root);
 				targetPosition.transform.position = popupMenuFocusPointOffset;
-				targetPosition.transform.LookAt(transform.position);
+				targetPosition.transform.LookAt(base.transform.position);
 				originalPosition = new Vector3(targetPosition.transform.localPosition.x, targetPosition.transform.localPosition.y, targetPosition.transform.localPosition.z);
 				originalRotation = new Vector3(targetPosition.transform.localRotation.x, targetPosition.transform.localRotation.y, targetPosition.transform.localRotation.z);
 			}
@@ -169,7 +169,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 			{
 				HierarchyUtility.ReparentByHierarchyPathType(targetPosition.transform, HierarchyPathType.Root);
 				targetPosition.transform.position = characterMenuFocusPointOffset;
-				targetPosition.transform.LookAt(transform.position);
+				targetPosition.transform.LookAt(base.transform.position);
 				originalPosition = new Vector3(targetPosition.transform.localPosition.x, targetPosition.transform.localPosition.y, targetPosition.transform.localPosition.z);
 				originalRotation = new Vector3(targetPosition.transform.localRotation.x, targetPosition.transform.localRotation.y, targetPosition.transform.localRotation.z);
 			}
@@ -181,7 +181,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 			{
 				HierarchyUtility.ReparentByHierarchyPathType(targetPosition.transform, HierarchyPathType.Root);
 				targetPosition.transform.position = boardMenuFocusPointOffset;
-				targetPosition.transform.LookAt(transform.position);
+				targetPosition.transform.LookAt(base.transform.position);
 				originalPosition = new Vector3(targetPosition.transform.localPosition.x, targetPosition.transform.localPosition.y, targetPosition.transform.localPosition.z);
 				originalRotation = new Vector3(targetPosition.transform.localRotation.x, targetPosition.transform.localRotation.y, targetPosition.transform.localRotation.z);
 			}
@@ -191,7 +191,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 			{
 				HierarchyUtility.ReparentByHierarchyPathType(targetPosition.transform, HierarchyPathType.Root);
 				targetPosition.transform.position = toprunFocusPointOffset;
-				targetPosition.transform.LookAt(transform.position);
+				targetPosition.transform.LookAt(base.transform.position);
 				originalPosition = new Vector3(targetPosition.transform.localPosition.x, targetPosition.transform.localPosition.y, targetPosition.transform.localPosition.z);
 				originalRotation = new Vector3(targetPosition.transform.localRotation.x, targetPosition.transform.localRotation.y, targetPosition.transform.localRotation.z);
 			}
@@ -257,7 +257,7 @@ public class AvatarEyeAnimation : MonoBehaviour
 	private void ShiftFocusPoint(Vector3 focusPoint)
 	{
 		Vector3 fromPosition = targetPosition.transform.position;
-		StartCoroutine(pTween.To(timeToMoveFocus, (float t) =>
+		StartCoroutine(pTween.To(timeToMoveFocus, delegate(float t)
 		{
 			targetPosition.transform.position = Vector3.Lerp(fromPosition, focusPoint, t);
 		}));

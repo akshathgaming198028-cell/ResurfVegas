@@ -257,20 +257,20 @@ public class PropertyReference
 			return false;
 		}
 		Type propertyType = GetPropertyType();
-		Type type;
+		Type from;
 		if (value == null)
 		{
 			if (!propertyType.IsClass)
 			{
 				return false;
 			}
-			type = propertyType;
+			from = propertyType;
 		}
 		else
 		{
-			type = value.GetType();
+			from = value.GetType();
 		}
-		return Convert(ref value, type, propertyType);
+		return Convert(ref value, from, propertyType);
 	}
 
 	public static bool Convert(Type from, Type to)

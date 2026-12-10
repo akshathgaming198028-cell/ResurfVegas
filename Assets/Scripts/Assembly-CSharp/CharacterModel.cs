@@ -440,7 +440,7 @@ public class CharacterModel : MonoBehaviour
 	{
 		BuildRig();
 		GameObject gameObject = Object.Instantiate(_shadowPrefab);
-		gameObject.transform.parent = transform;
+		gameObject.transform.parent = base.transform;
 		_meshBlobShadow = gameObject.GetComponent<MeshRenderer>();
 		IsVisibleShadow = true;
 		gameObject.GetComponent<PointConstraint>().master = Hip;
@@ -496,8 +496,8 @@ public class CharacterModel : MonoBehaviour
 		SetCharacterModel(modelName, currentThemeIndex, false, true);
 		_outfitModel = _characterRig.OutfitModel;
 		Hoverboard.Instance.intialize();
-		gameObject.GetComponentInChildren<RunnerAnimPlayer>().Initialize();
-		gameObject.GetComponentInChildren<KeyframeBehaviour>().Initialize();
+		base.gameObject.GetComponentInChildren<RunnerAnimPlayer>().Initialize();
+		base.gameObject.GetComponentInChildren<KeyframeBehaviour>().Initialize();
 	}
 
 	public void RecreateCharacter()
@@ -506,8 +506,8 @@ public class CharacterModel : MonoBehaviour
 		int currentThemeIndex = PlayerInfo.Instance.currentThemeIndex;
 		ChangeCharacterModel(modelName, currentThemeIndex, false, true);
 		_outfitModel = _characterRig.OutfitModel;
-		gameObject.GetComponentInChildren<RunnerAnimPlayer>().Initialize();
-		gameObject.GetComponentInChildren<KeyframeBehaviour>().Initialize();
+		base.gameObject.GetComponentInChildren<RunnerAnimPlayer>().Initialize();
+		base.gameObject.GetComponentInChildren<KeyframeBehaviour>().Initialize();
 	}
 
 	public void ChangeCharacterModel(string name, int customizedVersion, bool useSpecialAsset, bool deleteSpecialAsset)
@@ -522,7 +522,7 @@ public class CharacterModel : MonoBehaviour
 
 	public void SetCharacterModel(string name, int customizedVersion, bool useSpecialAsset, bool deleteSpecialAsset)
 	{
-		CharacterAssetFactory.GetAssetPrefab(name, (CharacterAssetsBundle bundle) =>
+		CharacterAssetFactory.GetAssetPrefab(name, delegate(CharacterAssetsBundle bundle)
 		{
 			SetupModel(bundle, name, customizedVersion, useSpecialAsset, deleteSpecialAsset);
 		});
@@ -538,7 +538,7 @@ public class CharacterModel : MonoBehaviour
 		{
 			_currentModelBundle = characterAssetBundle;
 			_currentModelBundle.gameObject.name = name;
-			_currentModelBundle.transform.parent = transform;
+			_currentModelBundle.transform.parent = base.transform;
 			_model.sharedMesh = characterAssetBundle.MainMesh;
 			_anim = _characterRig.AvatarAnimations;
 			_headModel.enabled = false;

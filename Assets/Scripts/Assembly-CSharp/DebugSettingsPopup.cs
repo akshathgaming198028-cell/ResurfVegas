@@ -55,7 +55,7 @@ public class DebugSettingsPopup : UIScreen
 
 		public void setNewDataList(List<DebugSettingsCell> leaderboardListT)
 		{
-			dataList = leaderboardListT;
+			base.dataList = leaderboardListT;
 			NotifyDataSetChanged();
 		}
 

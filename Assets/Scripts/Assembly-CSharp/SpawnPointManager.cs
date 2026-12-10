@@ -124,16 +124,16 @@ public class SpawnPointManager
 			{
 				int[] array = new int[list.Count];
 				int num = 0;
-				for (int num2 = 0; num2 < list.Count; num2++)
+				for (int i = 0; i < list.Count; i++)
 				{
-					num = (array[num2] = num + list[num2].spawnProbability);
+					num = (array[i] = num + list[i].spawnProbability);
 				}
-				int num3 = randomGen.Next(0, num + 1);
-				for (int num4 = 0; num4 < array.Length; num4++)
+				int num2 = randomGen.Next(0, num + 1);
+				for (int j = 0; j < array.Length; j++)
 				{
-					if (num3 <= array[num4])
+					if (num2 <= array[j])
 					{
-						pickupType = list[num4];
+						pickupType = list[j];
 						pickupType.spawnZ = z + pickupType.spawnDistanceMin;
 						DebugLog("CLP: selected to spawn: min:" + pickupType.spawnDistanceMin + " ,prob: " + pickupType.spawnProbability);
 						break;
@@ -142,9 +142,9 @@ public class SpawnPointManager
 				SetNextSpawnPosition(z);
 			}
 		}
-		for (int num5 = 0; num5 < pickups.Count; num5++)
+		for (int k = 0; k < pickups.Count; k++)
 		{
-			PickupType pickupType2 = pickups[num5];
+			PickupType pickupType2 = pickups[k];
 			GameObject gameObject = pickupType2.ExtractGameObject(spawnPoint);
 			if (pickupType2 == pickupType)
 			{

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Utilities;
 using SYBO.Subway.Characters;
@@ -157,7 +158,7 @@ namespace SYBO.Subway.Pickups
 		{
 			get
 			{
-				return gameObject != null && Game.ConvertUnityUnitsToGameMeters(transform.position.z - Character.Instance.z) > 0f;
+				return base.gameObject != null && Game.ConvertUnityUnitsToGameMeters(base.transform.position.z - Character.Instance.z) > 0f;
 			}
 		}
 
@@ -167,7 +168,7 @@ namespace SYBO.Subway.Pickups
 			{
 				if (SingletonMonobehavior<PickupManager2>.Instance.SpawnDistanceMinToGameStart > 0f)
 				{
-					return Game.ConvertUnityUnitsToGameMeters(transform.position.z) >= SingletonMonobehavior<PickupManager2>.Instance.SpawnDistanceMinToGameStart;
+					return Game.ConvertUnityUnitsToGameMeters(base.transform.position.z) >= SingletonMonobehavior<PickupManager2>.Instance.SpawnDistanceMinToGameStart;
 				}
 				return true;
 			}
@@ -181,14 +182,19 @@ namespace SYBO.Subway.Pickups
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointDelegate OnRegistered;
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointDelegate OnDeregistered;
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointDelegate OnPickupDespawned;
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointDelegate OnPickupCollected;
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointPickupDelegate OnPickupSpawned;
 
 		private void SetSpawnPointDifficultyAndOriginalTo(SpawnPointDifficulty spawnPointDifficulty)
@@ -238,12 +244,12 @@ namespace SYBO.Subway.Pickups
 		{
 			if (PickupManager2.SpawnDistanceMinToCharacter > 0f)
 			{
-				if (transform.position.z >= Character.Instance.z)
+				if (base.transform.position.z >= Character.Instance.z)
 				{
 					if (willShowDebugLog)
 					{
 					}
-					return Game.ConvertUnityUnitsToGameMeters(transform.position.z - Character.Instance.z) >= PickupManager2.SpawnDistanceMinToCharacter;
+					return Game.ConvertUnityUnitsToGameMeters(base.transform.position.z - Character.Instance.z) >= PickupManager2.SpawnDistanceMinToCharacter;
 				}
 				return false;
 			}
@@ -275,18 +281,18 @@ namespace SYBO.Subway.Pickups
 
 		public void DoRegister()
 		{
-			if (OnRegistered != null)
+			if (this.OnRegistered != null)
 			{
-				OnRegistered(this);
+				this.OnRegistered(this);
 			}
 		}
 
 		public void DoDeregister()
 		{
 			DeactivateAndDespawnChild();
-			if (OnDeregistered != null)
+			if (this.OnDeregistered != null)
 			{
-				OnDeregistered(this);
+				this.OnDeregistered(this);
 			}
 		}
 
@@ -301,9 +307,9 @@ namespace SYBO.Subway.Pickups
 				HierarchyUtility.Reparent(_spawnedPickupIcon.transform, _pickupParent.transform, Vector3.zero);
 				_trackObject.Hack_PropagateActivationStateToChildrenImmediately();
 				_pickupRotate = _spawnedPickupIcon.GetComponentInChildren<PickupRotate>(true);
-				if (OnPickupSpawned != null)
+				if (this.OnPickupSpawned != null)
 				{
-					OnPickupSpawned(this, pickerData);
+					this.OnPickupSpawned(this, pickerData);
 				}
 			}
 		}
@@ -346,9 +352,9 @@ namespace SYBO.Subway.Pickups
 				_spawnedPickupIcon = null;
 			}
 			SpawnPointState = SpawnPointState.Despawned;
-			if (OnPickupDespawned != null)
+			if (this.OnPickupDespawned != null)
 			{
-				OnPickupDespawned(this);
+				this.OnPickupDespawned(this);
 			}
 		}
 
@@ -395,9 +401,9 @@ namespace SYBO.Subway.Pickups
 				SpawnPointState = SpawnPointState.SpawnedAndCollected;
 				_trigger.enabled = false;
 				characterPickupParticles.PickedUpPowerUp();
-				if (OnPickupCollected != null)
+				if (this.OnPickupCollected != null)
 				{
-					OnPickupCollected(this);
+					this.OnPickupCollected(this);
 				}
 				DeactivateAndDespawnChild();
 			}

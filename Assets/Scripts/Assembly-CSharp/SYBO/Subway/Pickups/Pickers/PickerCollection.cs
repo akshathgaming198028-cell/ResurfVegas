@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace SYBO.Subway.Pickups.Pickers
 {
@@ -9,6 +10,7 @@ namespace SYBO.Subway.Pickups.Pickers
 
 		private PickupManager2 _pickupManager;
 
+		[method: MethodImpl(32)]
 		public event Action<PickerRemoveRequestEvent> OnPickerRemoveRequest;
 
 		public PickerCollection(PickupManager2 pickupManager)
@@ -71,9 +73,9 @@ namespace SYBO.Subway.Pickups.Pickers
 
 		protected void _TriggerOnPickerRemove(PickerRemoveRequestEvent pickerRemoveRequestEvent)
 		{
-			if (OnPickerRemoveRequest != null)
+			if (this.OnPickerRemoveRequest != null)
 			{
-				OnPickerRemoveRequest(pickerRemoveRequestEvent);
+				this.OnPickerRemoveRequest(pickerRemoveRequestEvent);
 			}
 		}
 

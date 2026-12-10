@@ -983,13 +983,13 @@ public class UICamera : MonoBehaviour
 						}
 					}
 					mHits.Sort((DepthEntry r1, DepthEntry r2) => r2.depth.CompareTo(r1.depth));
-					for (int num = 0; num < mHits.size; num++)
+					for (int k = 0; k < mHits.size; k++)
 					{
-						if (IsVisible(ref mHits.buffer[num]))
+						if (IsVisible(ref mHits.buffer[k]))
 						{
-							lastHit = mHits[num].hit;
-							mRayHitObject = mHits[num].go;
-							lastWorldPosition = mHits[num].point;
+							lastHit = mHits[k].hit;
+							mRayHitObject = mHits[k].go;
+							lastWorldPosition = mHits[k].point;
 							mHits.Clear();
 							return true;
 						}
@@ -1062,9 +1062,9 @@ public class UICamera : MonoBehaviour
 				Collider2D[] array2 = Physics2D.OverlapPointAll(lastWorldPosition, layerMask);
 				if (array2.Length > 1)
 				{
-					for (int num2 = 0; num2 < array2.Length; num2++)
+					for (int l = 0; l < array2.Length; l++)
 					{
-						GameObject gameObject3 = array2[num2].gameObject;
+						GameObject gameObject3 = array2[l].gameObject;
 						UIWidget component3 = gameObject3.GetComponent<UIWidget>();
 						if (component3 != null)
 						{
@@ -1090,11 +1090,11 @@ public class UICamera : MonoBehaviour
 						}
 					}
 					mHits.Sort((DepthEntry r1, DepthEntry r2) => r2.depth.CompareTo(r1.depth));
-					for (int num3 = 0; num3 < mHits.size; num3++)
+					for (int m = 0; m < mHits.size; m++)
 					{
-						if (IsVisible(ref mHits.buffer[num3]))
+						if (IsVisible(ref mHits.buffer[m]))
 						{
-							mRayHitObject = mHits[num3].go;
+							mRayHitObject = mHits[m].go;
 							mHits.Clear();
 							return true;
 						}
@@ -1338,7 +1338,7 @@ public class UICamera : MonoBehaviour
 
 	private void Start()
 	{
-		if (eventType != EventType.World_3D && cachedCamera.transparencySortMode != TransparencySortMode.Orthographic)
+		if (eventType != 0 && cachedCamera.transparencySortMode != TransparencySortMode.Orthographic)
 		{
 			cachedCamera.transparencySortMode = TransparencySortMode.Orthographic;
 		}
@@ -1348,7 +1348,7 @@ public class UICamera : MonoBehaviour
 		}
 		if (fallThrough == null)
 		{
-			UIRoot uIRoot = NGUITools.FindInParents<UIRoot>(gameObject);
+			UIRoot uIRoot = NGUITools.FindInParents<UIRoot>(base.gameObject);
 			if (uIRoot != null)
 			{
 				fallThrough = uIRoot.gameObject;
@@ -1356,7 +1356,7 @@ public class UICamera : MonoBehaviour
 			else
 			{
 				Transform transform = base.transform;
-				fallThrough = ((!(transform.parent != null)) ? gameObject : transform.parent.gameObject);
+				fallThrough = ((!(transform.parent != null)) ? base.gameObject : transform.parent.gameObject);
 			}
 		}
 		cachedCamera.eventMask = 0;
@@ -1470,7 +1470,7 @@ public class UICamera : MonoBehaviour
 		currentTouch.pos = vector;
 		mLastPos = vector;
 		bool flag3 = false;
-		if (currentScheme != ControlScheme.Mouse)
+		if (currentScheme != 0)
 		{
 			if (sqrMagnitude < 0.001f)
 			{
@@ -1685,12 +1685,12 @@ public class UICamera : MonoBehaviour
 		currentTouch = controller;
 		bool flag = false;
 		bool flag2 = false;
-		if (submitKey0 != KeyCode.None && GetKeyDown(submitKey0))
+		if (submitKey0 != 0 && GetKeyDown(submitKey0))
 		{
 			currentKey = submitKey0;
 			flag = true;
 		}
-		else if (submitKey1 != KeyCode.None && GetKeyDown(submitKey1))
+		else if (submitKey1 != 0 && GetKeyDown(submitKey1))
 		{
 			currentKey = submitKey1;
 			flag = true;
@@ -1700,12 +1700,12 @@ public class UICamera : MonoBehaviour
 			currentKey = submitKey0;
 			flag = true;
 		}
-		if (submitKey0 != KeyCode.None && GetKeyUp(submitKey0))
+		if (submitKey0 != 0 && GetKeyUp(submitKey0))
 		{
 			currentKey = submitKey0;
 			flag2 = true;
 		}
-		else if (submitKey1 != KeyCode.None && GetKeyUp(submitKey1))
+		else if (submitKey1 != 0 && GetKeyUp(submitKey1))
 		{
 			currentKey = submitKey1;
 			flag2 = true;
@@ -1997,9 +1997,9 @@ public class UICamera : MonoBehaviour
 					hoveredObject = currentTouch.current;
 				}
 			}
-			if (currentTouch.dragged == currentTouch.current || (currentScheme != ControlScheme.Controller && currentTouch.clickNotification != ClickNotification.None && currentTouch.totalDelta.sqrMagnitude < drag))
+			if (currentTouch.dragged == currentTouch.current || (currentScheme != ControlScheme.Controller && currentTouch.clickNotification != 0 && currentTouch.totalDelta.sqrMagnitude < drag))
 			{
-				if (currentTouch.clickNotification != ClickNotification.None && currentTouch.pressed == currentTouch.current)
+				if (currentTouch.clickNotification != 0 && currentTouch.pressed == currentTouch.current)
 				{
 					ShowTooltip(null);
 					float time = RealTime.time;
@@ -2066,7 +2066,7 @@ public class UICamera : MonoBehaviour
 				ProcessRelease(flag, num);
 			}
 			ProcessPress(pressed, num2, num);
-			if (currentTouch.pressed == currentTouch.current && mTooltipTime != 0f && currentTouch.clickNotification != ClickNotification.None && !currentTouch.dragStarted && currentTouch.deltaTime > tooltipDelay)
+			if (currentTouch.pressed == currentTouch.current && mTooltipTime != 0f && currentTouch.clickNotification != 0 && !currentTouch.dragStarted && currentTouch.deltaTime > tooltipDelay)
 			{
 				mTooltipTime = 0f;
 				currentTouch.clickNotification = ClickNotification.None;

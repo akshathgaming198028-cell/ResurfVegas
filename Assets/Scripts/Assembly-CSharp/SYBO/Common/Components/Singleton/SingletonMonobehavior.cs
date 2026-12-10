@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace SYBO.Common.Components.Singleton
@@ -40,6 +41,7 @@ namespace SYBO.Common.Components.Singleton
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public static event Action<T> OnInitialized;
 
 		public static T Instantiate()
@@ -106,9 +108,9 @@ namespace SYBO.Common.Components.Singleton
 
 		private static void RaiseOnInitialized()
 		{
-			if (OnInitialized != null)
+			if (SingletonMonobehavior<T>.OnInitialized != null)
 			{
-				OnInitialized(_instance);
+				SingletonMonobehavior<T>.OnInitialized(_instance);
 			}
 		}
 

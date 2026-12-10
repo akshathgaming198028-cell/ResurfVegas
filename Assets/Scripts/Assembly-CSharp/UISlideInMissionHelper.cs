@@ -4,7 +4,7 @@ public class UISlideInMissionHelper : UISlideIn
 
 	public void SetupSlideInMission(string message)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		line1.text = message;
 		SlideIn();
 	}

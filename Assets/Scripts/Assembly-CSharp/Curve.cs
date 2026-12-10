@@ -82,24 +82,24 @@ public class Curve
 	{
 		float num = t * t;
 		Vector3 vector2;
-		Vector3 vector3;
+		Vector3 vector;
 		Vector3 zero;
-		Vector3 vector = (vector2 = (vector3 = (zero = Vector3.zero)));
+		Vector3 vector3 = (vector2 = (vector = (zero = Vector3.zero)));
 		for (int i = 1; i < curveZ.keys.Length; i++)
 		{
 			Keyframe keyframe = curveZ.keys[i - 1];
 			Keyframe keyframe2 = curveZ.keys[i];
 			if (keyframe.time <= t && t < keyframe2.time)
 			{
-				vector.x = curveX.keys[i - 1].value;
-				vector.y = curveY.keys[i - 1].value;
-				vector.z = curveZ.keys[i - 1].value;
+				vector3.x = curveX.keys[i - 1].value;
+				vector3.y = curveY.keys[i - 1].value;
+				vector3.z = curveZ.keys[i - 1].value;
 				vector2.x = curveX.keys[i].value;
 				vector2.y = curveY.keys[i].value;
 				vector2.z = curveZ.keys[i].value;
-				vector3.x = curveX.keys[i - 1].outTangent;
-				vector3.y = curveY.keys[i - 1].outTangent;
-				vector3.z = curveZ.keys[i - 1].outTangent;
+				vector.x = curveX.keys[i - 1].outTangent;
+				vector.y = curveY.keys[i - 1].outTangent;
+				vector.z = curveZ.keys[i - 1].outTangent;
 				zero.x = curveX.keys[i].inTangent;
 				zero.y = curveY.keys[i].inTangent;
 				zero.z = curveZ.keys[i].inTangent;
@@ -108,12 +108,12 @@ public class Curve
 				break;
 			}
 		}
-		if (vector.sqrMagnitude + vector2.sqrMagnitude + vector3.sqrMagnitude + zero.sqrMagnitude == 0f)
+		if (vector3.sqrMagnitude + vector2.sqrMagnitude + vector.sqrMagnitude + zero.sqrMagnitude == 0f)
 		{
 			return Vector3.zero;
 		}
-		Vector3 vector4 = (6f * num - 6f * t) * vector;
-		vector4 += (3f * num - 4f * t + 1f) * vector3;
+		Vector3 vector4 = (6f * num - 6f * t) * vector3;
+		vector4 += (3f * num - 4f * t + 1f) * vector;
 		vector4 += (-6f * num + 6f * t) * vector2;
 		return vector4 + (3f * num - 2f * t) * zero;
 	}
@@ -122,13 +122,13 @@ public class Curve
 	{
 		Gizmos.color = color;
 		int num = 1000;
-		Vector3 vector = Evaluate(0f);
+		Vector3 from = Evaluate(0f);
 		for (int i = 0; i < num; i++)
 		{
 			float t = (MaxTime - MinTime) * (float)i / (float)(num - 1);
-			Vector3 vector2 = Evaluate(t);
-			Gizmos.DrawLine(vector, vector2);
-			vector = vector2;
+			Vector3 vector = Evaluate(t);
+			Gizmos.DrawLine(from, vector);
+			from = vector;
 		}
 	}
 

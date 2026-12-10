@@ -272,7 +272,7 @@ public static class NGUIText
 		int num = (NGUIMath.HexToDecimal(text[offset]) << 4) | NGUIMath.HexToDecimal(text[offset + 1]);
 		int num2 = (NGUIMath.HexToDecimal(text[offset + 2]) << 4) | NGUIMath.HexToDecimal(text[offset + 3]);
 		int num3 = (NGUIMath.HexToDecimal(text[offset + 4]) << 4) | NGUIMath.HexToDecimal(text[offset + 5]);
-		float num4 = 1f / 255f;
+		float num4 = 0.003921569f;
 		return new Color(num4 * (float)num, num4 * (float)num2, num4 * (float)num3);
 	}
 
@@ -284,7 +284,7 @@ public static class NGUIText
 		int num2 = (NGUIMath.HexToDecimal(text[offset + 2]) << 4) | NGUIMath.HexToDecimal(text[offset + 3]);
 		int num3 = (NGUIMath.HexToDecimal(text[offset + 4]) << 4) | NGUIMath.HexToDecimal(text[offset + 5]);
 		int num4 = (NGUIMath.HexToDecimal(text[offset + 6]) << 4) | NGUIMath.HexToDecimal(text[offset + 7]);
-		float num5 = 1f / 255f;
+		float num5 = 0.003921569f;
 		return new Color(num5 * (float)num, num5 * (float)num2, num5 * (float)num3, num5 * (float)num4);
 	}
 
@@ -927,7 +927,7 @@ public static class NGUIText
 		for (; i < length; i++)
 		{
 			char c = text[i];
-			if (c > '⿿')
+			if (c > '\u2fff')
 			{
 				flag3 = true;
 			}

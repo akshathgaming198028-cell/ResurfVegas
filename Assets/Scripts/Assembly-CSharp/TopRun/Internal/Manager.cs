@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 using JetBrains.Annotations;
 using Kiloo.Common;
@@ -272,8 +273,10 @@ namespace TopRun.Internal
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<TournamentChangedEventArgs> tournamentChanged;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<PlayerInfoChangedEventArgs> playerInfoChanged;
 
 		public Manager(string defaultCountry, int multiplier, int highScore)
@@ -463,7 +466,7 @@ namespace TopRun.Internal
 
 		private void FirePlayerInfoChangedEvent(IPlayer player)
 		{
-			EventHandler<PlayerInfoChangedEventArgs> eventHandler = playerInfoChanged;
+			EventHandler<PlayerInfoChangedEventArgs> eventHandler = this.playerInfoChanged;
 			if (eventHandler != null)
 			{
 				eventHandler(this, new PlayerInfoChangedEventArgs
@@ -475,7 +478,7 @@ namespace TopRun.Internal
 
 		private void FireTournamentChangedEvent(bool wasUpdated, bool didChange)
 		{
-			EventHandler<TournamentChangedEventArgs> eventHandler = tournamentChanged;
+			EventHandler<TournamentChangedEventArgs> eventHandler = this.tournamentChanged;
 			if (eventHandler != null)
 			{
 				eventHandler(this, new TournamentChangedEventArgs
@@ -604,7 +607,7 @@ namespace TopRun.Internal
 			PurgeSelfFromParticipants();
 			PurgeUnneededIds();
 			bool mustFetchNewTournament = false;
-			yield return CoroutineUtil.StartCoroutine(RequestTournamentData((bool isTournamentNotFound) =>
+			yield return CoroutineUtil.StartCoroutine(RequestTournamentData(delegate(bool isTournamentNotFound)
 			{
 				if (isTournamentNotFound)
 				{
@@ -671,7 +674,7 @@ namespace TopRun.Internal
 			string newTournamentCountry = country;
 			KilooWebClient.CreateGet(new Uri(string.Format("{0}?Country={1}", MakeApiURL("/tournaments/getlatesttournamentidbycountry"), newTournamentCountry))).WithTimeout(requestTimeout).WithMinBackOffTime(requestMinBackOffTime)
 				.WithMaxBackOffTime(requestMaxBackOffTime)
-				.ThenMakeTheRequestAsync((IRequest request, bool isFromCache) =>
+				.ThenMakeTheRequestAsync(delegate(IRequest request, bool isFromCache)
 				{
 					string text = null;
 					IResponse response = request.response;
@@ -735,7 +738,7 @@ namespace TopRun.Internal
 		{
 			List<FacebookProfile> list = new List<FacebookProfile>();
 			SocialManager instance = SocialManager.instance;
-			if (instance.facebookIsLoggedIn && (instance.consolidationState & 1) != 0)
+			if (instance.facebookIsLoggedIn && ((uint)instance.consolidationState & (true ? 1u : 0u)) != 0)
 			{
 				Friend[] array = instance.FriendsSortedByScore();
 				Friend[] array2 = array;
@@ -756,7 +759,7 @@ namespace TopRun.Internal
 			if (_playerIdData != null)
 			{
 				SocialManager instance = SocialManager.instance;
-				if (instance.facebookIsLoggedIn && (instance.consolidationState & 1) != 0)
+				if (instance.facebookIsLoggedIn && ((uint)instance.consolidationState & (true ? 1u : 0u)) != 0)
 				{
 					Friend[] array = instance.FriendsSortedByScore();
 					Friend[] array2 = array;
@@ -794,10 +797,10 @@ namespace TopRun.Internal
 				yield break;
 			}
 			List<object> facebookIds = new List<object>(friendsWithNoPublicKeys.Count);
-			foreach (FacebookProfile friend in friendsWithNoPublicKeys)
+			foreach (FacebookProfile friend2 in friendsWithNoPublicKeys)
 			{
 				ulong fbid;
-				if (ulong.TryParse(friend.id, NumberStyles.None, CultureInfo.InvariantCulture, out fbid))
+				if (ulong.TryParse(friend2.id, NumberStyles.None, CultureInfo.InvariantCulture, out fbid))
 				{
 					facebookIds.Add(fbid);
 				}
@@ -828,14 +831,14 @@ namespace TopRun.Internal
 						_lastFriendsUpdate = DateTime.UtcNow.ToUnixTime();
 						foreach (object obj in players)
 						{
-							IDictionary player = obj as IDictionary;
-							if (player != null)
+							IDictionary player2 = obj as IDictionary;
+							if (player2 != null)
 							{
-								string facebookId = JsonObject.Get<string>(player, "FacebookId", null, null);
-								string publicKey = JsonObject.Get<string>(player, "PublicKey", null, null);
-								if (facebookId != null && publicKey != null)
+								string facebookId = JsonObject.Get<string>(player2, "FacebookId", null, null);
+								string publicKey2 = JsonObject.Get<string>(player2, "PublicKey", null, null);
+								if (facebookId != null && publicKey2 != null)
 								{
-									_playerIdData[facebookId] = new Dictionary<string, object> { { "publicKey", publicKey } };
+									_playerIdData[facebookId] = new Dictionary<string, object> { { "publicKey", publicKey2 } };
 									_playerIdDataIsDirty = true;
 								}
 							}
@@ -854,27 +857,27 @@ namespace TopRun.Internal
 			}
 			Friend[] friends = social.FriendsSortedByScore();
 			Friend[] array = friends;
-			foreach (Friend friend2 in array)
+			foreach (Friend friend in array)
 			{
-				if (friend2.fbProfile == null)
+				if (friend.fbProfile == null)
 				{
 					continue;
 				}
-				string publicKey2 = GetDataSubObjectValue(_playerIdData, friend2.fbProfile.id, "publicKey") as string;
-				if (publicKey2 != null)
+				string publicKey = GetDataSubObjectValue(_playerIdData, friend.fbProfile.id, "publicKey") as string;
+				if (publicKey != null)
 				{
-					Player player2;
-					_currentTournamentPlayers.TryGetValue(publicKey2, out player2);
-					if (player2 == null)
+					Player player;
+					_currentTournamentPlayers.TryGetValue(publicKey, out player);
+					if (player == null)
 					{
-						player2 = new Player
+						player = new Player
 						{
-							publicKey = publicKey2
+							publicKey = publicKey
 						};
-						_currentTournamentPlayers[publicKey2] = player2;
+						_currentTournamentPlayers[publicKey] = player;
 					}
-					player2.isFriend = true;
-					player2.facebookProfile = friend2.fbProfile;
+					player.isFriend = true;
+					player.facebookProfile = friend.fbProfile;
 				}
 			}
 		}
@@ -1012,7 +1015,7 @@ namespace TopRun.Internal
 			{
 				return 0;
 			}
-			double value3 = OnlineSettings.instance.GetValue("toprun_challengers_period_normalized_end", 2925.0 / 4095.0);
+			double value3 = OnlineSettings.instance.GetValue("toprun_challengers_period_normalized_end", 0.7142857142857143);
 			if (num4 >= value3)
 			{
 				return 0;
@@ -1080,7 +1083,7 @@ namespace TopRun.Internal
 				{
 					yield return null;
 				}
-				yield return DownloadFacebookImage(profile.id, (Texture2D image) =>
+				yield return DownloadFacebookImage(profile.id, delegate(Texture2D image)
 				{
 					if (image != null && image.width == 8 && image.height == 8)
 					{
@@ -1107,7 +1110,7 @@ namespace TopRun.Internal
 			return WebClient.CreateGet(uri).WithTimeout(requestTimeout).WithMinBackOffTime(requestMinBackOffTime)
 				.WithMaxBackOffTime(requestMaxBackOffTime)
 				.WithIgnoreCertificateErrors(true)
-				.ThenMakeTheRequestAsync((IRequest request, bool cache) =>
+				.ThenMakeTheRequestAsync(delegate(IRequest request, bool cache)
 				{
 					Texture2D texture2D = null;
 					bool flag = true;
@@ -1147,7 +1150,7 @@ namespace TopRun.Internal
 			if (text == null)
 			{
 				SocialManager instance = SocialManager.instance;
-				if (instance.facebookIsLoggedIn && (instance.consolidationState & 1) != 0)
+				if (instance.facebookIsLoggedIn && ((uint)instance.consolidationState & (true ? 1u : 0u)) != 0)
 				{
 					FacebookProfile facebookProfile = instance.facebookProfile;
 					if (facebookProfile != null)
@@ -1324,9 +1327,9 @@ namespace TopRun.Internal
 						}
 						badResponse = false;
 					}
-					catch (Exception ex2)
+					catch (Exception e)
 					{
-						LogError("GetTournamentData: Error creating tournament object from received data: " + ex2);
+						LogError("GetTournamentData: Error creating tournament object from received data: " + e);
 					}
 				}
 				else if (response != null && response.status == 404)
@@ -1450,7 +1453,7 @@ namespace TopRun.Internal
 			}
 			yield return RequestExtensions.WithJsonContent(jsonData: new Dictionary<string, object> { { "PublicKeys", keysToGetRanksFor } }, request: KilooWebClient.CreatePost(new Uri(MakeApiURL("/tournaments/getprevioustournamentresultsforplayers")))).WithTimeout(requestTimeout).WithMinBackOffTime(requestMinBackOffTime)
 				.WithMaxBackOffTime(requestMaxBackOffTime)
-				.ThenMakeTheRequestAsync((IRequest request, bool isFromCache) =>
+				.ThenMakeTheRequestAsync(delegate(IRequest request, bool isFromCache)
 				{
 					bool flag = true;
 					IResponse response = request.response;
@@ -1736,7 +1739,7 @@ namespace TopRun.Internal
 		private IEnumerator LoginOrRegisterFacebook()
 		{
 			FacebookLoginResult facebookLoginResult = FacebookLoginResult.Failed;
-			yield return CoroutineUtil.StartCoroutine(RequestFacebookLogin((FacebookLoginResult result) =>
+			yield return CoroutineUtil.StartCoroutine(RequestFacebookLogin(delegate(FacebookLoginResult result)
 			{
 				facebookLoginResult = result;
 			}));
@@ -1752,7 +1755,7 @@ namespace TopRun.Internal
 			if (facebookId != null)
 			{
 				FacebookLoginResult facebookLoginResult = FacebookLoginResult.Failed;
-				yield return CoroutineUtil.StartCoroutine(RequestFacebookLogin((FacebookLoginResult result) =>
+				yield return CoroutineUtil.StartCoroutine(RequestFacebookLogin(delegate(FacebookLoginResult result)
 				{
 					facebookLoginResult = result;
 				}));
@@ -1773,7 +1776,7 @@ namespace TopRun.Internal
 				Action<FacebookLoginResult> onComplete2 = default(Action<FacebookLoginResult>);
 				yield return RequestExtensions.WithJsonContent(jsonData: new Dictionary<string, object> { { "FacebookId", longFbId } }, request: KilooWebClient.CreatePost(new Uri(MakeApiURL("/facebook/login")))).WithTimeout(requestTimeout).WithMinBackOffTime(requestMinBackOffTime)
 					.WithMaxBackOffTime(requestMaxBackOffTime)
-					.ThenMakeTheRequestAsync((IRequest request, bool isFromCache) =>
+					.ThenMakeTheRequestAsync(delegate(IRequest request, bool isFromCache)
 					{
 						bool flag = true;
 						FacebookLoginResult obj = FacebookLoginResult.Failed;
@@ -1825,19 +1828,19 @@ namespace TopRun.Internal
 
 		private IEnumerator RequestCreatePlayer()
 		{
-			string facebookId = GetFacebookIdFromSocialManager();
+			string facebookId2 = GetFacebookIdFromSocialManager();
 			ulong longFbId = 0uL;
-			if (facebookId != null)
+			if (facebookId2 != null)
 			{
-				ulong.TryParse(facebookId, NumberStyles.None, CultureInfo.InvariantCulture, out longFbId);
+				ulong.TryParse(facebookId2, NumberStyles.None, CultureInfo.InvariantCulture, out longFbId);
 				if (longFbId == 0L)
 				{
-					facebookId = null;
+					facebookId2 = null;
 				}
 			}
 			yield return RequestExtensions.WithJsonContent(jsonData: new Dictionary<string, object> { { "FacebookId", longFbId } }, request: KilooWebClient.CreatePost(new Uri(MakeApiURL("/players/createplayer")))).WithTimeout(requestTimeout).WithMinBackOffTime(requestMinBackOffTime)
 				.WithMaxBackOffTime(requestMaxBackOffTime)
-				.ThenMakeTheRequestAsync((IRequest request, bool isFromCache) =>
+				.ThenMakeTheRequestAsync(delegate(IRequest request, bool isFromCache)
 				{
 					bool flag = true;
 					IResponse response = request.response;
@@ -1859,7 +1862,7 @@ namespace TopRun.Internal
 							string text2 = dictionary["PublicKey"] as string;
 							if (text != null && text2 != null)
 							{
-								_managerData["localPlayerFacebookId"] = facebookId;
+								_managerData["localPlayerFacebookId"] = facebookId2;
 								_managerData["localPlayerPrivateKey"] = text;
 								_managerData["localPlayerPublicKey"] = text2;
 								_managerDataIsDirty = true;
@@ -1887,7 +1890,7 @@ namespace TopRun.Internal
 					{ "FacebookId", longFbId }
 				}, request: KilooWebClient.CreatePost(new Uri(MakeApiURL("/facebook/register")))).WithTimeout(requestTimeout).WithMinBackOffTime(requestMinBackOffTime)
 					.WithMaxBackOffTime(requestMaxBackOffTime)
-					.ThenMakeTheRequestAsync((IRequest request, bool isFromCache) =>
+					.ThenMakeTheRequestAsync(delegate(IRequest request, bool isFromCache)
 					{
 						bool flag = true;
 						IResponse response = request.response;
@@ -1971,8 +1974,8 @@ namespace TopRun.Internal
 			{
 				text = Path.Combine(DeviceUtility.GetUserDataPath(), file);
 				byte[] array = FileUtil.Load(text, "GhgtrRFRfPLJhFDsWe#dEdrt5rfg56");
-				string json = Encoding.UTF8.GetString(array, 0, array.Length);
-				return Json.Deserialize(json);
+				string @string = Encoding.UTF8.GetString(array, 0, array.Length);
+				return Json.Deserialize(@string);
 			}
 			catch (FileNotFoundException)
 			{

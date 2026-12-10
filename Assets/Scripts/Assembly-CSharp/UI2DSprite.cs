@@ -140,7 +140,7 @@ public class UI2DSprite : UIBasicSprite
 	{
 		get
 		{
-			Vector2 vector = pivotOffset;
+			Vector2 vector = base.pivotOffset;
 			float num = (0f - vector.x) * (float)mWidth;
 			float num2 = (0f - vector.y) * (float)mHeight;
 			float num3 = num + (float)mWidth;
@@ -157,11 +157,11 @@ public class UI2DSprite : UIBasicSprite
 				float num12 = 1f;
 				if (num5 > 0 && num6 > 0 && (mType == Type.Simple || mType == Type.Filled))
 				{
-					if ((num5 & 1) != 0)
+					if (((uint)num5 & (true ? 1u : 0u)) != 0)
 					{
 						num9++;
 					}
-					if ((num6 & 1) != 0)
+					if (((uint)num6 & (true ? 1u : 0u)) != 0)
 					{
 						num10++;
 					}
@@ -259,12 +259,12 @@ public class UI2DSprite : UIBasicSprite
 			if (num10 < num9)
 			{
 				float num11 = (num7 - num8 * num10) / num7 * 0.5f;
-				drawRegion = new Vector4(num11, 0f, 1f - num11, 1f);
+				base.drawRegion = new Vector4(num11, 0f, 1f - num11, 1f);
 			}
 			else
 			{
 				float num12 = (num8 - num7 / num10) / num8 * 0.5f;
-				drawRegion = new Vector4(0f, num12, 1f, 1f - num12);
+				base.drawRegion = new Vector4(0f, num12, 1f, 1f - num12);
 			}
 		}
 	}
@@ -277,7 +277,7 @@ public class UI2DSprite : UIBasicSprite
 			return;
 		}
 		Texture texture = mainTexture;
-		if (!(texture == null) && (mType == Type.Simple || mType == Type.Filled || !hasBorder) && texture != null)
+		if (!(texture == null) && (mType == Type.Simple || mType == Type.Filled || !base.hasBorder) && texture != null)
 		{
 			Rect rect = mSprite.rect;
 			int num = Mathf.RoundToInt(rect.width);
@@ -290,8 +290,8 @@ public class UI2DSprite : UIBasicSprite
 			{
 				num2++;
 			}
-			width = num;
-			height = num2;
+			base.width = num;
+			base.height = num2;
 		}
 	}
 

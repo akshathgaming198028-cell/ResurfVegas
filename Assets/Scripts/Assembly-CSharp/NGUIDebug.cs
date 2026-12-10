@@ -84,39 +84,39 @@ public class NGUIDebug : MonoBehaviour
 			string text = "Scheme: " + currentScheme;
 			GUI.color = Color.black;
 			GUI.Label(position, text);
-			position.y--;
-			position.x--;
+			position.y -= 1f;
+			position.x -= 1f;
 			GUI.color = Color.white;
 			GUI.Label(position, text);
 			position.y += 18f;
-			position.x++;
+			position.x += 1f;
 			text = "Hover: " + NGUITools.GetHierarchy(UICamera.hoveredObject).Replace("\"", string.Empty);
 			GUI.color = Color.black;
 			GUI.Label(position, text);
-			position.y--;
-			position.x--;
+			position.y -= 1f;
+			position.x -= 1f;
 			GUI.color = Color.white;
 			GUI.Label(position, text);
 			position.y += 18f;
-			position.x++;
+			position.x += 1f;
 			text = "Selection: " + NGUITools.GetHierarchy(UICamera.selectedObject).Replace("\"", string.Empty);
 			GUI.color = Color.black;
 			GUI.Label(position, text);
-			position.y--;
-			position.x--;
+			position.y -= 1f;
+			position.x -= 1f;
 			GUI.color = Color.white;
 			GUI.Label(position, text);
 			position.y += 18f;
-			position.x++;
+			position.x += 1f;
 			text = "Controller: " + NGUITools.GetHierarchy(UICamera.controllerNavigationObject).Replace("\"", string.Empty);
 			GUI.color = Color.black;
 			GUI.Label(position, text);
-			position.y--;
-			position.x--;
+			position.y -= 1f;
+			position.x -= 1f;
 			GUI.color = Color.white;
 			GUI.Label(position, text);
 			position.y += 18f;
-			position.x++;
+			position.x += 1f;
 			text = "Active events: " + UICamera.CountInputSources();
 			if (UICamera.disableController)
 			{
@@ -128,24 +128,24 @@ public class NGUIDebug : MonoBehaviour
 			}
 			GUI.color = Color.black;
 			GUI.Label(position, text);
-			position.y--;
-			position.x--;
+			position.y -= 1f;
+			position.x -= 1f;
 			GUI.color = Color.white;
 			GUI.Label(position, text);
 			position.y += 18f;
-			position.x++;
+			position.x += 1f;
 		}
 		int i = 0;
 		for (int count = mLines.Count; i < count; i++)
 		{
 			GUI.color = Color.black;
 			GUI.Label(position, mLines[i]);
-			position.y--;
-			position.x--;
+			position.y -= 1f;
+			position.x -= 1f;
 			GUI.color = Color.white;
 			GUI.Label(position, mLines[i]);
 			position.y += 18f;
-			position.x++;
+			position.x += 1f;
 		}
 	}
 }

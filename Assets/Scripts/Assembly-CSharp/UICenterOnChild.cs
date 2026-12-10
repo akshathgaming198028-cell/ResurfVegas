@@ -51,7 +51,7 @@ public class UICenterOnChild : MonoBehaviour
 
 	private void OnDragFinished()
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			Recenter();
 		}
@@ -67,10 +67,10 @@ public class UICenterOnChild : MonoBehaviour
 	{
 		if (mScrollView == null)
 		{
-			mScrollView = NGUITools.FindInParents<UIScrollView>(gameObject);
+			mScrollView = NGUITools.FindInParents<UIScrollView>(base.gameObject);
 			if (mScrollView == null)
 			{
-				enabled = false;
+				base.enabled = false;
 				return;
 			}
 			if ((bool)mScrollView)
@@ -176,47 +176,11 @@ public class UICenterOnChild : MonoBehaviour
 			{
 				if (num7 > nextPageThreshold)
 				{
-					if (list != null)
-					{
-						if (num2 <= 0)
-						{
-							target = ((!(GetComponent<UIWrapContent>() == null)) ? list[list.Count - 1] : list[0]);
-						}
-						else
-						{
-							target = list[num2 - 1];
-						}
-					}
-					else if (num2 <= 0)
-					{
-						target = ((!(GetComponent<UIWrapContent>() == null)) ? transform.GetChild(transform.childCount - 1) : transform.GetChild(0));
-					}
-					else
-					{
-						target = transform.GetChild(num2 - 1);
-					}
+					target = ((list != null) ? ((num2 <= 0) ? ((!(GetComponent<UIWrapContent>() == null)) ? list[list.Count - 1] : list[0]) : list[num2 - 1]) : ((num2 <= 0) ? ((!(GetComponent<UIWrapContent>() == null)) ? transform.GetChild(transform.childCount - 1) : transform.GetChild(0)) : transform.GetChild(num2 - 1)));
 				}
 				else if (num7 < 0f - nextPageThreshold)
 				{
-					if (list != null)
-					{
-						if (num2 >= list.Count - 1)
-						{
-							target = ((!(GetComponent<UIWrapContent>() == null)) ? list[0] : list[list.Count - 1]);
-						}
-						else
-						{
-							target = list[num2 + 1];
-						}
-					}
-					else if (num2 >= transform.childCount - 1)
-					{
-						target = ((!(GetComponent<UIWrapContent>() == null)) ? transform.GetChild(0) : transform.GetChild(transform.childCount - 1));
-					}
-					else
-					{
-						target = transform.GetChild(num2 + 1);
-					}
+					target = ((list != null) ? ((num2 >= list.Count - 1) ? ((!(GetComponent<UIWrapContent>() == null)) ? list[0] : list[list.Count - 1]) : list[num2 + 1]) : ((num2 >= transform.childCount - 1) ? ((!(GetComponent<UIWrapContent>() == null)) ? transform.GetChild(0) : transform.GetChild(transform.childCount - 1)) : transform.GetChild(num2 + 1)));
 				}
 			}
 		}

@@ -15,9 +15,9 @@ public class UIButtonColor : UIWidgetContainer
 
 	public GameObject tweenTarget;
 
-	public Color hover = new Color(225f / 255f, 200f / 255f, 150f / 255f, 1f);
+	public Color hover = new Color(0.88235295f, 40f / 51f, 0.5882353f, 1f);
 
-	public Color pressed = new Color(183f / 255f, 163f / 255f, 123f / 255f, 1f);
+	public Color pressed = new Color(61f / 85f, 0.6392157f, 41f / 85f, 1f);
 
 	public Color disabledColor = Color.grey;
 
@@ -77,11 +77,11 @@ public class UIButtonColor : UIWidgetContainer
 	{
 		get
 		{
-			return enabled;
+			return base.enabled;
 		}
 		set
 		{
-			enabled = value;
+			base.enabled = value;
 		}
 	}
 
@@ -115,7 +115,7 @@ public class UIButtonColor : UIWidgetContainer
 		mInitDone = true;
 		if (tweenTarget == null)
 		{
-			tweenTarget = gameObject;
+			tweenTarget = base.gameObject;
 		}
 		if (tweenTarget != null)
 		{
@@ -157,15 +157,15 @@ public class UIButtonColor : UIWidgetContainer
 	{
 		if (mInitDone)
 		{
-			OnHover(UICamera.IsHighlighted(gameObject));
+			OnHover(UICamera.IsHighlighted(base.gameObject));
 		}
 		if (UICamera.currentTouch != null)
 		{
-			if (UICamera.currentTouch.pressed == gameObject)
+			if (UICamera.currentTouch.pressed == base.gameObject)
 			{
 				OnPress(true);
 			}
-			else if (UICamera.currentTouch.current == gameObject)
+			else if (UICamera.currentTouch.current == base.gameObject)
 			{
 				OnHover(true);
 			}
@@ -219,13 +219,13 @@ public class UIButtonColor : UIWidgetContainer
 		{
 			SetState(State.Pressed, false);
 		}
-		else if (UICamera.currentTouch.current == gameObject)
+		else if (UICamera.currentTouch.current == base.gameObject)
 		{
 			if (UICamera.currentScheme == UICamera.ControlScheme.Controller)
 			{
 				SetState(State.Hover, false);
 			}
-			else if (UICamera.currentScheme == UICamera.ControlScheme.Mouse && UICamera.hoveredObject == gameObject)
+			else if (UICamera.currentScheme == UICamera.ControlScheme.Mouse && UICamera.hoveredObject == base.gameObject)
 			{
 				SetState(State.Hover, false);
 			}

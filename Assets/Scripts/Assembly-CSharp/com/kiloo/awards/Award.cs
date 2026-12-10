@@ -130,10 +130,10 @@ namespace com.kiloo.awards
 		{
 			if (!complete)
 			{
-				if (_savedProgressTierType != AwardTierType.None && trophyData.missionTiers.ContainsKey(_savedProgressTierType))
+				if (_savedProgressTierType != 0 && trophyData.missionTiers.ContainsKey(_savedProgressTierType))
 				{
 					_awardProgressTier = _awardStaticData.missionTiers[_savedProgressTierType];
-					if (_savedActiveTierType != AwardTierType.None && trophyData.missionTiers.ContainsKey(_savedActiveTierType))
+					if (_savedActiveTierType != 0 && trophyData.missionTiers.ContainsKey(_savedActiveTierType))
 					{
 						_awardActiveTier = _awardStaticData.missionTiers[_savedActiveTierType];
 					}

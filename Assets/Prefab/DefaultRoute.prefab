@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1894957282386103}
+  m_IsPrefabParent: 1
+--- !u!1 &1894957282386103
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4759357560458529}
+  - 114: {fileID: 114357680653551683}
+  m_Layer: 0
+  m_Name: DefaultRoute
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4759357560458529
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1894957282386103}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114357680653551683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1894957282386103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e015812bfa26be952687ced8037108a7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _defaultRouteBuilder:
+    _routeHeight: 2
+    _midSectionsCountLimited: 0
+    _midSectionsCountTarget: 1
+    _startSectionPrefabs:
+    - TransitionRouteType: 0
+      Section: {fileID: 114742134333206424, guid: 95912ee9aa7be6942b1c7a8c9e35d4c5, type: 2}
+    _midSectionPrefabs:
+      _weightedPrefabs: []
+    _midSectionGroupPrefabs:
+    - {fileID: 114282550874338395, guid: 8e8d54f44b0d29b4a8416ae137906e3e, type: 2}
+    - {fileID: 114923774055306762, guid: 434e1a86e135b164e9df96e43dd16656, type: 2}
+    - {fileID: 114145002851980616, guid: 1870331c5a68068439000d0cbdd9ef91, type: 2}
+    - {fileID: 114594355351884558, guid: b66eb9ef33e54114e847990bb34e9ae6, type: 2}
+    - {fileID: 114625959754914916, guid: 87429372e34cf8f4a98c854e860c0897, type: 2}
+    _endSectionPrefabs: []
+    _minDistanceBestweenSectionRepeats: 1900
+    _fallbackSection: {fileID: 114395110242729412, guid: dc5b1f31a70b8544193d10f407a5c6fd, type: 2}
+    _tutorialSection: {fileID: 114495692667085928, guid: a8373d0eda6206d4daf42b3fce45c3a4, type: 2}
+    _environmentRepeatSettings:
+    - EnvironmentKind:
+        _type: 1
+        _density: 1
+      RepeatDistance: 1980
+    - EnvironmentKind:
+        _type: 1
+        _density: 2
+      RepeatDistance: 1980
+    - EnvironmentKind:
+        _type: 1
+        _density: 4
+      RepeatDistance: 1980
+    - EnvironmentKind:
+        _type: 2
+        _density: 0
+      RepeatDistance: 1980
+    _jetpackEndSection: {fileID: 114980246790721170, guid: ea0f643530de8d540baba4feefb10939, type: 2}

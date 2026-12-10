@@ -48,11 +48,11 @@ public class BatTeleboardMenuEffect : ATeleboardMenuEffect
 	public override void Initialize(Transform root)
 	{
 		base.Initialize(root);
-		transform.parent = root;
-		transform.localPosition = Vector3.zero;
-		transform.localScale = Vector3.one * _scale;
-		transform.rotation = Quaternion.identity;
-		transform.parent = null;
+		base.transform.parent = root;
+		base.transform.localPosition = Vector3.zero;
+		base.transform.localScale = Vector3.one * _scale;
+		base.transform.rotation = Quaternion.identity;
+		base.transform.parent = null;
 	}
 
 	private void SetRenderersActive(CharacterModel characterModel, bool state)

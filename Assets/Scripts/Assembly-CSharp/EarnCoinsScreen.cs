@@ -164,7 +164,7 @@ public class EarnCoinsScreen : UIScreen
 		gameObject.transform.parent = _tableItemParent.transform;
 		gameObject.name = string.Format("{0:000}", num);
 		gameObject.transform.localPosition = new Vector3(0f, -67 * _onDisplayRowCounter + 15, 0f);
-		component.Setup(Strings.Get(StringID.EARN_COINS_TITLE), new Color(0f, 74f / 255f, 128f / 255f, 1f), -142.5f);
+		component.Setup(Strings.Get(StringID.EARN_COINS_TITLE), new Color(0f, 0.2901961f, 0.5019608f, 1f), -142.5f);
 		num++;
 		for (int i = 0; i < EarnCoinsData.profiles.Length; i++)
 		{
@@ -371,7 +371,7 @@ public class EarnCoinsScreen : UIScreen
 		_shouldWaitForUserFeedback = !cachedList;
 		if (!cachedList)
 		{
-			if (_coinEarnerLoadingOffer != null && _coinEarnerLoadingOffer.getOffersState() != CoinEarnerLoadingOffer.OffersState.Loading)
+			if (_coinEarnerLoadingOffer != null && _coinEarnerLoadingOffer.getOffersState() != 0)
 			{
 				RefreshCurrencyEarners();
 			}

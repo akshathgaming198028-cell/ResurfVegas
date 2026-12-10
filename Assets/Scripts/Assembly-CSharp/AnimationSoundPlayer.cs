@@ -15,11 +15,11 @@ public class AnimationSoundPlayer : MonoBehaviour
 
 	private void Start()
 	{
-		if (nodesInitialized.IndexOf(name) != -1)
+		if (nodesInitialized.IndexOf(base.name) != -1)
 		{
 			return;
 		}
-		nodesInitialized.Add(name);
+		nodesInitialized.Add(base.name);
 		foreach (KeyFrameAudio audioClip in AudioClips)
 		{
 			Add(audioClip);

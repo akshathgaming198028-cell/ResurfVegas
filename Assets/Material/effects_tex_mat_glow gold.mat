@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: effects_tex_mat_glow gold
-  m_Shader: {fileID: 4800000, guid: 36fa117695bbdcc4da6a0067a94ee104, type: 3}
+  m_Shader: {fileID: 4800000, guid: 30f3e1ed2ba6edc428b03ea3d749a13d, type: 3}
   m_ShaderKeywords:
   m_LightmapFlags: 5
   m_CustomRenderQueue: -1
@@ -15,36 +15,29 @@ Material:
   m_SavedProperties:
     serializedVersion: 2
     m_TexEnvs:
-      data:
-        first:
-          name: _MainTex
-        second:
-          m_Texture: {fileID: 2800000, guid: 7b70a333557c48249a95674bdeb8b156, type: 3}
-          m_Scale: {x: 1, y: 1}
-          m_Offset: {x: 0, y: 0}
+    - first:
+        name: _MainTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 4ca9249af89106048bc29ad61e85587c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Floats:
-      data:
-        first:
-          name: _Contrast
-        second: 1
-      data:
-        first:
-          name: _Falloff
-        second: 300
-      data:
-        first:
-          name: _Multiply
-        second: 1
+    - first:
+        name: _Contrast
+      second: 1
+    - first:
+        name: _Falloff
+      second: 300
+    - first:
+        name: _Multiply
+      second: 1
     m_Colors:
-      data:
-        first:
-          name: _Color
-        second: {r: 1, g: 1, b: 1, a: 1}
-      data:
-        first:
-          name: _Distort
-        second: {r: -0.0005, g: -0.00029999999, b: 0, a: 0}
-      data:
-        first:
-          name: _MainColor
-        second: {r: 0.3529412, g: 0.23137255, b: 0, a: 0}
+    - first:
+        name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _Distort
+      second: {r: -0.0005, g: -0.00029999999, b: 0, a: 0}
+    - first:
+        name: _MainColor
+      second: {r: 0.3529412, g: 0.23137255, b: 0, a: 0}

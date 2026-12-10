@@ -142,10 +142,10 @@ public class BetterList<T>
 	{
 		if (buffer != null)
 		{
-			EqualityComparer<T> equalityComparer = EqualityComparer<T>.Default;
+			EqualityComparer<T> @default = EqualityComparer<T>.Default;
 			for (int i = 0; i < size; i++)
 			{
-				if (equalityComparer.Equals(buffer[i], item))
+				if (@default.Equals(buffer[i], item))
 				{
 					size--;
 					buffer[i] = default(T);

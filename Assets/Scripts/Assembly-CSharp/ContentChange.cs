@@ -79,7 +79,7 @@ public class ContentChange : MonoBehaviour
 	private void ForceExpandContent(bool expand)
 	{
 		_wasForceOpened = expand;
-		tableElement = gameObject.transform.parent.GetComponent<TableElementAlwaysVisible>();
+		tableElement = base.gameObject.transform.parent.GetComponent<TableElementAlwaysVisible>();
 		if (tableElement != null)
 		{
 			tableElement.ToggleButtonScale();

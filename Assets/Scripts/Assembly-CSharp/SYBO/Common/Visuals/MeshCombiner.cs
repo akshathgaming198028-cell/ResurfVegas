@@ -30,7 +30,7 @@ namespace SYBO.Common.Visuals
 			{
 				GameObject gameObject = new GameObject("combinedMeshes");
 				_combinedMeshRootTransform = gameObject.transform;
-				_combinedMeshRootTransform.parent = transform;
+				_combinedMeshRootTransform.parent = base.transform;
 				_combinedMeshRootTransform.ResetLocalPosition();
 				_initialized = true;
 			}
@@ -116,9 +116,9 @@ namespace SYBO.Common.Visuals
 				array[i] = new ComponentPositionWrapper<CombineableMesh>(combineableMeshes[i]);
 			}
 			Array.Sort(array, (ComponentPositionWrapper<CombineableMesh> x, ComponentPositionWrapper<CombineableMesh> y) => x.Position.z.CompareTo(y.Position.z));
-			for (int num = 0; num < array.Length; num++)
+			for (int j = 0; j < array.Length; j++)
 			{
-				combineableMeshes[num] = array[num].Component;
+				combineableMeshes[j] = array[j].Component;
 			}
 		}
 
@@ -137,11 +137,11 @@ namespace SYBO.Common.Visuals
 
 		private void Combine(GameObject combinedMeshAssignGO, IList<ObjectModelInfo> meshInfos)
 		{
-			ModelInfo modelInfo = MeshUtil.CombineMeshes(gameObject, meshInfos);
+			ModelInfo modelInfo = MeshUtil.CombineMeshes(base.gameObject, meshInfos);
 			if (modelInfo != null)
 			{
 				ModelInfo modelInfo2 = modelInfo;
-				modelInfo2.Mesh.name = name + "_combinedMesh";
+				modelInfo2.Mesh.name = base.name + "_combinedMesh";
 				for (int i = 0; i < meshInfos.Count; i++)
 				{
 					meshInfos[i].MeshRenderer.enabled = false;

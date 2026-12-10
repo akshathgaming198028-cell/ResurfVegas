@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using Kiloo.Common.Extensions;
 using UnityEngine;
@@ -23,19 +24,21 @@ namespace Kiloo.Common.Utility
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event Action<float> onUpdate;
 
+		[method: MethodImpl(32)]
 		public event Action<float> onLateUpdate;
 
 		[UsedImplicitly]
 		private void Update()
 		{
-			onUpdate.SafeInvoke(Time.unscaledDeltaTime);
+			this.onUpdate.SafeInvoke(Time.unscaledDeltaTime);
 		}
 
 		private void LateUpdate()
 		{
-			onLateUpdate.SafeInvoke(Time.unscaledDeltaTime);
+			this.onLateUpdate.SafeInvoke(Time.unscaledDeltaTime);
 		}
 	}
 }

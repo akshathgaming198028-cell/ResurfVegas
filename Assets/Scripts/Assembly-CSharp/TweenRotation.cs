@@ -18,7 +18,7 @@ public class TweenRotation : UITweener
 		{
 			if (mTrans == null)
 			{
-				mTrans = transform;
+				mTrans = base.transform;
 			}
 			return mTrans;
 		}

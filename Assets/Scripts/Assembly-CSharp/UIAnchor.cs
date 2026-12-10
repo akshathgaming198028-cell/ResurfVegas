@@ -46,7 +46,7 @@ public class UIAnchor : MonoBehaviour
 
 	private void Awake()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 		mAnim = GetComponent<Animation>();
 		UICamera.onScreenResize = (UICamera.OnScreenResize)Delegate.Combine(UICamera.onScreenResize, new UICamera.OnScreenResize(ScreenSizeChanged));
 	}
@@ -71,10 +71,10 @@ public class UIAnchor : MonoBehaviour
 			container = widgetContainer.gameObject;
 			widgetContainer = null;
 		}
-		mRoot = NGUITools.FindInParents<UIRoot>(gameObject);
+		mRoot = NGUITools.FindInParents<UIRoot>(base.gameObject);
 		if (uiCamera == null)
 		{
-			uiCamera = NGUITools.FindCameraForLayer(gameObject.layer);
+			uiCamera = NGUITools.FindCameraForLayer(base.gameObject.layer);
 		}
 		Update();
 		mStarted = true;
@@ -212,7 +212,7 @@ public class UIAnchor : MonoBehaviour
 		}
 		if (runOnlyOnce && Application.isPlaying)
 		{
-			enabled = false;
+			base.enabled = false;
 		}
 	}
 }

@@ -46,7 +46,7 @@ namespace SYBO.Common.Utilities
 		public static ModelInfo CombineMeshes(GameObject parentGO, IList<ObjectModelInfo> meshInfos)
 		{
 			ModelInfo cobinedMesh = null;
-			IEnumerator enumerator = CombineMeshesAsync(parentGO, meshInfos, (ModelInfo cm) =>
+			IEnumerator enumerator = CombineMeshesAsync(parentGO, meshInfos, delegate(ModelInfo cm)
 			{
 				cobinedMesh = cm;
 			});
@@ -77,13 +77,13 @@ namespace SYBO.Common.Utilities
 				Dictionary<MeshFilter, Matrix4x4> localPosMapping = new Dictionary<MeshFilter, Matrix4x4>();
 				int totalVertexCount = 0;
 				int totalMeshCount = 0;
-				for (int i = 0; i < meshInfos.Count; i++)
+				for (int j = 0; j < meshInfos.Count; j++)
 				{
-					MeshFilter meshFilter = meshInfos[i].MeshFilter;
-					if (meshFilter != null && meshFilter.sharedMesh != null)
+					MeshFilter meshFilter2 = meshInfos[j].MeshFilter;
+					if (meshFilter2 != null && meshFilter2.sharedMesh != null)
 					{
-						localPosMapping.Add(meshFilter, meshFilter.transform.localToWorldMatrix);
-						totalVertexCount += meshFilter.sharedMesh.vertexCount;
+						localPosMapping.Add(meshFilter2, meshFilter2.transform.localToWorldMatrix);
+						totalVertexCount += meshFilter2.sharedMesh.vertexCount;
 						totalMeshCount++;
 					}
 				}
@@ -98,13 +98,13 @@ namespace SYBO.Common.Utilities
 				List<Vector2> cUV1s = new List<Vector2>(totalVertexCount);
 				List<Vector2> cUV2s = new List<Vector2>(totalVertexCount);
 				Dictionary<Material, List<int>> cSubMeshes = new Dictionary<Material, List<int>>();
-				for (int j = 0; j < meshInfos.Count; j++)
+				for (int i = 0; i < meshInfos.Count; i++)
 				{
-					MeshRenderer meshRenderer = meshInfos[j].MeshRenderer;
-					MeshFilter meshFilter2 = meshInfos[j].MeshFilter;
-					if (meshFilter2 != null && meshFilter2.sharedMesh != null)
+					MeshRenderer meshRenderer = meshInfos[i].MeshRenderer;
+					MeshFilter meshFilter = meshInfos[i].MeshFilter;
+					if (meshFilter != null && meshFilter.sharedMesh != null)
 					{
-						MergeMeshInto(meshFilter2.sharedMesh, meshRenderer.sharedMaterials, goWorldToLocalMatrix * localPosMapping[meshFilter2], cVertices, cNormals, cColors, cUV1s, cUV2s, cSubMeshes);
+						MergeMeshInto(meshFilter.sharedMesh, meshRenderer.sharedMaterials, goWorldToLocalMatrix * localPosMapping[meshFilter], cVertices, cNormals, cColors, cUV1s, cUV2s, cSubMeshes);
 						yield return null;
 					}
 				}
@@ -130,10 +130,10 @@ namespace SYBO.Common.Utilities
 				combinedMesh.Mesh.subMeshCount = cSubMeshes.Count;
 				combinedMesh.Mesh.colors32 = cColors.ToArray();
 				int mi = 0;
-				foreach (Material m in cSubMeshes.Keys)
+				foreach (Material k in cSubMeshes.Keys)
 				{
-					combinedMesh.Materials[mi] = m;
-					combinedMesh.Mesh.SetTriangles(cSubMeshes[m].ToArray(), mi++);
+					combinedMesh.Materials[mi] = k;
+					combinedMesh.Mesh.SetTriangles(cSubMeshes[k].ToArray(), mi++);
 				}
 				meshReceiveCallback(combinedMesh);
 			}
@@ -228,27 +228,27 @@ namespace SYBO.Common.Utilities
 			int totalVertexCount = 0;
 			int totalMeshCount = 0;
 			Dictionary<Material, List<SubMeshInfo>> materialMeshes = new Dictionary<Material, List<SubMeshInfo>>();
-			for (int i = 0; i < meshInfos.Count; i++)
+			for (int j = 0; j < meshInfos.Count; j++)
 			{
-				ObjectModelInfo meshInfo = meshInfos[i];
-				MeshFilter meshFilter = meshInfo.MeshFilter;
-				if (!(meshFilter != null) || !(meshFilter.sharedMesh != null))
+				ObjectModelInfo meshInfo = meshInfos[j];
+				MeshFilter meshFilter2 = meshInfo.MeshFilter;
+				if (!(meshFilter2 != null) || !(meshFilter2.sharedMesh != null))
 				{
 					continue;
 				}
-				totalVertexCount += meshFilter.sharedMesh.vertexCount;
+				totalVertexCount += meshFilter2.sharedMesh.vertexCount;
 				totalMeshCount++;
 				Material[] sharedMaterials = meshInfo.MeshRenderer.sharedMaterials;
-				for (int m = 0; m < sharedMaterials.Length; m++)
+				for (int k = 0; k < sharedMaterials.Length; k++)
 				{
-					Material sharedMat = sharedMaterials[m];
-					SubMeshInfo subMeshInfo = new SubMeshInfo(meshFilter, m, sharedMat);
+					Material sharedMat = sharedMaterials[k];
+					SubMeshInfo subMeshInfo2 = new SubMeshInfo(meshFilter2, k, sharedMat);
 					List<SubMeshInfo> matSubMeshInfos = null;
 					if (!materialMeshes.TryGetValue(sharedMat, out matSubMeshInfos))
 					{
 						matSubMeshInfos = (materialMeshes[sharedMat] = new List<SubMeshInfo>());
 					}
-					matSubMeshInfos.Add(subMeshInfo);
+					matSubMeshInfos.Add(subMeshInfo2);
 				}
 			}
 			if (totalMeshCount == 0 || totalVertexCount > 65534)
@@ -272,14 +272,14 @@ namespace SYBO.Common.Utilities
 				cUV2s.Clear();
 				cTriangles.Clear();
 				List<SubMeshInfo> subMeshInfos = kvp.Value;
-				for (int j = 0; j < subMeshInfos.Count; j++)
+				for (int i = 0; i < subMeshInfos.Count; i++)
 				{
 					oldToNewVertsIDs.Clear();
-					SubMeshInfo subMeshInfo2 = subMeshInfos[j];
-					MeshFilter meshFilter2 = subMeshInfo2.MeshFilter;
-					if (meshFilter2.sharedMesh.subMeshCount > subMeshInfo2.SubmeshIndex)
+					SubMeshInfo subMeshInfo = subMeshInfos[i];
+					MeshFilter meshFilter = subMeshInfo.MeshFilter;
+					if (meshFilter.sharedMesh.subMeshCount > subMeshInfo.SubmeshIndex)
 					{
-						MergeSubmeshInto(transformMatrix: goWorldToLocalMatrix * meshFilter2.transform.localToWorldMatrix, mesh: meshFilter2.sharedMesh, submeshIndex: subMeshInfo2.SubmeshIndex, cVertices: cVertices, cNormals: cNormals, cUV1s: cUV1s, cUV2s: cUV2s, cTriangles: cTriangles, oldToNewVertIDs: oldToNewVertsIDs);
+						MergeSubmeshInto(transformMatrix: goWorldToLocalMatrix * meshFilter.transform.localToWorldMatrix, mesh: meshFilter.sharedMesh, submeshIndex: subMeshInfo.SubmeshIndex, cVertices: cVertices, cNormals: cNormals, cUV1s: cUV1s, cUV2s: cUV2s, cTriangles: cTriangles, oldToNewVertIDs: oldToNewVertsIDs);
 						if (meshReceiveCallback != null)
 						{
 							yield return null;

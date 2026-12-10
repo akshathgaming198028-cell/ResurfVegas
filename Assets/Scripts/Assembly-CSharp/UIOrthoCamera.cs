@@ -12,7 +12,7 @@ public class UIOrthoCamera : MonoBehaviour
 	private void Start()
 	{
 		mCam = GetComponent<Camera>();
-		mTrans = transform;
+		mTrans = base.transform;
 		mCam.orthographic = true;
 	}
 

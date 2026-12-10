@@ -28,7 +28,7 @@ public class CoinButtonHelper : DiscountButton
 				onDisplayParent = item;
 			}
 		}
-		coinScreen = NGUITools.FindInParents<CoinScreen>(transform.parent.gameObject);
+		coinScreen = NGUITools.FindInParents<CoinScreen>(base.transform.parent.gameObject);
 		Setup();
 		icon.MakePixelPerfect();
 	}
@@ -55,11 +55,11 @@ public class CoinButtonHelper : DiscountButton
 			{
 				SDebug.LogError("Item type not supported in CoinButtonHelper: " + itemData.InAppItemType);
 			}
-			if (transform.parent != onDisplayParent)
+			if (base.transform.parent != onDisplayParent)
 			{
 				coinScreen.counterForElementsOnDisplay++;
-				transform.parent = onDisplayParent;
-				transform.localPosition = new Vector3(0f, -75 * coinScreen.counterForElementsOnDisplay, 0f);
+				base.transform.parent = onDisplayParent;
+				base.transform.localPosition = new Vector3(0f, -75 * coinScreen.counterForElementsOnDisplay, 0f);
 			}
 		}
 		else if (itemData.ItemOfferType == InAppItemModel.OfferType.Promotion && !forceEndDiscount)
@@ -76,11 +76,11 @@ public class CoinButtonHelper : DiscountButton
 			{
 				SDebug.LogError("Item type not supported in CoinButtonHelper: " + itemData.InAppItemType);
 			}
-			if (transform.parent != onDisplayParent)
+			if (base.transform.parent != onDisplayParent)
 			{
 				coinScreen.counterForElementsOnDisplay++;
-				transform.parent = onDisplayParent;
-				transform.localPosition = new Vector3(0f, -75 * coinScreen.counterForElementsOnDisplay, 0f);
+				base.transform.parent = onDisplayParent;
+				base.transform.localPosition = new Vector3(0f, -75 * coinScreen.counterForElementsOnDisplay, 0f);
 			}
 		}
 		else
@@ -97,9 +97,9 @@ public class CoinButtonHelper : DiscountButton
 			{
 				SDebug.LogError("Item type not supported in CoinButtonHelper: " + itemData.InAppItemType);
 			}
-			if (transform.parent == onDisplayParent)
+			if (base.transform.parent == onDisplayParent)
 			{
-				transform.parent = onDisplayParent.parent;
+				base.transform.parent = onDisplayParent.parent;
 			}
 		}
 	}

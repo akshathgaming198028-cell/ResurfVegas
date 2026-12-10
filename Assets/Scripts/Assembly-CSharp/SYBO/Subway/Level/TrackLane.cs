@@ -9,9 +9,9 @@ namespace SYBO.Subway.Level
 		Left = 1,
 		Mid = 2,
 		Right = 4,
-		MidLeft = Left | Mid,
-		MidRight = Mid | Right,
-		Sides = Left | Right,
+		MidLeft = 3,
+		MidRight = 6,
+		Sides = 5,
 		All = int.MaxValue
 	}
 }

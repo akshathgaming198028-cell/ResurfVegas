@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using SYBO.Subway.Characters;
 using UnityEngine;
 
@@ -50,14 +51,16 @@ public class SuperSneakers : CharacterModifier
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnSwitchToSuperSneakersDelegate OnSwitchToSuperSneakers;
 
+	[method: MethodImpl(32)]
 	public event SuperSneakerOnStopDelegate SuperSneakerOnStop;
 
 	public void Awake()
 	{
 		instance = this;
-		longMagnet = gameObject.GetComponent<LongMagnet>();
+		longMagnet = base.gameObject.GetComponent<LongMagnet>();
 		character = Character.Instance;
 		characterRendering = CharacterRendering.Instance;
 	}
@@ -80,7 +83,7 @@ public class SuperSneakers : CharacterModifier
 
 	public override void ExpireSoon()
 	{
-		Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
+		base.Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
 	}
 
 	public void StopHack()
@@ -92,13 +95,13 @@ public class SuperSneakers : CharacterModifier
 	public override void Prepare()
 	{
 		GameStats.Instance.pickedUpPowerups++;
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.supersneakers);
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.supersneakers);
 	}
 
 	public override IEnumerator Begin()
 	{
 		character.IsJumpingHigher = true;
-		Paused = false;
+		base.Paused = false;
 		if (character.IsStumbling)
 		{
 			character.StopStumble();
@@ -106,14 +109,14 @@ public class SuperSneakers : CharacterModifier
 		characterRendering.CharacterModel.MeshSuperSneaker.enabled = true;
 		isActive = true;
 		longMagnet.Activate();
-		if (OnSwitchToSuperSneakers != null)
+		if (this.OnSwitchToSuperSneakers != null)
 		{
-			OnSwitchToSuperSneakers();
+			this.OnSwitchToSuperSneakers();
 		}
 		stop = StopSignal.DONT_STOP;
-		while (Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
 		{
-			if (!Paused)
+			if (!base.Paused)
 			{
 				timeActiveInARow += Time.deltaTime;
 				Action handler = OnSupersneakersTimeActiveChange;
@@ -131,14 +134,14 @@ public class SuperSneakers : CharacterModifier
 		{
 			longMagnet.Deactivate();
 		}
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}
 		character.IsJumpingHigher = false;
-		if (SuperSneakerOnStop != null)
+		if (this.SuperSneakerOnStop != null)
 		{
-			SuperSneakerOnStop();
+			this.SuperSneakerOnStop();
 		}
 	}
 }

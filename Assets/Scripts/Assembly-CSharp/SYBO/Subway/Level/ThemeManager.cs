@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using SYBO.Components.Utilities;
 using SYBO.Subway.Routes;
 using UnityEngine;
@@ -67,6 +68,7 @@ namespace SYBO.Subway.Level
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event Action<Theme> ThemeChanged;
 
 		private void Awake()
@@ -162,9 +164,9 @@ namespace SYBO.Subway.Level
 				}
 			}
 			Resources.UnloadUnusedAssets();
-			if (ThemeChanged != null)
+			if (this.ThemeChanged != null)
 			{
-				ThemeChanged(_theme);
+				this.ThemeChanged(_theme);
 			}
 		}
 

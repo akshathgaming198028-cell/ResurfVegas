@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class CharacterModifierCollection
@@ -90,6 +91,7 @@ public class CharacterModifierCollection
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event EventHandler<CharacterModifierCollectionChangedEventArgs> OnChanged;
 
 	public CharacterModifierCollection()
@@ -233,9 +235,9 @@ public class CharacterModifierCollection
 
 	private void RaiseOnEventChanged(CharacterModifierCollectionChangedEventArgs characterModifierCollectionChangedEventArgs)
 	{
-		if (OnChanged != null)
+		if (this.OnChanged != null)
 		{
-			OnChanged(this, characterModifierCollectionChangedEventArgs);
+			this.OnChanged(this, characterModifierCollectionChangedEventArgs);
 		}
 	}
 }

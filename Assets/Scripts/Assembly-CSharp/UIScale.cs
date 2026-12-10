@@ -8,7 +8,7 @@ public class UIScale : MonoBehaviour
 	{
 		if (DeviceInfo.Instance.formFactor == DeviceInfo.FormFactor.iPad)
 		{
-			transform.localScale = new Vector3(iPadSize.x, iPadSize.y, transform.localScale.z);
+			base.transform.localScale = new Vector3(iPadSize.x, iPadSize.y, base.transform.localScale.z);
 		}
 	}
 }

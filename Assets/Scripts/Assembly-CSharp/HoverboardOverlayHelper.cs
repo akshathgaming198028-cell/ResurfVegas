@@ -147,7 +147,7 @@ public class HoverboardOverlayHelper : MonoBehaviour
 		_cachedBoard = Hoverboards.boardData[_cachedType];
 		_3DClipCam = UIScreenController.Instance.Camera3DClip;
 		_2DOverlayCam = UIScreenController.Instance.CameraOverlay2dClipping;
-		_cachedTransform = transform;
+		_cachedTransform = base.transform;
 		_hasInited = true;
 		_trackerTransform = transformToTrack;
 		RefreshBubbles(true);

@@ -33,8 +33,8 @@ public class BatTeleboardEffect : ATeleboardEffect
 	public override void StartTeleBoardEffect()
 	{
 		_overrideEnd = false;
-		gameObject.SetActive(false);
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(false);
+		base.gameObject.SetActive(true);
 		pos = Character.Instance.transform.position;
 		string animation = ((Character.Instance.TrackMovement >= 0) ? _rightAnimationName : _leftAnimationName);
 		_animation.Stop();
@@ -49,7 +49,7 @@ public class BatTeleboardEffect : ATeleboardEffect
 	private void Update()
 	{
 		pos.z = Character.Instance.z;
-		transform.position = pos + _offset;
+		base.transform.position = pos + _offset;
 	}
 
 	private void LateUpdate()

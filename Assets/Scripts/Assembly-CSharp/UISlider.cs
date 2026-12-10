@@ -47,7 +47,7 @@ public class UISlider : UIProgressBar
 	{
 		get
 		{
-			return value;
+			return base.value;
 		}
 		set
 		{
@@ -60,7 +60,7 @@ public class UISlider : UIProgressBar
 	{
 		get
 		{
-			return isInverted;
+			return base.isInverted;
 		}
 		set
 		{
@@ -90,7 +90,7 @@ public class UISlider : UIProgressBar
 
 	protected override void OnStart()
 	{
-		GameObject go = ((!(mBG != null) || (!(mBG.GetComponent<Collider>() != null) && !(mBG.GetComponent<Collider2D>() != null))) ? gameObject : mBG.gameObject);
+		GameObject go = ((!(mBG != null) || (!(mBG.GetComponent<Collider>() != null) && !(mBG.GetComponent<Collider2D>() != null))) ? base.gameObject : mBG.gameObject);
 		UIEventListener uIEventListener = UIEventListener.Get(go);
 		uIEventListener.onPress = (UIEventListener.BoolDelegate)Delegate.Combine(uIEventListener.onPress, new UIEventListener.BoolDelegate(OnPressBackground));
 		uIEventListener.onDrag = (UIEventListener.VectorDelegate)Delegate.Combine(uIEventListener.onDrag, new UIEventListener.VectorDelegate(OnDragBackground));
@@ -107,7 +107,7 @@ public class UISlider : UIProgressBar
 		if (UICamera.currentScheme != UICamera.ControlScheme.Controller)
 		{
 			mCam = UICamera.currentCamera;
-			value = ScreenToValue(UICamera.lastEventPosition);
+			base.value = ScreenToValue(UICamera.lastEventPosition);
 			if (!isPressed && onDragFinished != null)
 			{
 				onDragFinished();
@@ -120,7 +120,7 @@ public class UISlider : UIProgressBar
 		if (UICamera.currentScheme != UICamera.ControlScheme.Controller)
 		{
 			mCam = UICamera.currentCamera;
-			value = ScreenToValue(UICamera.lastEventPosition);
+			base.value = ScreenToValue(UICamera.lastEventPosition);
 		}
 	}
 
@@ -131,7 +131,7 @@ public class UISlider : UIProgressBar
 			mCam = UICamera.currentCamera;
 			if (isPressed)
 			{
-				mOffset = ((!(mFG == null)) ? (value - ScreenToValue(UICamera.lastEventPosition)) : 0f);
+				mOffset = ((!(mFG == null)) ? (base.value - ScreenToValue(UICamera.lastEventPosition)) : 0f);
 			}
 			else if (onDragFinished != null)
 			{
@@ -145,13 +145,13 @@ public class UISlider : UIProgressBar
 		if (UICamera.currentScheme != UICamera.ControlScheme.Controller)
 		{
 			mCam = UICamera.currentCamera;
-			value = mOffset + ScreenToValue(UICamera.lastEventPosition);
+			base.value = mOffset + ScreenToValue(UICamera.lastEventPosition);
 		}
 	}
 
 	public override void OnPan(Vector2 delta)
 	{
-		if (enabled && isColliderEnabled)
+		if (base.enabled && isColliderEnabled)
 		{
 			base.OnPan(delta);
 		}

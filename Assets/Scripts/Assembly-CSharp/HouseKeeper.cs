@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using Kiloo.Common.Utility;
 using Kiloo.HTTP;
@@ -57,8 +58,10 @@ public class HouseKeeper : MonoBehaviour
 
 	private static float _onlineSettingsLastDownloadTime = float.NegativeInfinity;
 
+	[method: MethodImpl(32)]
 	public static event OnLateUpdate onLateUpdate;
 
+	[method: MethodImpl(32)]
 	public static event Action SecondFrameEnded;
 
 	[UsedImplicitly]
@@ -66,7 +69,7 @@ public class HouseKeeper : MonoBehaviour
 	{
 		DeviceUtility.Init();
 		Application.targetFrameRate = 60;
-		UnityEngine.Object.DontDestroyOnLoad(gameObject);
+		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
 		Strings.Language = "english";
 		Flurry.StartSession(AdConstants.instance.FlurryApiKey, PlayerInfo.Instance.flurryUserIdHash);
 		InitHttp();
@@ -111,9 +114,9 @@ public class HouseKeeper : MonoBehaviour
 	[UsedImplicitly]
 	private void LateUpdate()
 	{
-		if (onLateUpdate != null)
+		if (HouseKeeper.onLateUpdate != null)
 		{
-			onLateUpdate();
+			HouseKeeper.onLateUpdate();
 		}
 	}
 
@@ -129,7 +132,7 @@ public class HouseKeeper : MonoBehaviour
 			yield return null;
 		}
 		yield return new WaitForEndOfFrame();
-		Action handler = SecondFrameEnded;
+		Action handler = HouseKeeper.SecondFrameEnded;
 		if (handler != null)
 		{
 			handler();
@@ -244,7 +247,7 @@ public class HouseKeeper : MonoBehaviour
 
 	private void RegisterAllBundlesDownloaded()
 	{
-		if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.OSXEditor)
+		if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != 0)
 		{
 			if (!IsDateToday(PlayerInfo.Instance.lastQuitDate))
 			{
@@ -292,23 +295,7 @@ public class HouseKeeper : MonoBehaviour
 	private void RegisterDailyCoinsAmount()
 	{
 		int amountOfCoins = PlayerInfo.Instance.amountOfCoins;
-		string argValue;
-		if (amountOfCoins <= 10000)
-		{
-			argValue = RoundUpToTargetValue(amountOfCoins, 1000);
-		}
-		else if (amountOfCoins <= 100000)
-		{
-			argValue = RoundUpToTargetValue(amountOfCoins, 10000);
-		}
-		else if (amountOfCoins <= 1000000)
-		{
-			argValue = RoundUpToTargetValue(amountOfCoins, 100000);
-		}
-		else
-		{
-			argValue = ((amountOfCoins > 3000000) ? (3000000 + "+") : RoundUpToTargetValue(amountOfCoins, 500000));
-		}
+		string argValue = ((amountOfCoins <= 10000) ? RoundUpToTargetValue(amountOfCoins, 1000) : ((amountOfCoins <= 100000) ? RoundUpToTargetValue(amountOfCoins, 10000) : ((amountOfCoins <= 1000000) ? RoundUpToTargetValue(amountOfCoins, 100000) : ((amountOfCoins > 3000000) ? (3000000 + "+") : RoundUpToTargetValue(amountOfCoins, 500000)))));
 		Flurry.LogEventWithAParameter("Daily report of coins", "Amount", argValue);
 	}
 

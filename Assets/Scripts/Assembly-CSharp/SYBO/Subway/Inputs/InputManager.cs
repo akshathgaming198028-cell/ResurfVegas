@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Exceptions;
 using SYBO.Common.Utilities;
@@ -68,6 +69,7 @@ namespace SYBO.Subway.Inputs
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<InputEventArgs> OnInputEvent;
 
 		protected void Awake()
@@ -251,7 +253,7 @@ namespace SYBO.Subway.Inputs
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 		}
 
 		public void SendInputEvent(InputEventArgs inputEventArgs)
@@ -262,9 +264,9 @@ namespace SYBO.Subway.Inputs
 		private void RaiseOnInputEvent(InputEventArgs inputEventArgs)
 		{
 			_currentInputEventArgs = inputEventArgs;
-			if (OnInputEvent != null)
+			if (this.OnInputEvent != null)
 			{
-				OnInputEvent(this, _currentInputEventArgs);
+				this.OnInputEvent(this, _currentInputEventArgs);
 			}
 			_previousInputEventArgs = _currentInputEventArgs;
 		}

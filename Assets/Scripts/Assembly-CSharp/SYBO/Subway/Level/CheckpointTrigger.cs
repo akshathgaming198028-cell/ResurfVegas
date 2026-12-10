@@ -17,7 +17,7 @@ namespace SYBO.Subway.Level
 
 		private void Handler_OnCharacterEnter(object sender, EventArgs e)
 		{
-			Character.Instance.SetLastCheckpointTime(transform.position.z);
+			Character.Instance.SetLastCheckpointTime(base.transform.position.z);
 		}
 	}
 }

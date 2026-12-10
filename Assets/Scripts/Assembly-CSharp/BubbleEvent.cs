@@ -13,10 +13,10 @@ public class BubbleEvent : CharacterCustomizationProp
 
 	public override void Initialize(CharacterRig characterRig, bool alternateSetup)
 	{
-		transform.parent = characterRig.HeadJoint;
-		transform.localPosition = new Vector3(0f, 0.12f, -1.35f);
-		transform.localRotation = Quaternion.Euler(-3.44f, -180f, 0f);
-		transform.localScale = Vector3.one;
+		base.transform.parent = characterRig.HeadJoint;
+		base.transform.localPosition = new Vector3(0f, 0.12f, -1.35f);
+		base.transform.localRotation = Quaternion.Euler(-3.44f, -180f, 0f);
+		base.transform.localScale = Vector3.one;
 		_animation = GetComponent<Animation>();
 		StartCoroutine(BlowBubbles());
 	}

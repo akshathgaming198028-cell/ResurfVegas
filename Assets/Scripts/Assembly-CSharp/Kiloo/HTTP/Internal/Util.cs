@@ -69,9 +69,9 @@ namespace Kiloo.HTTP.Internal
 					return new string(array, 0, maxChars);
 				}
 			}
-			string text = encoding.GetString(bytes, 0, bytes.Length);
-			totalCharCount = text.Length;
-			return text;
+			string @string = encoding.GetString(bytes, 0, bytes.Length);
+			totalCharCount = @string.Length;
+			return @string;
 		}
 
 		public static byte[] UnZip(byte[] data)

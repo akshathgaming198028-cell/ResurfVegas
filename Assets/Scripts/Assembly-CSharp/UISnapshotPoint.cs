@@ -19,9 +19,9 @@ public class UISnapshotPoint : MonoBehaviour
 
 	private void Start()
 	{
-		if (tag != "EditorOnly")
+		if (base.tag != "EditorOnly")
 		{
-			tag = "EditorOnly";
+			base.tag = "EditorOnly";
 		}
 	}
 }

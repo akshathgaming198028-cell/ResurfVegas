@@ -8,7 +8,7 @@ public class OffsetAnimation : MonoBehaviour
 	{
 		if (animator == null)
 		{
-			animator = gameObject.GetComponent<Animator>();
+			animator = base.gameObject.GetComponent<Animator>();
 			float value = Random.Range(0f, 1f);
 			animator.SetFloat("offset", value);
 		}

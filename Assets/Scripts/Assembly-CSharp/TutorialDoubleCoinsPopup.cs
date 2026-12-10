@@ -50,7 +50,7 @@ public class TutorialDoubleCoinsPopup : CharacterPopup
 		line3Small.text = "Collected Coins will be worth DOUBLE";
 		if (doubleCoins == null)
 		{
-			doubleCoins = NGUITools.AddChild(gameObject, doubleCoinsPrefab);
+			doubleCoins = NGUITools.AddChild(base.gameObject, doubleCoinsPrefab);
 			doubleCoins.GetComponent<DoubleCoinUpgradeHelper>().Init();
 			float y = UIScreenController.Instance.root.manualHeight / 2 - 180;
 			doubleCoins.transform.localPosition = new Vector3(2f, y, 0f);

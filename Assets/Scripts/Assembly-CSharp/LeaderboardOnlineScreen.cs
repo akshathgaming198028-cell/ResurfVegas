@@ -38,7 +38,7 @@ public class LeaderboardOnlineScreen : UIScreen
 
 		public void setNewDataList(List<LeaderboardCell> leaderboardListT)
 		{
-			dataList = leaderboardListT;
+			base.dataList = leaderboardListT;
 			NotifyDataSetChanged();
 		}
 
@@ -200,7 +200,7 @@ public class LeaderboardOnlineScreen : UIScreen
 		base.Show();
 		SocialManager.instance.AddFriendsChangedHandler(ReloadFriends);
 		UIScreenController.OnApplicationResumed += ReloadFriends;
-		SocialManager.instance.UpdateFriendScores((bool didLoadFriends) =>
+		SocialManager.instance.UpdateFriendScores(delegate
 		{
 			ReloadFriends();
 		});
@@ -262,7 +262,7 @@ public class LeaderboardOnlineScreen : UIScreen
 		LeaderboardScreenManager.LeaderboardScreenState screenState = LeaderboardScreenManager.Instance.screenState;
 		Friend[] source = SocialManager.instance.FriendsSortedByScore();
 		bool flag = screenState == LeaderboardScreenManager.LeaderboardScreenState.Facebook || screenState == LeaderboardScreenManager.LeaderboardScreenState.FacebookAndGamecenter;
-		if (((screenState == LeaderboardScreenManager.LeaderboardScreenState.GameCenter && source.Count() >= GC_FRIENDS_THRESHOLD) || flag) && screenState != LeaderboardScreenManager.LeaderboardScreenState.Offline)
+		if (((screenState == LeaderboardScreenManager.LeaderboardScreenState.GameCenter && source.Count() >= GC_FRIENDS_THRESHOLD) || flag) && screenState != 0)
 		{
 			ScrollToMyPosition();
 		}

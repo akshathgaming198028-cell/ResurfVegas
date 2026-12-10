@@ -21,24 +21,24 @@ namespace SYBO.Components.Utilities
 						queue.Enqueue(subDir);
 					}
 				}
-				catch (Exception message)
+				catch (Exception ex2)
 				{
-					SDebug.LogError(message);
+					SDebug.LogError(ex2);
 				}
 				string[] files = null;
 				try
 				{
 					files = Directory.GetFiles(directoryPath, fileSearchPattern);
 				}
-				catch (Exception message2)
+				catch (Exception ex)
 				{
-					SDebug.LogError(message2);
+					SDebug.LogError(ex);
 				}
 				if (files != null)
 				{
-					for (int j = 0; j < files.Length; j++)
+					for (int i = 0; i < files.Length; i++)
 					{
-						yield return files[j];
+						yield return files[i];
 					}
 				}
 			}

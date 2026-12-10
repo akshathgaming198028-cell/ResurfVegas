@@ -54,7 +54,7 @@ public class UIStretch : MonoBehaviour
 	{
 		mAnim = GetComponent<Animation>();
 		mRect = default(Rect);
-		mTrans = transform;
+		mTrans = base.transform;
 		mWidget = GetComponent<UIWidget>();
 		mSprite = GetComponent<UISprite>();
 		mPanel = GetComponent<UIPanel>();
@@ -83,9 +83,9 @@ public class UIStretch : MonoBehaviour
 		}
 		if (uiCamera == null)
 		{
-			uiCamera = NGUITools.FindCameraForLayer(gameObject.layer);
+			uiCamera = NGUITools.FindCameraForLayer(base.gameObject.layer);
 		}
-		mRoot = NGUITools.FindInParents<UIRoot>(gameObject);
+		mRoot = NGUITools.FindInParents<UIRoot>(base.gameObject);
 		Update();
 		mStarted = true;
 	}
@@ -101,7 +101,7 @@ public class UIStretch : MonoBehaviour
 		float num = 1f;
 		if (uIWidget != null)
 		{
-			Bounds bounds = uIWidget.CalculateBounds(transform.parent);
+			Bounds bounds = uIWidget.CalculateBounds(base.transform.parent);
 			mRect.x = bounds.min.x;
 			mRect.y = bounds.min.y;
 			mRect.width = bounds.size.x;
@@ -128,7 +128,7 @@ public class UIStretch : MonoBehaviour
 		}
 		else if (container != null)
 		{
-			Transform parent = transform.parent;
+			Transform parent = base.transform.parent;
 			Bounds bounds2 = ((!(parent != null)) ? NGUIMath.CalculateRelativeWidgetBounds(container.transform) : NGUIMath.CalculateRelativeWidgetBounds(parent, container.transform));
 			mRect.x = bounds2.min.x;
 			mRect.y = bounds2.min.y;
@@ -264,7 +264,7 @@ public class UIStretch : MonoBehaviour
 		}
 		if (runOnlyOnce && Application.isPlaying)
 		{
-			enabled = false;
+			base.enabled = false;
 		}
 	}
 }

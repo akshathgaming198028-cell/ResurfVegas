@@ -15,18 +15,18 @@ public class SnowEffect : MonoBehaviour
 	private void Start()
 	{
 		Game instance = Game.Instance;
-		instance.OnIntroRun = (Game.OnIntroRunDelegate)Delegate.Combine(instance.OnIntroRun, (Game.OnIntroRunDelegate)(() =>
+		instance.OnIntroRun = (Game.OnIntroRunDelegate)Delegate.Combine(instance.OnIntroRun, (Game.OnIntroRunDelegate)delegate
 		{
 			GetComponent<ParticleEmitter>().enabled = false;
 			particleRenderer.enabled = false;
-			enabled = false;
-		}));
-		instance.OnStageMenuSequence = (Game.OnStageMenuSequenceDelegate)Delegate.Combine(instance.OnStageMenuSequence, (Game.OnStageMenuSequenceDelegate)(() =>
+			base.enabled = false;
+		});
+		instance.OnStageMenuSequence = (Game.OnStageMenuSequenceDelegate)Delegate.Combine(instance.OnStageMenuSequence, (Game.OnStageMenuSequenceDelegate)delegate
 		{
 			GetComponent<ParticleEmitter>().enabled = true;
 			particleRenderer.enabled = true;
-			enabled = true;
-		}));
+			base.enabled = true;
+		});
 	}
 
 	private void Update()

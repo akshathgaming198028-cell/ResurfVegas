@@ -113,7 +113,7 @@ public class playThruster : MonoBehaviour
 				_states[j].weight = 1f;
 				_states[j].enabled = true;
 			}
-			StartCoroutine(pTween.To(thrusterPlayTime, (float t) =>
+			StartCoroutine(pTween.To(thrusterPlayTime, delegate(float t)
 			{
 				AnimationState[] states = _states;
 				foreach (AnimationState animationState in states)
@@ -133,12 +133,12 @@ public class playThruster : MonoBehaviour
 		if (_particles != null)
 		{
 			_particles.transform.localRotation = Quaternion.Euler(new Vector3(270f, 0f, 0f));
-			_particles.transform.position = transform.position;
+			_particles.transform.position = base.transform.position;
 			float offset = 0f;
-			StartCoroutine(pTween.To(thrusterPlayTime, (float t) =>
+			StartCoroutine(pTween.To(thrusterPlayTime, delegate
 			{
 				offset += Time.deltaTime * 20f;
-				Vector3 position = new Vector3(_particles.transform.position.x, _particles.transform.position.y, transform.position.z - offset);
+				Vector3 position = new Vector3(_particles.transform.position.x, _particles.transform.position.y, base.transform.position.z - offset);
 				_particles.transform.position = position;
 			}));
 			_particles.Play();

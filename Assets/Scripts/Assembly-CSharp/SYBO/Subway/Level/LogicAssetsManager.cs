@@ -130,7 +130,7 @@ namespace SYBO.Subway.Level
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 		}
 
 		public bool HasEnvironmentSegmentLogic(EnvironmentType envType)

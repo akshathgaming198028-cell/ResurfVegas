@@ -157,12 +157,12 @@ namespace SYBO.Common.Utilities
 			semiRandomlyOrderedList.Reset(random);
 			for (int j = 0; j < 10000; j++)
 			{
-				List<int> list3;
-				List<int> list2 = (list3 = list);
+				List<int> list2;
+				List<int> list3 = (list2 = list);
 				int next;
 				int index = (next = semiRandomlyOrderedList.GetNext(random));
-				next = list3[next];
-				list2[index] = next + 1;
+				next = list2[next];
+				list3[index] = next + 1;
 			}
 			for (int k = 0; k < num; k++)
 			{

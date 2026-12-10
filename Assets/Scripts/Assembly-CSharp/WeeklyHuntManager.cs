@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using SYBO.Subway;
 using SYBO.Subway.Info;
@@ -170,13 +171,14 @@ public static class WeeklyHuntManager
 		}
 	};
 
+	[method: MethodImpl(32)]
 	public static event Action ItemCountUpdated;
 
 	public static bool IsAnyPeriodActive()
 	{
 		InitIfNeeded();
 		PrizePeriodId activePeriode = GetActivePeriode();
-		if (activePeriode != PrizePeriodId.None)
+		if (activePeriode != 0)
 		{
 			WeeklyHuntPeriodData weeklyHuntPeriodData = huntPeriodData[(int)activePeriode];
 			if (weeklyHuntPeriodData.itemsCollected < weeklyHuntPeriodData.itemsToColect)
@@ -373,9 +375,9 @@ public static class WeeklyHuntManager
 				OnWeekCompleted();
 			}
 		}
-		if (ItemCountUpdated != null)
+		if (WeeklyHuntManager.ItemCountUpdated != null)
 		{
-			ItemCountUpdated();
+			WeeklyHuntManager.ItemCountUpdated();
 		}
 	}
 
@@ -394,7 +396,7 @@ public static class WeeklyHuntManager
 	private static void OnRunStarted()
 	{
 		PrizePeriodId activePeriode = GetActivePeriode();
-		if (activePeriode != PrizePeriodId.None && huntPeriodData[(int)activePeriode].itemsCollected == 0)
+		if (activePeriode != 0 && huntPeriodData[(int)activePeriode].itemsCollected == 0)
 		{
 			_canCollectAllTokensInOneRun = true;
 		}
@@ -411,10 +413,10 @@ public static class WeeklyHuntManager
 		{
 			Statistics stats;
 			Statistics statistics = (stats = PlayerInfo.Instance.stats);
-			Stat stat2;
-			Stat stat = (stat2 = Stat.HuntsCompletedInOneRun);
-			int num = stats[stat2];
-			statistics[stat] = num + 1;
+			Stat stat;
+			Stat stat2 = (stat = Stat.HuntsCompletedInOneRun);
+			int num = stats[stat];
+			statistics[stat2] = num + 1;
 		}
 	}
 
@@ -489,7 +491,7 @@ public static class WeeklyHuntManager
 	public static bool IsBoardAwardedInCurrentPeriod(Hoverboards.BoardType boardType)
 	{
 		PrizePeriodId activePeriode = GetActivePeriode();
-		if (activePeriode != PrizePeriodId.None)
+		if (activePeriode != 0)
 		{
 			PrizeData prizeForPeriod = GetPrizeForPeriod(activePeriode);
 			return prizeForPeriod.rewardType == CelebrationRewardType.specialBoard && prizeForPeriod.boardType == boardType;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Monetization.Offerwall;
 using Kiloo.Monetization.Offerwall.TapjoyOfferwall;
 using UnityEngine;
@@ -27,14 +28,19 @@ public class OfferWallManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event Action<List<IDisplayableOffer>, bool> onOffersReceived;
 
+	[method: MethodImpl(32)]
 	public event Action onOffersRequestFailed;
 
+	[method: MethodImpl(32)]
 	public event Action<int> onPendingRewardsReceived;
 
+	[method: MethodImpl(32)]
 	public event Action onPendingRewardsRequestFailed;
 
+	[method: MethodImpl(32)]
 	public event Action<OffersResponseData> notifyOffersReceivedVSOffersRequested;
 
 	private OfferWallManager()
@@ -57,9 +63,9 @@ public class OfferWallManager
 		{
 			_offerWall = new OfferWall();
 			_offerWall.onOffersReceived += OnOffersReceived;
-			_offerWall.onOffersRequestFailed += onOffersRequestFailed;
+			_offerWall.onOffersRequestFailed += this.onOffersRequestFailed;
 			_offerWall.onPendingRewardsReceived += PayoutRewardToUser;
-			_offerWall.onPendingRewardsRequestFailed += onPendingRewardsRequestFailed;
+			_offerWall.onPendingRewardsRequestFailed += this.onPendingRewardsRequestFailed;
 			UIScreenController.OnNavigateToScreen += RefreshPendingRewardsOnScreenShow;
 			OfferWallDataManager dataManager = new OfferWallDataManager();
 			_offerWall.Initialize(dataManager, new List<IOfferWallProvider>
@@ -72,9 +78,9 @@ public class OfferWallManager
 
 	private void OnOffersReceived(List<IDisplayableOffer> offers, bool cached)
 	{
-		if (onOffersReceived != null)
+		if (this.onOffersReceived != null)
 		{
-			onOffersReceived(offers, cached);
+			this.onOffersReceived(offers, cached);
 		}
 	}
 
@@ -104,9 +110,9 @@ public class OfferWallManager
 			{
 				UIScreenController.Instance.QueueSlideIn(new UIScreenController.SlideIn(UIScreenController.SlideInType.OfferWall, Mathf.CeilToInt(rewardAmount).ToString()));
 			}
-			if (onPendingRewardsReceived != null)
+			if (this.onPendingRewardsReceived != null)
 			{
-				onPendingRewardsReceived(rewardAmount);
+				this.onPendingRewardsReceived(rewardAmount);
 			}
 		}
 	}

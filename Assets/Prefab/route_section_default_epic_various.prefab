@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1618230086481874}
+  m_IsPrefabParent: 1
+--- !u!1 &1618230086481874
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4699630421067031}
+  - 114: {fileID: 114042682745434701}
+  m_Layer: 0
+  m_Name: route_section_default_epic_various
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4699630421067031
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1618230086481874}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114042682745434701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1618230086481874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23803a91c4e5f0582ee7948d36182009, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _zMinimum: 8000
+  _zMaximumActive: 0
+  _zMaximum: 0
+  _minSpawnOrder: 0
+  _repeatConfiguration:
+    _sectionsBetweenRepeats: 1
+    _distanceBetweenRepeats: 0
+    _doNotSpawnAfter:
+    - {fileID: 114850488656450566, guid: 06c0322769e0b8f4994b96bb8c6d859b, type: 2}
+  _middleChunkCountLimited: 1
+  _middleChunkCountMin: 1
+  _middleChunkCountMax: 1
+  _startChunks:
+    _weightedPrefabs: []
+  _midChunks:
+    _weightedPrefabs:
+    - Weight: 1
+      Prefab: {fileID: 114403042565137850, guid: 2e47858f396ab3846b86257ca828b9f7, type: 2}
+  _endChunks:
+    _weightedPrefabs: []
+  _limitedAllowedEnvironmentKinds:
+  - _type: 1
+    _density: 1
+  - _type: 1
+    _density: 2
+  - _type: 1
+    _density: 4
+  - _type: 2
+    _density: 0
+  _forcedEnvironmentKinds:
+  - _type: 32
+    _density: 0
+  _lengthMin: 1440
+  _lengthMax: 1440

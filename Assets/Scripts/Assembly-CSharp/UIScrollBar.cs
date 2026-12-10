@@ -29,7 +29,7 @@ public class UIScrollBar : UISlider
 	{
 		get
 		{
-			return value;
+			return base.value;
 		}
 		set
 		{
@@ -85,11 +85,11 @@ public class UIScrollBar : UISlider
 	protected override void OnStart()
 	{
 		base.OnStart();
-		if (mFG != null && mFG.gameObject != gameObject && (mFG.GetComponent<Collider>() != null || mFG.GetComponent<Collider2D>() != null))
+		if (mFG != null && mFG.gameObject != base.gameObject && (mFG.GetComponent<Collider>() != null || mFG.GetComponent<Collider2D>() != null))
 		{
 			UIEventListener uIEventListener = UIEventListener.Get(mFG.gameObject);
-			uIEventListener.onPress = (UIEventListener.BoolDelegate)Delegate.Combine(uIEventListener.onPress, new UIEventListener.BoolDelegate(OnPressForeground));
-			uIEventListener.onDrag = (UIEventListener.VectorDelegate)Delegate.Combine(uIEventListener.onDrag, new UIEventListener.VectorDelegate(OnDragForeground));
+			uIEventListener.onPress = (UIEventListener.BoolDelegate)Delegate.Combine(uIEventListener.onPress, new UIEventListener.BoolDelegate(base.OnPressForeground));
+			uIEventListener.onDrag = (UIEventListener.VectorDelegate)Delegate.Combine(uIEventListener.onDrag, new UIEventListener.VectorDelegate(base.OnDragForeground));
 			mFG.autoResizeBoxCollider = true;
 		}
 	}
@@ -102,25 +102,25 @@ public class UIScrollBar : UISlider
 			float t = num;
 			float t2 = 1f - num;
 			Vector3[] localCorners = mFG.localCorners;
-			if (isHorizontal)
+			if (base.isHorizontal)
 			{
 				t = Mathf.Lerp(localCorners[0].x, localCorners[2].x, t);
 				t2 = Mathf.Lerp(localCorners[0].x, localCorners[2].x, t2);
 				float num2 = t2 - t;
 				if (num2 == 0f)
 				{
-					return value;
+					return base.value;
 				}
-				return (!isInverted) ? ((localPos.x - t) / num2) : ((t2 - localPos.x) / num2);
+				return (!base.isInverted) ? ((localPos.x - t) / num2) : ((t2 - localPos.x) / num2);
 			}
 			t = Mathf.Lerp(localCorners[0].y, localCorners[1].y, t);
 			t2 = Mathf.Lerp(localCorners[3].y, localCorners[2].y, t2);
 			float num3 = t2 - t;
 			if (num3 == 0f)
 			{
-				return value;
+				return base.value;
 			}
-			return (!isInverted) ? ((localPos.y - t) / num3) : ((t2 - localPos.y) / num3);
+			return (!base.isInverted) ? ((localPos.y - t) / num3) : ((t2 - localPos.y) / num3);
 		}
 		return base.LocalToValue(localPos);
 	}
@@ -131,16 +131,16 @@ public class UIScrollBar : UISlider
 		{
 			mIsDirty = false;
 			float num = Mathf.Clamp01(mSize) * 0.5f;
-			float num2 = Mathf.Lerp(num, 1f - num, value);
+			float num2 = Mathf.Lerp(num, 1f - num, base.value);
 			float num3 = num2 - num;
 			float num4 = num2 + num;
-			if (isHorizontal)
+			if (base.isHorizontal)
 			{
-				mFG.drawRegion = ((!isInverted) ? new Vector4(num3, 0f, num4, 1f) : new Vector4(1f - num4, 0f, 1f - num3, 1f));
+				mFG.drawRegion = ((!base.isInverted) ? new Vector4(num3, 0f, num4, 1f) : new Vector4(1f - num4, 0f, 1f - num3, 1f));
 			}
 			else
 			{
-				mFG.drawRegion = ((!isInverted) ? new Vector4(0f, num3, 1f, num4) : new Vector4(0f, 1f - num4, 1f, 1f - num3));
+				mFG.drawRegion = ((!base.isInverted) ? new Vector4(0f, num3, 1f, num4) : new Vector4(0f, 1f - num4, 1f, 1f - num3));
 			}
 			if (thumb != null)
 			{

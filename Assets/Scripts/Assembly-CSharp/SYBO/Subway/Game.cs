@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Exceptions;
 using SYBO.Common.Managers;
@@ -468,14 +469,19 @@ namespace SYBO.Subway
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<CharacterStateChangedEventArgs> OnCharacterStateChanged;
 
+		[method: MethodImpl(32)]
 		public event Action<float> OnSpeedChanged;
 
+		[method: MethodImpl(32)]
 		public event OnTurboHeadstartInputDelegate OnTurboHeadstartInput;
 
+		[method: MethodImpl(32)]
 		public event Action OnEndStumbleDeathSequence;
 
+		[method: MethodImpl(32)]
 		public event Action OnCharacterModelRecreated;
 
 		public Game()
@@ -528,7 +534,7 @@ namespace SYBO.Subway
 			FollowingGuard followingGuard = _followingGuard;
 			followingGuard.OnCatchPlayer = (FollowingGuard.OnCatchPlayerDelegate)Delegate.Combine(followingGuard.OnCatchPlayer, new FollowingGuard.OnCatchPlayerDelegate(OnCatchPlayer));
 			_modifiers = new CharacterModifierCollection();
-			OnCharacterStateChanged = (EventHandler<CharacterStateChangedEventArgs>)Delegate.Combine(OnCharacterStateChanged, new EventHandler<CharacterStateChangedEventArgs>(_characterCamera.Game_OnCharacterStateChanged));
+			this.OnCharacterStateChanged = (EventHandler<CharacterStateChangedEventArgs>)Delegate.Combine(this.OnCharacterStateChanged, new EventHandler<CharacterStateChangedEventArgs>(_characterCamera.Game_OnCharacterStateChanged));
 			_modifiers.OnChanged += _characterCamera.CharacterModifierCollection_OnChanged;
 			Character.OnStumble += OnStumble;
 			Character.OnCriticalHit += OnCriticalHit;
@@ -536,7 +542,7 @@ namespace SYBO.Subway
 			_gameStats = GameStats.Instance;
 			awakeDone = true;
 			Variable<bool> isInTopMenu = IsInTopMenu;
-			isInTopMenu.OnChange = (Variable<bool>.OnChangeDelegate)Delegate.Combine(isInTopMenu.OnChange, (Variable<bool>.OnChangeDelegate)((bool value) =>
+			isInTopMenu.OnChange = (Variable<bool>.OnChangeDelegate)Delegate.Combine(isInTopMenu.OnChange, (Variable<bool>.OnChangeDelegate)delegate(bool value)
 			{
 				if (value)
 				{
@@ -546,7 +552,7 @@ namespace SYBO.Subway
 				{
 					_characterRendering.CharacterModel.StartEyeAnimations(UIModelController.ModelScreen.Character);
 				}
-			}));
+			});
 			SingletonMonobehavior<PickupManager2>.Instantiate();
 			OnRunStarted = (Action)Delegate.Combine(OnRunStarted, new Action(SingletonMonobehavior<PickupManager2>.Instance.Game_OnRunStarted));
 			OnRunRevived = (Action)Delegate.Combine(OnRunRevived, new Action(SingletonMonobehavior<PickupManager2>.Instance.Game_OnRunStarted));
@@ -595,7 +601,7 @@ namespace SYBO.Subway
 			}
 			if (_characterCamera != null)
 			{
-				OnCharacterStateChanged = (EventHandler<CharacterStateChangedEventArgs>)Delegate.Remove(OnCharacterStateChanged, new EventHandler<CharacterStateChangedEventArgs>(_characterCamera.Game_OnCharacterStateChanged));
+				this.OnCharacterStateChanged = (EventHandler<CharacterStateChangedEventArgs>)Delegate.Remove(this.OnCharacterStateChanged, new EventHandler<CharacterStateChangedEventArgs>(_characterCamera.Game_OnCharacterStateChanged));
 				if (_modifiers != null)
 				{
 					_modifiers.OnChanged -= _characterCamera.CharacterModifierCollection_OnChanged;
@@ -619,9 +625,9 @@ namespace SYBO.Subway
 		public void RecreateCharacterModel()
 		{
 			Character.RecreateCharacterModel();
-			if (OnCharacterModelRecreated != null)
+			if (this.OnCharacterModelRecreated != null)
 			{
-				OnCharacterModelRecreated();
+				this.OnCharacterModelRecreated();
 			}
 		}
 
@@ -768,13 +774,13 @@ namespace SYBO.Subway
 			}
 			float fov_start = _characterCamera.Camera.fieldOfView;
 			float fov_end = (RunningState.cameraFOV + _selectedBoardSpeedFOV) / _characterCamera.Camera.aspect;
-			StartCoroutine(pTween.To(_speedChangeTransitionTime, (float t) =>
+			StartCoroutine(pTween.To(_speedChangeTransitionTime, delegate(float t)
 			{
 				_currentSpeedInfo.min = Mathf.Lerp(speed.min, _selectedBoardSpeedInfo.min, t);
 				_currentSpeedInfo.max = Mathf.Lerp(speed.max, _selectedBoardSpeedInfo.max, t);
-				if (OnSpeedChanged != null)
+				if (this.OnSpeedChanged != null)
 				{
-					OnSpeedChanged(Speed(OffsetRunTime, _currentSpeedInfo));
+					this.OnSpeedChanged(Speed(OffsetRunTime, _currentSpeedInfo));
 				}
 				_characterCamera.Camera.fieldOfView = Mathf.Lerp(fov_start, fov_end, t);
 			}));
@@ -784,15 +790,15 @@ namespace SYBO.Subway
 		{
 			float fov_start = _characterCamera.Camera.fieldOfView;
 			float fov_end = RunningState.cameraFOV / _characterCamera.Camera.aspect;
-			StartCoroutine(pTween.To(_speedChangeTransitionTime, (float t) =>
+			StartCoroutine(pTween.To(_speedChangeTransitionTime, delegate(float t)
 			{
 				if (CharacterState == RunningState || CharacterState == JetpackState)
 				{
 					_currentSpeedInfo.min = Mathf.Lerp(_selectedBoardSpeedInfo.min, speed.min, t);
 					_currentSpeedInfo.max = Mathf.Lerp(_selectedBoardSpeedInfo.max, speed.max, t);
-					if (OnSpeedChanged != null)
+					if (this.OnSpeedChanged != null)
 					{
-						OnSpeedChanged(Speed(OffsetRunTime, _currentSpeedInfo));
+						this.OnSpeedChanged(Speed(OffsetRunTime, _currentSpeedInfo));
 					}
 					_characterCamera.Camera.fieldOfView = Mathf.Lerp(fov_start, fov_end, t);
 				}
@@ -800,9 +806,9 @@ namespace SYBO.Subway
 				{
 					_currentSpeedInfo.min = speed.min;
 					_currentSpeedInfo.max = speed.max;
-					if (OnSpeedChanged != null)
+					if (this.OnSpeedChanged != null)
 					{
-						OnSpeedChanged(Speed(0f, _currentSpeedInfo));
+						this.OnSpeedChanged(Speed(0f, _currentSpeedInfo));
 					}
 					_characterCamera.Camera.fieldOfView = RunningState.cameraFOV / _characterCamera.Camera.aspect;
 				}
@@ -864,9 +870,9 @@ namespace SYBO.Subway
 				JetpackState.PowerupType = PowerupType.headstart;
 				CharacterState = JetpackState;
 			}
-			if (OnTurboHeadstartInput != null)
+			if (this.OnTurboHeadstartInput != null)
 			{
-				OnTurboHeadstartInput(_jetpackState.TurboHeadstart);
+				this.OnTurboHeadstartInput(_jetpackState.TurboHeadstart);
 			}
 		}
 
@@ -986,9 +992,9 @@ namespace SYBO.Subway
 		{
 			SetCurrentSpeed(gameSpeed);
 			SetCurrentLevelSpeed(gameSpeed);
-			if (OnSpeedChanged != null)
+			if (this.OnSpeedChanged != null)
 			{
-				OnSpeedChanged(gameSpeed);
+				this.OnSpeedChanged(gameSpeed);
 			}
 		}
 
@@ -1196,9 +1202,9 @@ namespace SYBO.Subway
 			yield return new WaitForSeconds(0.2f);
 			if (!IsInJetpackMode && IsInGame.Value && !IsInPogostickMode)
 			{
-				if (OnEndStumbleDeathSequence != null)
+				if (this.OnEndStumbleDeathSequence != null)
 				{
-					OnEndStumbleDeathSequence();
+					this.OnEndStumbleDeathSequence();
 				}
 				if (CharacterState != null)
 				{
@@ -1387,7 +1393,7 @@ namespace SYBO.Subway
 			{
 				OnIntroRun();
 			}
-			IEnumerator cameraMovement = pTween.To(_characterRendering.CharacterAnimation["introRun"].length, (float t) =>
+			IEnumerator cameraMovement = pTween.To(_characterRendering.CharacterAnimation["introRun"].length, delegate
 			{
 			});
 			float time = Time.time;
@@ -1705,9 +1711,9 @@ namespace SYBO.Subway
 
 		private void RaiseOnCharacterStateChanged(CharacterStateChangedEventArgs characterStateChangedEventArgs)
 		{
-			if (OnCharacterStateChanged != null)
+			if (this.OnCharacterStateChanged != null)
 			{
-				OnCharacterStateChanged(this, characterStateChangedEventArgs);
+				this.OnCharacterStateChanged(this, characterStateChangedEventArgs);
 			}
 		}
 

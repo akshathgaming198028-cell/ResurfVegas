@@ -82,33 +82,33 @@ public class AudioStateLoop : MonoBehaviour
 
 	private void Awake()
 	{
-		jetpackSource = gameObject.AddComponent<AudioSource>();
+		jetpackSource = base.gameObject.AddComponent<AudioSource>();
 		jetpackSource.clip = jetpackLoop;
 		jetpackSource.volume = jetpackVolume;
 		jetpackSource.loop = true;
 		jetpackSource.playOnAwake = false;
-		magnetSource = gameObject.AddComponent<AudioSource>();
+		magnetSource = base.gameObject.AddComponent<AudioSource>();
 		magnetSource.clip = magnetLoop;
 		magnetSource.volume = magnetVolume;
 		magnetSource.loop = true;
 		magnetSource.playOnAwake = false;
-		mysterySource = gameObject.AddComponent<AudioSource>();
+		mysterySource = base.gameObject.AddComponent<AudioSource>();
 		mysterySource.clip = mysteryBoxOpenSound;
 		mysterySource.volume = mysteryVolume;
 		mysterySource.playOnAwake = false;
-		celebrationTapSource = gameObject.AddComponent<AudioSource>();
+		celebrationTapSource = base.gameObject.AddComponent<AudioSource>();
 		celebrationTapSource.clip = celebrationTapSound;
 		celebrationTapSource.volume = celebrationTapVolume;
 		celebrationTapSource.playOnAwake = false;
-		mysteryRewardSource = gameObject.AddComponent<AudioSource>();
+		mysteryRewardSource = base.gameObject.AddComponent<AudioSource>();
 		mysteryRewardSource.clip = mysteryRewardShowSound;
 		mysteryRewardSource.volume = mysteryRewardVolume;
 		mysteryRewardSource.playOnAwake = false;
-		unlockSource = gameObject.AddComponent<AudioSource>();
+		unlockSource = base.gameObject.AddComponent<AudioSource>();
 		unlockSource.clip = unlockSound;
 		unlockSource.volume = unlockSoundVolume;
 		unlockSource.playOnAwake = false;
-		reviveSource = gameObject.AddComponent<AudioSource>();
+		reviveSource = base.gameObject.AddComponent<AudioSource>();
 		reviveSource.clip = reviveSound;
 		reviveSource.volume = reviveVolume;
 		reviveSource.playOnAwake = false;
@@ -226,26 +226,26 @@ public class AudioStateLoop : MonoBehaviour
 
 	private IEnumerator MusicFader(float timeFadeUp, float timePauseTime)
 	{
-		float counter = 0f;
+		float counter2 = 0f;
 		float startFade = musicVolume;
-		float fadeSpeed = 1f / fadeDownTime;
-		while (counter < 1f)
+		float fadeSpeed2 = 1f / fadeDownTime;
+		while (counter2 < 1f)
 		{
-			musicVolume = Mathf.Lerp(startFade, 0f, counter);
+			musicVolume = Mathf.Lerp(startFade, 0f, counter2);
 			UpdateMusicPlayer();
-			counter += Time.deltaTime * fadeSpeed;
+			counter2 += Time.deltaTime * fadeSpeed2;
 			yield return 0;
 		}
 		musicVolume = 0f;
 		UpdateMusicPlayer();
 		yield return new WaitForSeconds(timePauseTime);
-		counter = 0f;
-		fadeSpeed = 1f / timeFadeUp;
-		while (counter < 1f)
+		counter2 = 0f;
+		fadeSpeed2 = 1f / timeFadeUp;
+		while (counter2 < 1f)
 		{
-			musicVolume = Mathf.Lerp(0f, menuMusicVolume, counter);
+			musicVolume = Mathf.Lerp(0f, menuMusicVolume, counter2);
 			UpdateMusicPlayer();
-			counter += Time.deltaTime * fadeSpeed;
+			counter2 += Time.deltaTime * fadeSpeed2;
 			yield return null;
 		}
 		musicVolume = menuMusicVolume;

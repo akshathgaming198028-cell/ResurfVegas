@@ -1,6 +1,7 @@
 #define ENABLE_ERROR_LOGS
 using System.Collections;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Plugins.Vungle.Internal;
 using UnityEngine;
 
@@ -14,14 +15,19 @@ namespace Kiloo.Plugins.Vungle
 
 		private static bool _hasSubscribedToEvents;
 
+		[method: MethodImpl(32)]
 		public static event VungleVideoViewFinishedEvent onVideoViewFinished;
 
+		[method: MethodImpl(32)]
 		public static event VungleAdStartEvent onAdStart;
 
+		[method: MethodImpl(32)]
 		public static event VungleCachedAdAvailableEvent onCachedAdAvailable;
 
+		[method: MethodImpl(32)]
 		public static event VungleAdUnavailableEvent onAdUnavailable;
 
+		[method: MethodImpl(32)]
 		public static event VungleWillCloseProductSheet onWillCloseProductSheet;
 
 		private static bool IsInitialized()
@@ -72,11 +78,11 @@ namespace Kiloo.Plugins.Vungle
 			{
 				if (!_hasSubscribedToEvents)
 				{
-					_platformBridge.onVideoViewFinished += onVideoViewFinished;
-					_platformBridge.onAdStart += onAdStart;
-					_platformBridge.onCachedAdAvailable += onCachedAdAvailable;
-					_platformBridge.onAdUnavailable += onAdUnavailable;
-					_platformBridge.onWillCloseProductSheet += onWillCloseProductSheet;
+					_platformBridge.onVideoViewFinished += Vungle.onVideoViewFinished;
+					_platformBridge.onAdStart += Vungle.onAdStart;
+					_platformBridge.onCachedAdAvailable += Vungle.onCachedAdAvailable;
+					_platformBridge.onAdUnavailable += Vungle.onAdUnavailable;
+					_platformBridge.onWillCloseProductSheet += Vungle.onWillCloseProductSheet;
 					_hasSubscribedToEvents = true;
 				}
 				_initWasSuccessful = _platformBridge.InitVungle(appId);

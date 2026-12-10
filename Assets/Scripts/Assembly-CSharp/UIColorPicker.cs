@@ -42,9 +42,9 @@ public class UIColorPicker : MonoBehaviour
 
 	private void Start()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 		mUITex = GetComponent<UITexture>();
-		mCam = UICamera.FindCameraForLayer(gameObject.layer);
+		mCam = UICamera.FindCameraForLayer(base.gameObject.layer);
 		mWidth = mUITex.width;
 		mHeight = mUITex.height;
 		Color[] array = new Color[mWidth * mHeight];
@@ -75,7 +75,7 @@ public class UIColorPicker : MonoBehaviour
 
 	private void OnPress(bool pressed)
 	{
-		if (enabled && pressed && UICamera.currentScheme != UICamera.ControlScheme.Controller)
+		if (base.enabled && pressed && UICamera.currentScheme != UICamera.ControlScheme.Controller)
 		{
 			Sample();
 		}
@@ -83,7 +83,7 @@ public class UIColorPicker : MonoBehaviour
 
 	private void OnDrag(Vector2 delta)
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			Sample();
 		}
@@ -91,7 +91,7 @@ public class UIColorPicker : MonoBehaviour
 
 	private void OnPan(Vector2 delta)
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			mPos.x = Mathf.Clamp01(mPos.x + delta.x);
 			mPos.y = Mathf.Clamp01(mPos.y + delta.y);
@@ -188,9 +188,9 @@ public class UIColorPicker : MonoBehaviour
 	{
 		if (mRed == null)
 		{
-			mRed = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f / 7f, 1f), new Keyframe(0.2857143f, 0f), new Keyframe(1755f / 4095f, 0f), new Keyframe(0.5714286f, 0f), new Keyframe(2925f / 4095f, 1f), new Keyframe(3510f / 4095f, 1f), new Keyframe(1f, 0.5f));
-			mGreen = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f / 7f, 1f), new Keyframe(0.2857143f, 1f), new Keyframe(1755f / 4095f, 1f), new Keyframe(0.5714286f, 0f), new Keyframe(2925f / 4095f, 0f), new Keyframe(3510f / 4095f, 0f), new Keyframe(1f, 0.5f));
-			mBlue = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f / 7f, 0f), new Keyframe(0.2857143f, 0f), new Keyframe(1755f / 4095f, 1f), new Keyframe(0.5714286f, 1f), new Keyframe(2925f / 4095f, 1f), new Keyframe(3510f / 4095f, 0f), new Keyframe(1f, 0.5f));
+			mRed = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f / 7f, 1f), new Keyframe(0.2857143f, 0f), new Keyframe(0.42857143f, 0f), new Keyframe(0.5714286f, 0f), new Keyframe(0.71428573f, 1f), new Keyframe(0.85714287f, 1f), new Keyframe(1f, 0.5f));
+			mGreen = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f / 7f, 1f), new Keyframe(0.2857143f, 1f), new Keyframe(0.42857143f, 1f), new Keyframe(0.5714286f, 0f), new Keyframe(0.71428573f, 0f), new Keyframe(0.85714287f, 0f), new Keyframe(1f, 0.5f));
+			mBlue = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f / 7f, 0f), new Keyframe(0.2857143f, 0f), new Keyframe(0.42857143f, 1f), new Keyframe(0.5714286f, 1f), new Keyframe(0.71428573f, 1f), new Keyframe(0.85714287f, 0f), new Keyframe(1f, 0.5f));
 		}
 		Vector3 a = new Vector3(mRed.Evaluate(x), mGreen.Evaluate(x), mBlue.Evaluate(x));
 		if (y < 0.5f)

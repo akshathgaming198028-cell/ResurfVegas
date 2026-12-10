@@ -66,9 +66,9 @@ public class UIDragDropItem : MonoBehaviour
 
 	protected virtual void Awake()
 	{
-		mTrans = transform;
-		mCollider = gameObject.GetComponent<Collider>();
-		mCollider2D = gameObject.GetComponent<Collider2D>();
+		mTrans = base.transform;
+		mCollider = base.gameObject.GetComponent<Collider>();
+		mCollider2D = base.gameObject.GetComponent<Collider2D>();
 	}
 
 	protected virtual void OnEnable()
@@ -121,11 +121,11 @@ public class UIDragDropItem : MonoBehaviour
 
 	protected virtual void OnDragStart()
 	{
-		if (!interactable || !enabled || mTouch != UICamera.currentTouch)
+		if (!interactable || !base.enabled || mTouch != UICamera.currentTouch)
 		{
 			return;
 		}
-		if (restriction != Restriction.None)
+		if (restriction != 0)
 		{
 			if (restriction == Restriction.Horizontal)
 			{
@@ -160,10 +160,10 @@ public class UIDragDropItem : MonoBehaviour
 		if (cloneOnDrag)
 		{
 			mPressed = false;
-			GameObject gameObject = NGUITools.AddChild(transform.parent.gameObject, base.gameObject);
-			gameObject.transform.localPosition = transform.localPosition;
-			gameObject.transform.localRotation = transform.localRotation;
-			gameObject.transform.localScale = transform.localScale;
+			GameObject gameObject = NGUITools.AddChild(base.transform.parent.gameObject, base.gameObject);
+			gameObject.transform.localPosition = base.transform.localPosition;
+			gameObject.transform.localRotation = base.transform.localRotation;
+			gameObject.transform.localScale = base.transform.localScale;
 			UIButtonColor component = gameObject.GetComponent<UIButtonColor>();
 			if (component != null)
 			{
@@ -199,7 +199,7 @@ public class UIDragDropItem : MonoBehaviour
 
 	protected virtual void OnDrag(Vector2 delta)
 	{
-		if (interactable && mDragging && enabled && mTouch == UICamera.currentTouch)
+		if (interactable && mDragging && base.enabled && mTouch == UICamera.currentTouch)
 		{
 			OnDragDropMove(delta * mRoot.pixelSizeAdjustment);
 		}
@@ -207,7 +207,7 @@ public class UIDragDropItem : MonoBehaviour
 
 	protected virtual void OnDragEnd()
 	{
-		if (interactable && enabled && mTouch == UICamera.currentTouch)
+		if (interactable && base.enabled && mTouch == UICamera.currentTouch)
 		{
 			StopDragging(UICamera.hoveredObject);
 		}
@@ -265,7 +265,7 @@ public class UIDragDropItem : MonoBehaviour
 		{
 			component2.enabled = false;
 		}
-		NGUITools.MarkParentAsChanged(gameObject);
+		NGUITools.MarkParentAsChanged(base.gameObject);
 		if (mTable != null)
 		{
 			mTable.repositionNow = true;
@@ -316,7 +316,7 @@ public class UIDragDropItem : MonoBehaviour
 			{
 				StartCoroutine(EnableDragScrollView());
 			}
-			NGUITools.MarkParentAsChanged(gameObject);
+			NGUITools.MarkParentAsChanged(base.gameObject);
 			if (mTable != null)
 			{
 				mTable.repositionNow = true;
@@ -329,7 +329,7 @@ public class UIDragDropItem : MonoBehaviour
 		}
 		else
 		{
-			NGUITools.Destroy(gameObject);
+			NGUITools.Destroy(base.gameObject);
 		}
 	}
 

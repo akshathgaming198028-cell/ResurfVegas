@@ -62,7 +62,7 @@ public class CharacterOverlayHelper : MonoBehaviour
 		_cachedThemeIndex = themeVersion;
 		_3DClipCam = UIScreenController.Instance.Camera3DClip;
 		_2DOverlayCam = UIScreenController.Instance.CameraOverlay2dClipping;
-		_cachedTransform = transform;
+		_cachedTransform = base.transform;
 		_hasInited = true;
 		_headTransform = TransformUtility.FindChild(transformToTrack, Character.Instance.CharacterModel.HeadJoint.name);
 		_chestTransform = TransformUtility.FindChild(transformToTrack, Character.Instance.CharacterModel.Hip.name);

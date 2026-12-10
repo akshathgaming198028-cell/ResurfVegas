@@ -76,7 +76,7 @@ public class UIInput : MonoBehaviour
 
 	public Color caretColor = new Color(1f, 1f, 1f, 0.8f);
 
-	public Color selectionColor = new Color(1f, 223f / 255f, 141f / 255f, 0.5f);
+	public Color selectionColor = new Color(1f, 0.8745098f, 47f / 85f, 0.5f);
 
 	public List<EventDelegate> onSubmit = new List<EventDelegate>();
 
@@ -276,7 +276,7 @@ public class UIInput : MonoBehaviour
 			}
 			else
 			{
-				UICamera.selectedObject = gameObject;
+				UICamera.selectedObject = base.gameObject;
 			}
 		}
 	}
@@ -363,11 +363,11 @@ public class UIInput : MonoBehaviour
 			{
 				c = onValidate(stringBuilder.ToString(), stringBuilder.Length, c);
 			}
-			else if (validation != Validation.None)
+			else if (validation != 0)
 			{
 				c = Validate(stringBuilder.ToString(), stringBuilder.Length, c);
 			}
-			if (c != '\0')
+			if (c != 0)
 			{
 				stringBuilder.Append(c);
 			}
@@ -386,7 +386,7 @@ public class UIInput : MonoBehaviour
 			UIKeyNavigation component = GetComponent<UIKeyNavigation>();
 			if (component == null)
 			{
-				component = gameObject.AddComponent<UIKeyNavigation>();
+				component = base.gameObject.AddComponent<UIKeyNavigation>();
 				component.onDown = selectOnTab;
 			}
 			selectOnTab = null;
@@ -629,7 +629,7 @@ public class UIInput : MonoBehaviour
 		}
 		if (mCam == null)
 		{
-			mCam = UICamera.FindCameraForLayer(gameObject.layer);
+			mCam = UICamera.FindCameraForLayer(base.gameObject.layer);
 		}
 		if (!(mCam != null))
 		{
@@ -738,11 +738,11 @@ public class UIInput : MonoBehaviour
 			{
 				c = onValidate(stringBuilder.ToString(), stringBuilder.Length, c);
 			}
-			else if (validation != Validation.None)
+			else if (validation != 0)
 			{
 				c = Validate(stringBuilder.ToString(), stringBuilder.Length, c);
 			}
-			if (c != '\0')
+			if (c != 0)
 			{
 				stringBuilder.Append(c);
 			}
@@ -757,11 +757,11 @@ public class UIInput : MonoBehaviour
 			{
 				c2 = onValidate(stringBuilder.ToString(), stringBuilder.Length, c2);
 			}
-			else if (validation != Validation.None)
+			else if (validation != 0)
 			{
 				c2 = Validate(stringBuilder.ToString(), stringBuilder.Length, c2);
 			}
-			if (c2 != '\0')
+			if (c2 != 0)
 			{
 				stringBuilder.Append(c2);
 			}
@@ -1042,7 +1042,7 @@ public class UIInput : MonoBehaviour
 
 	protected char Validate(string text, int pos, char ch)
 	{
-		if (validation == Validation.None || !enabled)
+		if (validation == Validation.None || !base.enabled)
 		{
 			return ch;
 		}

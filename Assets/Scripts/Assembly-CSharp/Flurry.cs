@@ -553,8 +553,8 @@ public static class Flurry
 		string key = "socflurdaily" + eventName;
 		if (PlayerPrefs.HasKey(key))
 		{
-			int num = PlayerPrefs.GetInt(key);
-			if (dayOfYear == num)
+			int @int = PlayerPrefs.GetInt(key);
+			if (dayOfYear == @int)
 			{
 				return false;
 			}

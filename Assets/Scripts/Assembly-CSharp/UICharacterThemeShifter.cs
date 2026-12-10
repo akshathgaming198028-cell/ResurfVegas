@@ -181,7 +181,7 @@ public class UICharacterThemeShifter : MonoBehaviour
 
 	public void DisableCharacterCustomizator()
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 	}
 
 	private void ThemeButtonPressed(int index)

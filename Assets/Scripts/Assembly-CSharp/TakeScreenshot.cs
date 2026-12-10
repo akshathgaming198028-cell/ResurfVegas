@@ -100,15 +100,15 @@ public class TakeScreenshot : MonoBehaviour
 		int x = 0;
 		int y = 0;
 		int i = 0;
-		int n = scale * scale;
-		while (i < n)
+		int k = scale * scale;
+		while (i < k)
 		{
 			left = (float)x * w / (float)scale - w / 2f;
 			right = left + w / (float)scale;
 			bottom = (float)y * h / (float)scale - h / 2f;
 			top = bottom + h / (float)scale;
-			Matrix4x4 m = PerspectiveOffCenter(left, right, bottom, top, cam.nearClipPlane, cam.farClipPlane);
-			cam.projectionMatrix = m;
+			Matrix4x4 j = PerspectiveOffCenter(left, right, bottom, top, cam.nearClipPlane, cam.farClipPlane);
+			cam.projectionMatrix = j;
 			string screenshotFilename;
 			do
 			{

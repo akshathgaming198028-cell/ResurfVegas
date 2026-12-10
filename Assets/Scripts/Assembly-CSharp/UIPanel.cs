@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 [ExecuteInEditMode]
@@ -219,7 +220,7 @@ public class UIPanel : UIRect
 	{
 		get
 		{
-			return anchorCamera != null && mCam.orthographic;
+			return base.anchorCamera != null && mCam.orthographic;
 		}
 	}
 
@@ -227,10 +228,10 @@ public class UIPanel : UIRect
 	{
 		get
 		{
-			if (anchorCamera != null && mCam.orthographic)
+			if (base.anchorCamera != null && mCam.orthographic)
 			{
 				Vector2 windowSize = GetWindowSize();
-				float num = ((!(root != null)) ? 1f : root.pixelSizeAdjustment);
+				float num = ((!(base.root != null)) ? 1f : base.root.pixelSizeAdjustment);
 				float num2 = num / windowSize.y / mCam.orthographicSize;
 				bool flag = mHalfPixelOffset;
 				bool flag2 = mHalfPixelOffset;
@@ -395,7 +396,7 @@ public class UIPanel : UIRect
 		get
 		{
 			Vector2 viewSize = GetViewSize();
-			if (mClipping != UIDrawCall.Clipping.None)
+			if (mClipping != 0)
 			{
 				return new Vector4(mClipRange.x + mClipOffset.x, mClipRange.y + mClipOffset.y, viewSize.x, viewSize.y);
 			}
@@ -425,7 +426,7 @@ public class UIPanel : UIRect
 			if (mClipping == UIDrawCall.Clipping.None)
 			{
 				Vector3[] array = worldCorners;
-				Transform transform = cachedTransform;
+				Transform transform = base.cachedTransform;
 				for (int i = 0; i < 4; i++)
 				{
 					array[i] = transform.InverseTransformPoint(array[i]);
@@ -448,13 +449,13 @@ public class UIPanel : UIRect
 	{
 		get
 		{
-			if (mClipping != UIDrawCall.Clipping.None)
+			if (mClipping != 0)
 			{
 				float num = mClipOffset.x + mClipRange.x - 0.5f * mClipRange.z;
 				float num2 = mClipOffset.y + mClipRange.y - 0.5f * mClipRange.w;
 				float x = num + mClipRange.z;
 				float y = num2 + mClipRange.w;
-				Transform transform = cachedTransform;
+				Transform transform = base.cachedTransform;
 				mCorners[0] = transform.TransformPoint(num, num2, 0f);
 				mCorners[1] = transform.TransformPoint(num, y, 0f);
 				mCorners[2] = transform.TransformPoint(x, y, 0f);
@@ -462,9 +463,9 @@ public class UIPanel : UIRect
 			}
 			else
 			{
-				if (anchorCamera != null)
+				if (base.anchorCamera != null)
 				{
-					return mCam.GetWorldCorners(cameraRayDistance);
+					return mCam.GetWorldCorners(base.cameraRayDistance);
 				}
 				Vector2 viewSize = GetViewSize();
 				float num3 = -0.5f * viewSize.x;
@@ -475,9 +476,9 @@ public class UIPanel : UIRect
 				mCorners[1] = new Vector3(num3, y2);
 				mCorners[2] = new Vector3(x2, y2);
 				mCorners[3] = new Vector3(x2, num4);
-				if (anchorOffset && (mCam == null || mCam.transform.parent != cachedTransform))
+				if (anchorOffset && (mCam == null || mCam.transform.parent != base.cachedTransform))
 				{
-					Vector3 position = cachedTransform.position;
+					Vector3 position = base.cachedTransform.position;
 					for (int i = 0; i < 4; i++)
 					{
 						mCorners[i] += position;
@@ -488,6 +489,7 @@ public class UIPanel : UIRect
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event UIPanelEvent onConstrainedTargetToBounds;
 
 	public static int CompareFunc(UIPanel a, UIPanel b)
@@ -524,7 +526,7 @@ public class UIPanel : UIRect
 
 	public override Vector3[] GetSides(Transform relativeTo)
 	{
-		if (mClipping != UIDrawCall.Clipping.None)
+		if (mClipping != 0)
 		{
 			float num = mClipOffset.x + mClipRange.x - 0.5f * mClipRange.z;
 			float num2 = mClipOffset.y + mClipRange.y - 0.5f * mClipRange.w;
@@ -532,7 +534,7 @@ public class UIPanel : UIRect
 			float num4 = num2 + mClipRange.w;
 			float x = (num + num3) * 0.5f;
 			float y = (num2 + num4) * 0.5f;
-			Transform transform = cachedTransform;
+			Transform transform = base.cachedTransform;
 			UIRect.mSides[0] = transform.TransformPoint(num, y, 0f);
 			UIRect.mSides[1] = transform.TransformPoint(x, num4, 0f);
 			UIRect.mSides[2] = transform.TransformPoint(num3, y, 0f);
@@ -546,10 +548,10 @@ public class UIPanel : UIRect
 			}
 			return UIRect.mSides;
 		}
-		if (anchorCamera != null && anchorOffset)
+		if (base.anchorCamera != null && anchorOffset)
 		{
-			Vector3[] sides = mCam.GetSides(cameraRayDistance);
-			Vector3 position = cachedTransform.position;
+			Vector3[] sides = mCam.GetSides(base.cameraRayDistance);
+			Vector3 position = base.cachedTransform.position;
 			for (int j = 0; j < 4; j++)
 			{
 				sides[j] += position;
@@ -577,8 +579,8 @@ public class UIPanel : UIRect
 		if (mAlphaFrameID != frameID)
 		{
 			mAlphaFrameID = frameID;
-			UIRect uIRect = parent;
-			finalAlpha = ((!(parent != null)) ? mAlpha : (uIRect.CalculateFinalAlpha(frameID) * mAlpha));
+			UIRect uIRect = base.parent;
+			finalAlpha = ((!(base.parent != null)) ? mAlpha : (uIRect.CalculateFinalAlpha(frameID) * mAlpha));
 		}
 		return finalAlpha;
 	}
@@ -589,7 +591,7 @@ public class UIPanel : UIRect
 		int num2 = Mathf.FloorToInt(height + 0.5f);
 		num = num >> 1 << 1;
 		num2 = num2 >> 1 << 1;
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		Vector3 localPosition = transform.localPosition;
 		localPosition.x = Mathf.Floor(x + 0.5f);
 		localPosition.y = Mathf.Floor(y + 0.5f);
@@ -602,7 +604,7 @@ public class UIPanel : UIRect
 			num2 = 2;
 		}
 		baseClipRegion = new Vector4(localPosition.x, localPosition.y, num, num2);
-		if (isAnchored)
+		if (base.isAnchored)
 		{
 			transform = transform.parent;
 			if ((bool)leftAnchor.target)
@@ -762,8 +764,8 @@ public class UIPanel : UIRect
 
 	private void Awake()
 	{
-		mGo = gameObject;
-		mTrans = transform;
+		mGo = base.gameObject;
+		mTrans = base.transform;
 		mHalfPixelOffset = Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.XBOX360 || Application.platform == RuntimePlatform.WindowsWebPlayer || Application.platform == RuntimePlatform.WindowsEditor;
 		if (mHalfPixelOffset && SystemInfo.graphicsDeviceVersion.Contains("Direct3D"))
 		{
@@ -773,7 +775,7 @@ public class UIPanel : UIRect
 
 	private void FindParent()
 	{
-		Transform transform = cachedTransform.parent;
+		Transform transform = base.cachedTransform.parent;
 		mParentPanel = ((!(transform != null)) ? null : NGUITools.FindInParents<UIPanel>(transform.gameObject));
 	}
 
@@ -808,10 +810,10 @@ public class UIPanel : UIRect
 		FindParent();
 		if (GetComponent<Rigidbody>() == null && mParentPanel == null)
 		{
-			UICamera uICamera = ((!(anchorCamera != null)) ? null : mCam.GetComponent<UICamera>());
+			UICamera uICamera = ((!(base.anchorCamera != null)) ? null : mCam.GetComponent<UICamera>());
 			if (uICamera != null && (uICamera.eventType == UICamera.EventType.UI_3D || uICamera.eventType == UICamera.EventType.World_3D))
 			{
-				Rigidbody rigidbody = gameObject.AddComponent<Rigidbody>();
+				Rigidbody rigidbody = base.gameObject.AddComponent<Rigidbody>();
 				rigidbody.isKinematic = true;
 				rigidbody.useGravity = false;
 			}
@@ -852,7 +854,7 @@ public class UIPanel : UIRect
 		if (mMatrixFrame != frameCount)
 		{
 			mMatrixFrame = frameCount;
-			worldToLocal = cachedTransform.worldToLocalMatrix;
+			worldToLocal = base.cachedTransform.worldToLocalMatrix;
 			Vector2 vector = GetViewSize() * 0.5f;
 			float num = mClipOffset.x + mClipRange.x;
 			float num2 = mClipOffset.y + mClipRange.y;
@@ -869,7 +871,7 @@ public class UIPanel : UIRect
 		{
 			return;
 		}
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		Transform transform2 = transform.parent;
 		Vector2 viewSize = GetViewSize();
 		Vector2 vector = transform.localPosition;
@@ -1200,9 +1202,9 @@ public class UIPanel : UIRect
 
 	private void UpdateDrawCalls()
 	{
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		bool flag = usedForUI;
-		if (clipping != UIDrawCall.Clipping.None)
+		if (clipping != 0)
 		{
 			drawCallClipRange = finalClipRegion;
 			drawCallClipRange.z *= 0.5f;
@@ -1230,9 +1232,9 @@ public class UIPanel : UIRect
 		Vector3 position;
 		if (flag)
 		{
-			Transform transform2 = cachedTransform.parent;
-			position = cachedTransform.localPosition;
-			if (clipping != UIDrawCall.Clipping.None)
+			Transform transform2 = base.cachedTransform.parent;
+			position = base.cachedTransform.localPosition;
+			if (clipping != 0)
 			{
 				position.x = Mathf.RoundToInt(position.x);
 				position.y = Mathf.RoundToInt(position.y);
@@ -1265,7 +1267,7 @@ public class UIPanel : UIRect
 
 	private void UpdateLayers()
 	{
-		if (mLayer == cachedGameObject.layer)
+		if (mLayer == base.cachedGameObject.layer)
 		{
 			return;
 		}
@@ -1463,7 +1465,7 @@ public class UIPanel : UIRect
 		float num = 1f;
 		if (mClipping == UIDrawCall.Clipping.None)
 		{
-			UIRoot uIRoot = root;
+			UIRoot uIRoot = base.root;
 			if (uIRoot != null)
 			{
 				num = uIRoot.pixelSizeAdjustment;
@@ -1486,9 +1488,9 @@ public class UIPanel : UIRect
 				{
 					component.enabled = false;
 				}
-				if (onConstrainedTargetToBounds != null)
+				if (this.onConstrainedTargetToBounds != null)
 				{
-					onConstrainedTargetToBounds(vector);
+					this.onConstrainedTargetToBounds(vector);
 				}
 			}
 			else
@@ -1504,7 +1506,7 @@ public class UIPanel : UIRect
 
 	public bool ConstrainTargetToBounds(Transform target, bool immediate)
 	{
-		Bounds targetBounds = NGUIMath.CalculateRelativeWidgetBounds(cachedTransform, target);
+		Bounds targetBounds = NGUIMath.CalculateRelativeWidgetBounds(base.cachedTransform, target);
 		return ConstrainTargetToBounds(target, ref targetBounds, immediate);
 	}
 
@@ -1534,7 +1536,7 @@ public class UIPanel : UIRect
 
 	public Vector2 GetWindowSize()
 	{
-		UIRoot uIRoot = root;
+		UIRoot uIRoot = base.root;
 		Vector2 screenSize = NGUITools.screenSize;
 		if (uIRoot != null)
 		{
@@ -1545,7 +1547,7 @@ public class UIPanel : UIRect
 
 	public Vector2 GetViewSize()
 	{
-		if (mClipping != UIDrawCall.Clipping.None)
+		if (mClipping != 0)
 		{
 			return new Vector2(mClipRange.z, mClipRange.w);
 		}

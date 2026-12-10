@@ -46,10 +46,10 @@ public class TopRunResultsButton : MonoBehaviour
 		{
 			Statistics stats;
 			Statistics statistics = (stats = PlayerInfo.Instance.stats);
-			Stat stat2;
-			Stat stat = (stat2 = Stat.TopRunFriendsBeaten);
-			int num = stats[stat2];
-			statistics[stat] = num + 1;
+			Stat stat;
+			Stat stat2 = (stat = Stat.TopRunFriendsBeaten);
+			int num = stats[stat];
+			statistics[stat2] = num + 1;
 		}
 	}
 }

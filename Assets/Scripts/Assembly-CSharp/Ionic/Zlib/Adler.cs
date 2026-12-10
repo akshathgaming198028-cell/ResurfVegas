@@ -12,8 +12,8 @@ namespace Ionic.Zlib
 			{
 				return 1u;
 			}
-			uint num = adler & 0xFFFF;
-			uint num2 = (adler >> 16) & 0xFFFF;
+			uint num = adler & 0xFFFFu;
+			uint num2 = (adler >> 16) & 0xFFFFu;
 			while (len > 0)
 			{
 				int num3 = ((len >= NMAX) ? NMAX : len);

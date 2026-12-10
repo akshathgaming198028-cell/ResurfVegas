@@ -15,11 +15,11 @@ public class CelebrationBackgroundHelper : MonoBehaviour
 	{
 		get
 		{
-			return gameObject.activeSelf;
+			return base.gameObject.activeSelf;
 		}
 		set
 		{
-			gameObject.SetActive(value);
+			base.gameObject.SetActive(value);
 		}
 	}
 
@@ -45,7 +45,7 @@ public class CelebrationBackgroundHelper : MonoBehaviour
 
 	public void SetParticleAnimationSpeed(float speed)
 	{
-		ParticleSystem[] componentsInChildren = gameObject.GetComponentsInChildren<ParticleSystem>(false);
+		ParticleSystem[] componentsInChildren = base.gameObject.GetComponentsInChildren<ParticleSystem>(false);
 		foreach (ParticleSystem particleSystem in componentsInChildren)
 		{
 			particleSystem.playbackSpeed = speed;

@@ -11,7 +11,7 @@ public class RunnerAnimation : MonoBehaviour
 
 	private void Awake()
 	{
-		animationEventBroadcaster = gameObject.GetComponentInChildren<AnimationEventBroadcaster>();
+		animationEventBroadcaster = base.gameObject.GetComponentInChildren<AnimationEventBroadcaster>();
 		animationEventBroadcaster.SendSetAnimationSpeedEvent += SetAnimationSpeedEvent;
 	}
 

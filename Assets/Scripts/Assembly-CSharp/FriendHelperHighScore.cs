@@ -7,7 +7,7 @@ public class FriendHelperHighScore : MonoBehaviour
 
 	private Color _localPlayerColor = new Color(1f, 1f, 1f, 1f);
 
-	private Color _friendColor = new Color(11f / 255f, 43f / 255f, 83f / 255f, 1f);
+	private Color _friendColor = new Color(0.043137256f, 0.16862746f, 0.3254902f, 1f);
 
 	public UILabel friendRank;
 

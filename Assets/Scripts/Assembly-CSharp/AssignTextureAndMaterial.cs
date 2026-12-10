@@ -9,7 +9,7 @@ public class AssignTextureAndMaterial : MonoBehaviour
 
 	private void Awake()
 	{
-		CharacterMaterial.Request(_textureName, CharacterMaterial.CharacterMaterialShaderType.Default, false, DeviceInfo.PerformanceLevel.Low, (Material onSucess) =>
+		CharacterMaterial.Request(_textureName, CharacterMaterial.CharacterMaterialShaderType.Default, false, DeviceInfo.PerformanceLevel.Low, delegate(Material onSucess)
 		{
 			_material = onSucess;
 			Renderer[] componentsInChildren = GetComponentsInChildren<Renderer>();

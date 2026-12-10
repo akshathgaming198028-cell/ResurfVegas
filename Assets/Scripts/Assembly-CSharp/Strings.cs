@@ -34,7 +34,7 @@ public class Strings
 			LogWarning("Strings not loaded. Loading default language. Tried to get string: " + key);
 			Language = "english";
 		}
-		return (key != StringID.NULL) ? values[key.ToString()] : null;
+		return (key != 0) ? values[key.ToString()] : null;
 	}
 
 	public static string Get(string keyString)

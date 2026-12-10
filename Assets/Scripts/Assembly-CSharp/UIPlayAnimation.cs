@@ -93,17 +93,17 @@ public class UIPlayAnimation : MonoBehaviour
 	{
 		if (mStarted)
 		{
-			OnHover(UICamera.IsHighlighted(gameObject));
+			OnHover(UICamera.IsHighlighted(base.gameObject));
 		}
 		if (UICamera.currentTouch != null)
 		{
 			if (trigger == Trigger.OnPress || trigger == Trigger.OnPressTrue)
 			{
-				mActivated = UICamera.currentTouch.pressed == gameObject;
+				mActivated = UICamera.currentTouch.pressed == base.gameObject;
 			}
 			if (trigger == Trigger.OnHover || trigger == Trigger.OnHoverTrue)
 			{
-				mActivated = UICamera.currentTouch.current == gameObject;
+				mActivated = UICamera.currentTouch.current == base.gameObject;
 			}
 		}
 		UIToggle component = GetComponent<UIToggle>();
@@ -124,7 +124,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnHover(bool isOver)
 	{
-		if (enabled && (trigger == Trigger.OnHover || (trigger == Trigger.OnHoverTrue && isOver) || (trigger == Trigger.OnHoverFalse && !isOver)))
+		if (base.enabled && (trigger == Trigger.OnHover || (trigger == Trigger.OnHoverTrue && isOver) || (trigger == Trigger.OnHoverFalse && !isOver)))
 		{
 			Play(isOver, dualState);
 		}
@@ -132,7 +132,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnPress(bool isPressed)
 	{
-		if (enabled && (UICamera.currentTouchID >= -1 || UICamera.currentScheme == UICamera.ControlScheme.Controller) && (trigger == Trigger.OnPress || (trigger == Trigger.OnPressTrue && isPressed) || (trigger == Trigger.OnPressFalse && !isPressed)))
+		if (base.enabled && (UICamera.currentTouchID >= -1 || UICamera.currentScheme == UICamera.ControlScheme.Controller) && (trigger == Trigger.OnPress || (trigger == Trigger.OnPressTrue && isPressed) || (trigger == Trigger.OnPressFalse && !isPressed)))
 		{
 			Play(isPressed, dualState);
 		}
@@ -140,7 +140,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnClick()
 	{
-		if ((UICamera.currentTouchID >= -1 || UICamera.currentScheme == UICamera.ControlScheme.Controller) && enabled && trigger == Trigger.OnClick)
+		if ((UICamera.currentTouchID >= -1 || UICamera.currentScheme == UICamera.ControlScheme.Controller) && base.enabled && trigger == Trigger.OnClick)
 		{
 			Play(true, false);
 		}
@@ -148,7 +148,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnDoubleClick()
 	{
-		if ((UICamera.currentTouchID >= -1 || UICamera.currentScheme == UICamera.ControlScheme.Controller) && enabled && trigger == Trigger.OnDoubleClick)
+		if ((UICamera.currentTouchID >= -1 || UICamera.currentScheme == UICamera.ControlScheme.Controller) && base.enabled && trigger == Trigger.OnDoubleClick)
 		{
 			Play(true, false);
 		}
@@ -156,7 +156,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnSelect(bool isSelected)
 	{
-		if (enabled && (trigger == Trigger.OnSelect || (trigger == Trigger.OnSelectTrue && isSelected) || (trigger == Trigger.OnSelectFalse && !isSelected)))
+		if (base.enabled && (trigger == Trigger.OnSelect || (trigger == Trigger.OnSelectTrue && isSelected) || (trigger == Trigger.OnSelectFalse && !isSelected)))
 		{
 			Play(isSelected, dualState);
 		}
@@ -164,7 +164,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnToggle()
 	{
-		if (enabled && !(UIToggle.current == null) && (trigger == Trigger.OnActivate || (trigger == Trigger.OnActivateTrue && UIToggle.current.value) || (trigger == Trigger.OnActivateFalse && !UIToggle.current.value)))
+		if (base.enabled && !(UIToggle.current == null) && (trigger == Trigger.OnActivate || (trigger == Trigger.OnActivateTrue && UIToggle.current.value) || (trigger == Trigger.OnActivateFalse && !UIToggle.current.value)))
 		{
 			Play(UIToggle.current.value, dualState);
 		}
@@ -172,9 +172,9 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnDragOver()
 	{
-		if (enabled && dualState)
+		if (base.enabled && dualState)
 		{
-			if (UICamera.currentTouch.dragged == gameObject)
+			if (UICamera.currentTouch.dragged == base.gameObject)
 			{
 				Play(true, true);
 			}
@@ -187,7 +187,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnDragOut()
 	{
-		if (enabled && dualState && UICamera.hoveredObject != gameObject)
+		if (base.enabled && dualState && UICamera.hoveredObject != base.gameObject)
 		{
 			Play(false, true);
 		}
@@ -195,7 +195,7 @@ public class UIPlayAnimation : MonoBehaviour
 
 	private void OnDrop(GameObject go)
 	{
-		if (enabled && trigger == Trigger.OnPress && UICamera.currentTouch.dragged != gameObject)
+		if (base.enabled && trigger == Trigger.OnPress && UICamera.currentTouch.dragged != base.gameObject)
 		{
 			Play(false, true);
 		}
@@ -220,7 +220,7 @@ public class UIPlayAnimation : MonoBehaviour
 			}
 			mActivated = forward;
 		}
-		if (clearSelection && UICamera.selectedObject == gameObject)
+		if (clearSelection && UICamera.selectedObject == base.gameObject)
 		{
 			UICamera.selectedObject = null;
 		}

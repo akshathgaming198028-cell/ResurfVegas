@@ -40,13 +40,13 @@ public class FriendGhostHandler : MonoBehaviour
 
 	private int _numberOfCharactersInScore;
 
-	private Color localPlayerColor = new Color(1f, 219f / 255f, 0f, 1f);
+	private Color localPlayerColor = new Color(1f, 73f / 85f, 0f, 1f);
 
 	private Color friendColor = Color.white;
 
 	private Color topRunHighscoreTitleColor = Color.white;
 
-	private Color normalHighScoreTitleColor = new Color(1f, 219f / 255f, 0f, 1f);
+	private Color normalHighScoreTitleColor = new Color(1f, 73f / 85f, 0f, 1f);
 
 	private void Init()
 	{

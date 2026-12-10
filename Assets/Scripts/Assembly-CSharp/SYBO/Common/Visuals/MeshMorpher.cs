@@ -109,19 +109,7 @@ namespace SYBO.Common.Visuals
 			{
 				float num = Time.deltaTime * (float)(_morphTargets.Length - 1) / _loopDuration;
 				_animTime += num;
-				float morph;
-				if (_wrapMode == WrapMode.Once)
-				{
-					morph = Mathf.Clamp(_animTime, 0f, _morphTargets.Length - 1);
-				}
-				else if (_wrapMode == WrapMode.PingPong)
-				{
-					morph = Mathf.PingPong(_animTime, _morphTargets.Length - 1);
-				}
-				else
-				{
-					morph = ((_wrapMode != WrapMode.Once) ? Mathf.Repeat(_animTime, _morphTargets.Length - 1) : Mathf.Min(_animTime, _morphTargets.Length - 1));
-				}
+				float morph = ((_wrapMode == WrapMode.Once) ? Mathf.Clamp(_animTime, 0f, _morphTargets.Length - 1) : ((_wrapMode == WrapMode.PingPong) ? Mathf.PingPong(_animTime, _morphTargets.Length - 1) : ((_wrapMode != WrapMode.Once) ? Mathf.Repeat(_animTime, _morphTargets.Length - 1) : Mathf.Min(_animTime, _morphTargets.Length - 1))));
 				SetMorph(morph);
 			}
 		}

@@ -8,7 +8,7 @@ public class UISlideInItemHunt : UISlideIn
 	public void SetupSlideInOffer(string sum)
 	{
 		_textLabel.text = Strings.Get(StringID.WEEKLY_HUNT_SLIDEIN);
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		SlideIn();
 	}
 }

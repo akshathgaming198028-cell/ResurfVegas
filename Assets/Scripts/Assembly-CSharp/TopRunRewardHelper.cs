@@ -149,16 +149,16 @@ public static class TopRunRewardHelper
 		}
 		Statistics stats;
 		Statistics statistics = (stats = PlayerInfo.Instance.stats);
-		Stat stat3;
-		Stat stat2 = (stat3 = stat);
-		int num = stats[stat3];
-		statistics[stat2] = num + 1;
+		Stat stat2;
+		Stat stat3 = (stat2 = stat);
+		int num = stats[stat2];
+		statistics[stat3] = num + 1;
 		if (flag)
 		{
 			Statistics stats2;
 			Statistics statistics2 = (stats2 = PlayerInfo.Instance.stats);
-			Stat stat4 = (stat3 = Stat.TopRunRank5orBetter);
-			num = stats2[stat3];
+			Stat stat4 = (stat2 = Stat.TopRunRank5orBetter);
+			num = stats2[stat2];
 			statistics2[stat4] = num + 1;
 		}
 	}

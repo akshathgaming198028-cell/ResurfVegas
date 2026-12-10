@@ -121,7 +121,7 @@ public class FriendGhostHelper : MonoBehaviour
 		_pointsAlphaDefault = points.alpha;
 		_scoreTypeAlphaDefault = scoreType.alpha;
 		_pictureAlphaDefault = picture.alpha;
-		_cachedTransform = transform;
+		_cachedTransform = base.transform;
 		inited = true;
 		handler = _cachedTransform.GetComponent<FriendGhostHandler>();
 		defaultBackgroundWidth = background.width;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Utilities.Flags;
 using SYBO.Subway.Pickups.Pickers;
 using UnityEngine;
@@ -44,17 +45,18 @@ namespace SYBO.Subway.Pickups.Picker.Pickers
 			}
 		}
 
+		[method: MethodImpl(32)]
 		protected event Action<PickerRemoveRequestEvent> _OnRemoveRequest;
 
 		event Action<PickerRemoveRequestEvent> IPicker.OnRemoveRequest
 		{
 			add
 			{
-				_OnRemoveRequest = (Action<PickerRemoveRequestEvent>)Delegate.Combine(_OnRemoveRequest, value);
+				this._OnRemoveRequest = (Action<PickerRemoveRequestEvent>)Delegate.Combine(this._OnRemoveRequest, value);
 			}
 			remove
 			{
-				_OnRemoveRequest = (Action<PickerRemoveRequestEvent>)Delegate.Remove(_OnRemoveRequest, value);
+				this._OnRemoveRequest = (Action<PickerRemoveRequestEvent>)Delegate.Remove(this._OnRemoveRequest, value);
 			}
 		}
 
@@ -156,9 +158,9 @@ namespace SYBO.Subway.Pickups.Picker.Pickers
 
 		protected void _TriggerOnRequestRemoval(PickerRemoveRequestEvent requestRemovalEvent)
 		{
-			if (_OnRemoveRequest != null)
+			if (this._OnRemoveRequest != null)
 			{
-				_OnRemoveRequest(requestRemovalEvent);
+				this._OnRemoveRequest(requestRemovalEvent);
 			}
 		}
 	}

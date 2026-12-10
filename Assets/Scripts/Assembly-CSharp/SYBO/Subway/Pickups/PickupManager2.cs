@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Exceptions;
 using SYBO.Common.Utilities;
@@ -197,16 +198,22 @@ namespace SYBO.Subway.Pickups
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<PickupEventArgs> OnPickupSpawned;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<PickupEventArgs> OnPickupDespawned;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<PickupEventArgs> OnPickupCollected;
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointDelegate OnPickupSpawnPointRegistered;
 
+		[method: MethodImpl(32)]
 		public event OnPickupSpawnPointDelegate OnPickupSpawnPointDeregistered;
 
+		[method: MethodImpl(32)]
 		public event Action<PickerRemovedEvent> OnPickerRemoved;
 
 		public bool HasShortHistoryOfLastZPositionForPickupType(PickupType pickupType)
@@ -606,7 +613,7 @@ namespace SYBO.Subway.Pickups
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 			_ResetShortHistoryOfLastZPositionForBoth(ReasonToResetHistory.SESSION_STARTED);
 			_pickupSpawnPointList = new List<PickupSpawnPoint2>();
 			_pickerCollection = new PickerCollection(this);
@@ -656,9 +663,9 @@ namespace SYBO.Subway.Pickups
 		private void _PickerCollection_OnPickerRemoveRequest(PickerRemoveRequestEvent pickerRemoveRequestEvent)
 		{
 			_pickerCollection.Remove(pickerRemoveRequestEvent.IPicker);
-			if (OnPickerRemoved != null)
+			if (this.OnPickerRemoved != null)
 			{
-				OnPickerRemoved(new PickerRemovedEvent(pickerRemoveRequestEvent.IPicker));
+				this.OnPickerRemoved(new PickerRemovedEvent(pickerRemoveRequestEvent.IPicker));
 			}
 		}
 
@@ -684,25 +691,25 @@ namespace SYBO.Subway.Pickups
 					AddShortHistoryOfLastZPositionForPickerType(pickerData.PickerType, pickupSpawnPoint.transform.position.z);
 				}
 			}
-			if (OnPickupSpawned != null)
+			if (this.OnPickupSpawned != null)
 			{
-				OnPickupSpawned(this, new PickupEventArgs(pickupSpawnPoint, pickupSpawnPoint.PickupData, pickupSpawnPoint.SpawnPointMode));
+				this.OnPickupSpawned(this, new PickupEventArgs(pickupSpawnPoint, pickupSpawnPoint.PickupData, pickupSpawnPoint.SpawnPointMode));
 			}
 		}
 
 		private void _PickupSpawnPoint_OnPickupCollected(PickupSpawnPoint2 pickupSpawnPoint)
 		{
-			if (OnPickupCollected != null)
+			if (this.OnPickupCollected != null)
 			{
-				OnPickupCollected(this, new PickupEventArgs(pickupSpawnPoint, pickupSpawnPoint.PickupData, pickupSpawnPoint.SpawnPointMode));
+				this.OnPickupCollected(this, new PickupEventArgs(pickupSpawnPoint, pickupSpawnPoint.PickupData, pickupSpawnPoint.SpawnPointMode));
 			}
 		}
 
 		private void _PickupSpawnPoint_OnPickupDespawned(PickupSpawnPoint2 pickupSpawnPoint)
 		{
-			if (OnPickupDespawned != null)
+			if (this.OnPickupDespawned != null)
 			{
-				OnPickupDespawned(this, new PickupEventArgs(pickupSpawnPoint, pickupSpawnPoint.PickupData, pickupSpawnPoint.SpawnPointMode));
+				this.OnPickupDespawned(this, new PickupEventArgs(pickupSpawnPoint, pickupSpawnPoint.PickupData, pickupSpawnPoint.SpawnPointMode));
 			}
 		}
 
@@ -711,9 +718,9 @@ namespace SYBO.Subway.Pickups
 			if (pickupSpawnPoint.SpawnPointMode == SpawnPointMode.WillForcePickupType)
 			{
 			}
-			if (OnPickupSpawnPointRegistered != null)
+			if (this.OnPickupSpawnPointRegistered != null)
 			{
-				OnPickupSpawnPointRegistered(pickupSpawnPoint);
+				this.OnPickupSpawnPointRegistered(pickupSpawnPoint);
 			}
 		}
 
@@ -727,9 +734,9 @@ namespace SYBO.Subway.Pickups
 			pickupSpawnPoint.OnPickupDespawned -= _PickupSpawnPoint_OnPickupDespawned;
 			pickupSpawnPoint.OnRegistered -= _PickupSpawnPoint_OnRegistered;
 			pickupSpawnPoint.OnDeregistered -= _PickupSpawnPoint_OnDeregistered;
-			if (OnPickupSpawnPointDeregistered != null)
+			if (this.OnPickupSpawnPointDeregistered != null)
 			{
-				OnPickupSpawnPointDeregistered(pickupSpawnPoint);
+				this.OnPickupSpawnPointDeregistered(pickupSpawnPoint);
 			}
 		}
 	}

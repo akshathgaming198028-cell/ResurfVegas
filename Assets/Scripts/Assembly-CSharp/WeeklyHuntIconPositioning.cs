@@ -61,7 +61,7 @@ public class WeeklyHuntIconPositioning : MonoBehaviour
 		SetPosition();
 		if (RUN_ONCE)
 		{
-			enabled = false;
+			base.enabled = false;
 		}
 	}
 
@@ -129,6 +129,6 @@ public class WeeklyHuntIconPositioning : MonoBehaviour
 			localPosition = INGAME_COUNTER_BACKGROUND_POSITION;
 			break;
 		}
-		transform.localPosition = localPosition;
+		base.transform.localPosition = localPosition;
 	}
 }

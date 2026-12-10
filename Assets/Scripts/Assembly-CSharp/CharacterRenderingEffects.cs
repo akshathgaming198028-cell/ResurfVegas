@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Subway;
 using SYBO.Subway.Cameras;
 using SYBO.Subway.Characters;
@@ -101,6 +102,7 @@ internal class CharacterRenderingEffects : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnDoubleJumpDelegate OnDoubleJump;
 
 	private void Awake()
@@ -231,7 +233,7 @@ internal class CharacterRenderingEffects : MonoBehaviour
 		{
 			leftJumpThruster.enabled = true;
 			rightJumpThruster.enabled = true;
-			StartCoroutine(pTween.To(thrusterPlayTime, (float t) =>
+			StartCoroutine(pTween.To(thrusterPlayTime, delegate(float t)
 			{
 				leftJumpThrusterState.normalizedTime = t;
 				rightJumpThrusterState.normalizedTime = t;
@@ -242,9 +244,9 @@ internal class CharacterRenderingEffects : MonoBehaviour
 				}
 			}));
 		}
-		else if (OnDoubleJump != null)
+		else if (this.OnDoubleJump != null)
 		{
-			OnDoubleJump();
+			this.OnDoubleJump();
 		}
 	}
 
@@ -266,7 +268,7 @@ internal class CharacterRenderingEffects : MonoBehaviour
 		}
 		jetpackParticleCloudL.enabled = active;
 		jetpackParticleCloudR.enabled = active;
-		StartCoroutine(pTween.To(0.15f, (float t) =>
+		StartCoroutine(pTween.To(0.15f, delegate(float t)
 		{
 			if (t < 1f)
 			{
@@ -295,7 +297,7 @@ internal class CharacterRenderingEffects : MonoBehaviour
 			return;
 		}
 		pogostickParticleCloud.enabled = active;
-		StartCoroutine(pTween.To(0.15f, (float t) =>
+		StartCoroutine(pTween.To(0.15f, delegate(float t)
 		{
 			if (t < 1f)
 			{

@@ -45,9 +45,9 @@ public class CharacterScreenController : MonoBehaviour
 	{
 		_characterFadeFactor = characterFadeFactor;
 		_shadowFadeFactor = shadowFadeFactor;
-		_avatarEyeAnimation = gameObject.GetComponentInChildren<AvatarEyeAnimation>();
+		_avatarEyeAnimation = base.gameObject.GetComponentInChildren<AvatarEyeAnimation>();
 		_idleClip = idleClip;
-		_animation = gameObject.GetComponentInChildren<Animation>();
+		_animation = base.gameObject.GetComponentInChildren<Animation>();
 		_animation.AddClip(_idleClip, _idleClip.name);
 		_idleState = _animation[_idleClip.name];
 		_idleState.enabled = true;
@@ -56,7 +56,7 @@ public class CharacterScreenController : MonoBehaviour
 		_idleState.layer = 0;
 		_idleState.blendMode = AnimationBlendMode.Blend;
 		_idleState.wrapMode = WrapMode.Loop;
-		_renderers = gameObject.GetComponentsInChildren<Renderer>();
+		_renderers = base.gameObject.GetComponentsInChildren<Renderer>();
 		for (int i = 0; i < _renderers.Length; i++)
 		{
 			Renderer renderer = _renderers[i];

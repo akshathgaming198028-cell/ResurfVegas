@@ -14,13 +14,13 @@ public class HoverboardModelFactory : SingletonMonobehavior<HoverboardModelFacto
 	public HoverboardBundle RequestHoverboardInstance(string name)
 	{
 		string text = "Prefabs/HoverboardAssets/" + name;
-		Object obj = Resources.Load(text);
-		if (obj == null)
+		Object @object = Resources.Load(text);
+		if (@object == null)
 		{
 			SDebug.LogErrorFormat("Failed to load board bundle from: {0} for name:{1}", text, name);
 			return null;
 		}
-		GameObject gameObject = Object.Instantiate(obj) as GameObject;
+		GameObject gameObject = Object.Instantiate(@object) as GameObject;
 		return gameObject.GetComponent<HoverboardBundle>();
 	}
 

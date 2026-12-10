@@ -18,7 +18,7 @@ namespace SYBO.Common.Visuals
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.DynamicManagers);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.DynamicManagers);
 		}
 
 		public void AddMesh(Mesh originalMesh, ModelInfo combinedMeshInfo)

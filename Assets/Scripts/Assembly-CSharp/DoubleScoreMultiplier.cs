@@ -9,18 +9,18 @@ public class DoubleScoreMultiplier : CharacterModifier
 	public override IEnumerator Begin()
 	{
 		GameStats.Instance.pickedUpPowerups++;
-		Paused = false;
+		base.Paused = false;
 		stop = StopSignal.DONT_STOP;
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleMultiplier);
-		float duration = Powerup.timeLeft;
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleMultiplier);
+		float duration = base.Powerup.timeLeft;
 		PlayerInfo.Instance.doubleScore = true;
-		while (Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
 		{
-			ratio = Powerup.timeLeft / duration;
+			ratio = base.Powerup.timeLeft / duration;
 			yield return null;
 		}
 		PlayerInfo.Instance.doubleScore = false;
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}

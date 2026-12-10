@@ -37,13 +37,13 @@ public class GameOverOfflineHelper : MonoBehaviour
 	private IEnumerator AnimateAlpha(UISprite sprite1, UISprite sprite2, float duration, float toAlpha)
 	{
 		float fromAlpha = sprite1.alpha;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			sprite1.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
-			sprite2.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			sprite1.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
+			sprite2.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
 			yield return null;
 		}
 		sprite1.alpha = toAlpha;

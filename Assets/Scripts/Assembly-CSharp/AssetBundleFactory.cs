@@ -29,10 +29,10 @@ public class AssetBundleFactory<T> where T : UnityEngine.Object
 		}
 		Dictionary<string, int> requests;
 		Dictionary<string, int> dictionary = (requests = _requests);
-		string key2;
-		string key = (key2 = name);
-		int num = requests[key2];
-		dictionary[key] = num + 1;
+		string key;
+		string key2 = (key = name);
+		int num = requests[key];
+		dictionary[key2] = num + 1;
 		AssetBundle assetBundle = AssetBundleManager.Instance.GetAssetBundle(name);
 		if (assetBundle == null)
 		{
@@ -55,10 +55,10 @@ public class AssetBundleFactory<T> where T : UnityEngine.Object
 		_disposableReferences[name].Add(disposable);
 		Dictionary<string, int> requests;
 		Dictionary<string, int> dictionary = (requests = _requests);
-		string key2;
-		string key = (key2 = name);
-		int num = requests[key2];
-		dictionary[key] = num - 1;
+		string key;
+		string key2 = (key = name);
+		int num = requests[key];
+		dictionary[key2] = num - 1;
 		if (onSucces != null)
 		{
 			onSucces(disposable.ReferencedObject);

@@ -141,16 +141,7 @@ public class UIAtlas : MonoBehaviour
 	{
 		get
 		{
-			Texture result;
-			if (mReplacement != null)
-			{
-				result = mReplacement.texture;
-			}
-			else
-			{
-				result = ((!(material != null)) ? null : material.mainTexture);
-			}
-			return result;
+			return (mReplacement != null) ? mReplacement.texture : ((!(material != null)) ? null : material.mainTexture);
 		}
 	}
 

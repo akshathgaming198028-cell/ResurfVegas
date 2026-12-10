@@ -42,7 +42,7 @@ public class TopRunOnlineScreen : UIScreen
 
 		public void setNewDataList(List<TopRunCell> topRunListT)
 		{
-			dataList = topRunListT;
+			base.dataList = topRunListT;
 			NotifyDataSetChanged();
 		}
 
@@ -107,7 +107,7 @@ public class TopRunOnlineScreen : UIScreen
 					TopRunPlayerCell topRunPlayerCellScript = (topRunCellReferences.topRunPlayerCellScript = container2.model.GetComponent<TopRunPlayerCell>());
 					topRunCell.topRunPlayerCellScript = topRunPlayerCellScript;
 					container2.tag = topRunCellReferences;
-					container2.onRecycleContainer = () =>
+					container2.onRecycleContainer = delegate
 					{
 						if (topRunCell.OnUpdateCell != null)
 						{
@@ -233,7 +233,7 @@ public class TopRunOnlineScreen : UIScreen
 
 	private void TournamentChanged(object sender, EventArgs eventArg)
 	{
-		if (gameObject.activeSelf && gameObject.activeInHierarchy && !TopRunRoot.manager.isRefreshing)
+		if (base.gameObject.activeSelf && base.gameObject.activeInHierarchy && !TopRunRoot.manager.isRefreshing)
 		{
 			_isLoading = false;
 			TopRunRewardHelper.RefreshPendingResults();

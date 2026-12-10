@@ -18,7 +18,7 @@ public class ResumeButtonHelper : MonoBehaviour
 	{
 		get
 		{
-			return _cachedOverlayHelper ?? (_cachedOverlayHelper = gameObject.GetComponent<UIButtonOverlayOff>());
+			return _cachedOverlayHelper ?? (_cachedOverlayHelper = base.gameObject.GetComponent<UIButtonOverlayOff>());
 		}
 	}
 

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using MiniJSON;
 using UnityEngine;
 
@@ -20,14 +21,19 @@ namespace Kiloo.Plugins.Vungle.Internal
 
 		private const string CALLBACK_RECEIVER_NAME = "VungleIOSReceiver";
 
+		[method: MethodImpl(32)]
 		public event VungleAdStartEvent onAdStart;
 
+		[method: MethodImpl(32)]
 		public event VungleCachedAdAvailableEvent onCachedAdAvailable;
 
+		[method: MethodImpl(32)]
 		public event VungleVideoViewFinishedEvent onVideoViewFinished;
 
+		[method: MethodImpl(32)]
 		public event VungleAdUnavailableEvent onAdUnavailable;
 
+		[method: MethodImpl(32)]
 		public event VungleWillCloseProductSheet onWillCloseProductSheet;
 
 		private static void _vungleplugin_initialize(string appId)
@@ -97,25 +103,25 @@ namespace Kiloo.Plugins.Vungle.Internal
 
 		private void _callback_onVideoViewFinished(string result)
 		{
-			if (onVideoViewFinished != null)
+			if (this.onVideoViewFinished != null)
 			{
-				onVideoViewFinished(result);
+				this.onVideoViewFinished(result);
 			}
 		}
 
 		private void _callback_onAdStart()
 		{
-			if (onAdStart != null)
+			if (this.onAdStart != null)
 			{
-				onAdStart();
+				this.onAdStart();
 			}
 		}
 
 		private void _callback_onCachedAdAvailable()
 		{
-			if (onCachedAdAvailable != null)
+			if (this.onCachedAdAvailable != null)
 			{
-				onCachedAdAvailable();
+				this.onCachedAdAvailable();
 			}
 		}
 

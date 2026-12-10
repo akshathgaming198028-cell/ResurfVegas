@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 using SYBO.Subway.Info;
 
@@ -53,8 +54,10 @@ public class LimitedCharacterPopupManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnLimitedCharacterStartedHandler;
 
+	[method: MethodImpl(32)]
 	public static event Action OnLimitedCharacterExpiredHandler;
 
 	private LimitedCharacterPopupManager()
@@ -122,13 +125,13 @@ public class LimitedCharacterPopupManager
 		if (now.CompareTo(dateTime) < 0)
 		{
 			float timeLeft = (float)(dateTime - now).TotalSeconds;
-			_startTimerCoroutine = Timer(timeLeft, OnLimitedCharacterStartedHandler);
+			_startTimerCoroutine = Timer(timeLeft, LimitedCharacterPopupManager.OnLimitedCharacterStartedHandler);
 			CoroutineUtil.StartCoroutine(_startTimerCoroutine);
 		}
 		if (now.CompareTo(dateTime2) < 0)
 		{
 			float timeLeft2 = (float)(dateTime2 - now).TotalSeconds;
-			_endTimerCoroutine = Timer(timeLeft2, OnLimitedCharacterExpiredHandler);
+			_endTimerCoroutine = Timer(timeLeft2, LimitedCharacterPopupManager.OnLimitedCharacterExpiredHandler);
 			CoroutineUtil.StartCoroutine(_endTimerCoroutine);
 		}
 	}

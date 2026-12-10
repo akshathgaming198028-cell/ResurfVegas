@@ -11,7 +11,7 @@ public class KeyframeBehaviour : MonoBehaviour
 
 	public void Initialize()
 	{
-		TargetAnimation = gameObject.GetComponentInChildren<Animation>();
+		TargetAnimation = base.gameObject.GetComponentInChildren<Animation>();
 		TargetAnimation.gameObject.GetComponent<AnimationEventBroadcaster>().SendDoKeyframeAnimation += DoKeyframeAnimation;
 		int num = 0;
 		foreach (KeyFrameAction action in Actions)

@@ -188,7 +188,7 @@ namespace Kiloo.Common.Utility
 			{
 				byte b = (byte)(bytes[i] >> 4);
 				array[i * 2] = (char)((b <= 9) ? (b + 48) : (b + num));
-				b = (byte)(bytes[i] & 0xF);
+				b = (byte)(bytes[i] & 0xFu);
 				array[i * 2 + 1] = (char)((b <= 9) ? (b + 48) : (b + num));
 			}
 			return new string(array);

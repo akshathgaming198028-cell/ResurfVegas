@@ -58,7 +58,7 @@ public class UIPlayTween : MonoBehaviour
 		mStarted = true;
 		if (tweenTarget == null)
 		{
-			tweenTarget = gameObject;
+			tweenTarget = base.gameObject;
 		}
 	}
 
@@ -66,17 +66,17 @@ public class UIPlayTween : MonoBehaviour
 	{
 		if (mStarted)
 		{
-			OnHover(UICamera.IsHighlighted(gameObject));
+			OnHover(UICamera.IsHighlighted(base.gameObject));
 		}
 		if (UICamera.currentTouch != null)
 		{
 			if (trigger == Trigger.OnPress || trigger == Trigger.OnPressTrue)
 			{
-				mActivated = UICamera.currentTouch.pressed == gameObject;
+				mActivated = UICamera.currentTouch.pressed == base.gameObject;
 			}
 			if (trigger == Trigger.OnHover || trigger == Trigger.OnHoverTrue)
 			{
-				mActivated = UICamera.currentTouch.current == gameObject;
+				mActivated = UICamera.currentTouch.current == base.gameObject;
 			}
 		}
 		UIToggle component = GetComponent<UIToggle>();
@@ -105,7 +105,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnHover(bool isOver)
 	{
-		if (enabled && (trigger == Trigger.OnHover || (trigger == Trigger.OnHoverTrue && isOver) || (trigger == Trigger.OnHoverFalse && !isOver)))
+		if (base.enabled && (trigger == Trigger.OnHover || (trigger == Trigger.OnHoverTrue && isOver) || (trigger == Trigger.OnHoverFalse && !isOver)))
 		{
 			mActivated = isOver && trigger == Trigger.OnHover;
 			Play(isOver);
@@ -114,7 +114,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnDragOut()
 	{
-		if (enabled && mActivated)
+		if (base.enabled && mActivated)
 		{
 			mActivated = false;
 			Play(false);
@@ -123,7 +123,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnPress(bool isPressed)
 	{
-		if (enabled && (trigger == Trigger.OnPress || (trigger == Trigger.OnPressTrue && isPressed) || (trigger == Trigger.OnPressFalse && !isPressed)))
+		if (base.enabled && (trigger == Trigger.OnPress || (trigger == Trigger.OnPressTrue && isPressed) || (trigger == Trigger.OnPressFalse && !isPressed)))
 		{
 			mActivated = isPressed && trigger == Trigger.OnPress;
 			Play(isPressed);
@@ -132,7 +132,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnClick()
 	{
-		if (enabled && trigger == Trigger.OnClick)
+		if (base.enabled && trigger == Trigger.OnClick)
 		{
 			Play(true);
 		}
@@ -140,7 +140,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnDoubleClick()
 	{
-		if (enabled && trigger == Trigger.OnDoubleClick)
+		if (base.enabled && trigger == Trigger.OnDoubleClick)
 		{
 			Play(true);
 		}
@@ -148,7 +148,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnSelect(bool isSelected)
 	{
-		if (enabled && (trigger == Trigger.OnSelect || (trigger == Trigger.OnSelectTrue && isSelected) || (trigger == Trigger.OnSelectFalse && !isSelected)))
+		if (base.enabled && (trigger == Trigger.OnSelect || (trigger == Trigger.OnSelectTrue && isSelected) || (trigger == Trigger.OnSelectFalse && !isSelected)))
 		{
 			mActivated = isSelected && trigger == Trigger.OnSelect;
 			Play(isSelected);
@@ -157,7 +157,7 @@ public class UIPlayTween : MonoBehaviour
 
 	private void OnToggle()
 	{
-		if (enabled && !(UIToggle.current == null) && (trigger == Trigger.OnActivate || (trigger == Trigger.OnActivateTrue && UIToggle.current.value) || (trigger == Trigger.OnActivateFalse && !UIToggle.current.value)))
+		if (base.enabled && !(UIToggle.current == null) && (trigger == Trigger.OnActivate || (trigger == Trigger.OnActivateTrue && UIToggle.current.value) || (trigger == Trigger.OnActivateFalse && !UIToggle.current.value)))
 		{
 			Play(UIToggle.current.value);
 		}
@@ -213,7 +213,7 @@ public class UIPlayTween : MonoBehaviour
 		mTweens = ((!includeChildren) ? gameObject.GetComponents<UITweener>() : gameObject.GetComponentsInChildren<UITweener>());
 		if (mTweens.Length == 0)
 		{
-			if (disableWhenFinished != DisableCondition.DoNotDisable)
+			if (disableWhenFinished != 0)
 			{
 				NGUITools.SetActive(tweenTarget, false);
 			}

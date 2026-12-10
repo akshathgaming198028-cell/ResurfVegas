@@ -18,7 +18,7 @@ public class UISlideInCharacterEventRewardHelper : UISlideIn
 
 	public void SetupCharacterEventReward(string payload)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		SetLabel(payload);
 		AdjustSlideInNotificationWidth();
 		SlideIn();

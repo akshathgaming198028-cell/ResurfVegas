@@ -108,13 +108,13 @@ public static class GroupInfo
 			{
 				List<string> list2 = new List<string>();
 				List<ProviderSettings> list3 = new List<ProviderSettings>();
-				Group? obj = null;
+				Group? group = null;
 				string text2 = text.Trim();
 				foreach (Group defaultGroup in _defaultGroups)
 				{
 					if (defaultGroup.id == text2)
 					{
-						obj = defaultGroup;
+						group = defaultGroup;
 						break;
 					}
 				}
@@ -130,9 +130,9 @@ public static class GroupInfo
 						list4.Add(item);
 					}
 				}
-				else if (obj.HasValue)
+				else if (group.HasValue)
 				{
-					list4.AddRange(obj.Value.countryCodes);
+					list4.AddRange(group.Value.countryCodes);
 				}
 				foreach (string item5 in list4)
 				{
@@ -145,9 +145,9 @@ public static class GroupInfo
 					string key3 = string.Format("{0}_{1}_{2}_{3}", "interstitial_groups", text2, allValidProviderID, "weight");
 					int defaultValue = int.MaxValue;
 					int defaultValue2 = 0;
-					if (obj.HasValue)
+					if (group.HasValue)
 					{
-						foreach (ProviderSettings providerSetting in obj.Value.providerSettings)
+						foreach (ProviderSettings providerSetting in group.Value.providerSettings)
 						{
 							if (providerSetting.id == allValidProviderID)
 							{
@@ -162,12 +162,11 @@ public static class GroupInfo
 					ProviderSettings item3 = new ProviderSettings(allValidProviderID, defaultValue, defaultValue2);
 					list3.Add(item3);
 				}
-				Group item4 = new Group
-				{
-					id = text2,
-					countryCodes = list2,
-					providerSettings = list3
-				};
+				Group group2 = default(Group);
+				group2.id = text2;
+				group2.countryCodes = list2;
+				group2.providerSettings = list3;
+				Group item4 = group2;
 				list.Add(item4);
 			}
 		}

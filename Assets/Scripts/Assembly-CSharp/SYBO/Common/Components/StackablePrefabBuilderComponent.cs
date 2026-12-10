@@ -12,10 +12,10 @@ namespace SYBO.Common.Components
 
 		protected void Start()
 		{
-			float y = Mathf.Floor(transform.parent.position.y / 90f) * 90f;
+			float y = Mathf.Floor(base.transform.parent.position.y / 90f) * 90f;
 			if (_stackablePrefabData.Prefabs.Count > 0)
 			{
-				Vector3 position = transform.position;
+				Vector3 position = base.transform.position;
 				Vector3 endWorldPosition = default(Vector3);
 				StackableBuildDirection stackableBuildDirection = _stackablePrefabData.StackableBuildDirection;
 				if (stackableBuildDirection == StackableBuildDirection.YDownToFloor)
@@ -27,7 +27,7 @@ namespace SYBO.Common.Components
 					SwitchDefaultException.Throw(_stackablePrefabData.StackableBuildDirection.ToString());
 				}
 				StackablePrefabBuilder stackablePrefabBuilder = new StackablePrefabBuilder(_stackablePrefabData);
-				stackablePrefabBuilder.BuildAndAttach(gameObject, position, endWorldPosition);
+				stackablePrefabBuilder.BuildAndAttach(base.gameObject, position, endWorldPosition);
 			}
 		}
 	}

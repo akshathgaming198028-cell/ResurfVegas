@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace SYBO.Common
@@ -24,8 +25,10 @@ namespace SYBO.Common
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event Action<Collider> TriggerEnter;
 
+		[method: MethodImpl(32)]
 		public event Action<Collider> TriggerExit;
 
 		private void Awake()
@@ -45,18 +48,18 @@ namespace SYBO.Common
 		private void OnTriggerEnter(Collider other)
 		{
 			CollisionsEnterThisFrame.Add(other);
-			if (TriggerEnter != null)
+			if (this.TriggerEnter != null)
 			{
-				TriggerEnter(other);
+				this.TriggerEnter(other);
 			}
 		}
 
 		private void OnTriggerExit(Collider other)
 		{
 			CollisionsExitThisFrame.Add(other);
-			if (TriggerExit != null)
+			if (this.TriggerExit != null)
 			{
-				TriggerExit(other);
+				this.TriggerExit(other);
 			}
 		}
 

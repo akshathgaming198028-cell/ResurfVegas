@@ -1,5 +1,6 @@
 #define ENABLE_ERROR_LOGS
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Monetization.Flurry.Internal;
 using UnityEngine;
 
@@ -11,16 +12,22 @@ namespace Kiloo.Monetization.Flurry
 
 		private static bool _initialized;
 
+		[method: MethodImpl(32)]
 		public static event FlurryAdsCallback onTakeoverWillDisplay;
 
+		[method: MethodImpl(32)]
 		public static event FlurryAdsCallback onTakeoverWillClose;
 
+		[method: MethodImpl(32)]
 		public static event FlurryAdsCallback onVideoDidFinish;
 
+		[method: MethodImpl(32)]
 		public static event FlurryAdsCallback onVideoDidNotFinish;
 
+		[method: MethodImpl(32)]
 		public static event FlurryAdsCallback onVideoAvailable;
 
+		[method: MethodImpl(32)]
 		public static event FlurryAdsCallback onVideoUnavailable;
 
 		private static bool IsInitialized()
@@ -69,12 +76,12 @@ namespace Kiloo.Monetization.Flurry
 				LogError("An error occured when creating Flurry bridge.");
 				return;
 			}
-			_platformBridge.onAdOpenedEvent += onTakeoverWillDisplay;
-			_platformBridge.onAdClosedEvent += onTakeoverWillClose;
-			_platformBridge.onVideoCompletedEvent += onVideoDidFinish;
-			_platformBridge.onRenderFailedEvent += onVideoDidNotFinish;
-			_platformBridge.onSpaceDidReceiveAdEvent += onVideoAvailable;
-			_platformBridge.onSpaceDidFailToReceiveAdEvent += onVideoUnavailable;
+			_platformBridge.onAdOpenedEvent += FlurryVideoAds.onTakeoverWillDisplay;
+			_platformBridge.onAdClosedEvent += FlurryVideoAds.onTakeoverWillClose;
+			_platformBridge.onVideoCompletedEvent += FlurryVideoAds.onVideoDidFinish;
+			_platformBridge.onRenderFailedEvent += FlurryVideoAds.onVideoDidNotFinish;
+			_platformBridge.onSpaceDidReceiveAdEvent += FlurryVideoAds.onVideoAvailable;
+			_platformBridge.onSpaceDidFailToReceiveAdEvent += FlurryVideoAds.onVideoUnavailable;
 			_platformBridge.Initialize(adSpace);
 			if (Globals.DEBUG_USE_TEST_AD_CONSTANTS)
 			{

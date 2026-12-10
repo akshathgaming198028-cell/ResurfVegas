@@ -11,7 +11,7 @@ public class ScrollUV : MonoBehaviour
 
 	private void Awake()
 	{
-		_renderer = gameObject.GetComponent<MeshRenderer>();
+		_renderer = base.gameObject.GetComponent<MeshRenderer>();
 		_material = new Material(_renderer.material);
 		_renderer.material = _material;
 	}

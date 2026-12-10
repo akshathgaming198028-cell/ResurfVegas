@@ -10,7 +10,7 @@ public class UICameraScreenClipping : MonoBehaviour
 
 	private void Awake()
 	{
-		_cam = gameObject.GetComponent<Camera>();
+		_cam = base.gameObject.GetComponent<Camera>();
 	}
 
 	private void Start()
@@ -34,7 +34,7 @@ public class UICameraScreenClipping : MonoBehaviour
 		}
 		if (_cam == null)
 		{
-			_cam = gameObject.GetComponent<Camera>();
+			_cam = base.gameObject.GetComponent<Camera>();
 		}
 		Rect rect = _cam.rect;
 		if (!UIScreen.IsScreenHeightOutOfProportion())

@@ -38,7 +38,7 @@ public class FacebookRewardsButton : MonoBehaviour
 	{
 		if (FacebookRewardsInfo.HasReceivedAllAvailableRewards())
 		{
-			Object.Destroy(gameObject);
+			Object.Destroy(base.gameObject);
 			return;
 		}
 		InitializeButton();

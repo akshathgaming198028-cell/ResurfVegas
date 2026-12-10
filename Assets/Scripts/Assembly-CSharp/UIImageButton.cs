@@ -19,12 +19,12 @@ public class UIImageButton : MonoBehaviour
 	{
 		get
 		{
-			Collider component = gameObject.GetComponent<Collider>();
+			Collider component = base.gameObject.GetComponent<Collider>();
 			return (bool)component && component.enabled;
 		}
 		set
 		{
-			Collider component = gameObject.GetComponent<Collider>();
+			Collider component = base.gameObject.GetComponent<Collider>();
 			if ((bool)component && component.enabled != value)
 			{
 				component.enabled = value;
@@ -71,7 +71,7 @@ public class UIImageButton : MonoBehaviour
 		{
 			if (isEnabled)
 			{
-				SetSprite((!UICamera.IsHighlighted(gameObject)) ? normalSprite : hoverSprite);
+				SetSprite((!UICamera.IsHighlighted(base.gameObject)) ? normalSprite : hoverSprite);
 			}
 			else
 			{

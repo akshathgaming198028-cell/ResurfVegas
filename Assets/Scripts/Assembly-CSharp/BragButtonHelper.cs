@@ -14,7 +14,7 @@ public class BragButtonHelper : MonoBehaviour
 		{
 			uiButtonOverlayOff = GetComponent<UIButtonOverlayOff>();
 		}
-		NGUITools.AddWidgetCollider(gameObject);
+		NGUITools.AddWidgetCollider(base.gameObject);
 		uiButtonOverlayOff.GoToNormalState();
 		buttonEnabled = true;
 	}
@@ -25,9 +25,9 @@ public class BragButtonHelper : MonoBehaviour
 		{
 			uiButtonOverlayOff = GetComponent<UIButtonOverlayOff>();
 		}
-		if (gameObject.GetComponent<Collider>() != null)
+		if (base.gameObject.GetComponent<Collider>() != null)
 		{
-			UnityEngine.Object.Destroy(gameObject.GetComponent<Collider>());
+			UnityEngine.Object.Destroy(base.gameObject.GetComponent<Collider>());
 		}
 		uiButtonOverlayOff.GoToNotAvailableState();
 		buttonEnabled = false;

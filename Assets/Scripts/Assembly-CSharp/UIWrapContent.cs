@@ -83,8 +83,8 @@ public class UIWrapContent : MonoBehaviour
 
 	protected bool CacheScrollView()
 	{
-		mTrans = transform;
-		mPanel = NGUITools.FindInParents<UIPanel>(gameObject);
+		mTrans = base.transform;
+		mPanel = NGUITools.FindInParents<UIPanel>(base.gameObject);
 		mScroll = mPanel.GetComponent<UIScrollView>();
 		if (mScroll == null)
 		{

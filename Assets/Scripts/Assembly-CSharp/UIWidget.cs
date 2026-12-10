@@ -360,17 +360,17 @@ public class UIWidget : UIRect
 				mPivot = value;
 				mChanged = true;
 				Vector3 vector2 = worldCorners[0];
-				Transform transform = cachedTransform;
+				Transform transform = base.cachedTransform;
 				Vector3 position = transform.position;
 				float z = transform.localPosition.z;
 				position.x += vector.x - vector2.x;
 				position.y += vector.y - vector2.y;
-				cachedTransform.position = position;
-				position = cachedTransform.localPosition;
+				base.cachedTransform.position = position;
+				position = base.cachedTransform.localPosition;
 				position.x = Mathf.Round(position.x);
 				position.y = Mathf.Round(position.y);
 				position.z = z;
-				cachedTransform.localPosition = position;
+				base.cachedTransform.localPosition = position;
 			}
 		}
 	}
@@ -460,7 +460,7 @@ public class UIWidget : UIRect
 			float num2 = (0f - vector.y) * (float)mHeight;
 			float x = num + (float)mWidth;
 			float y = num2 + (float)mHeight;
-			Transform transform = cachedTransform;
+			Transform transform = base.cachedTransform;
 			mCorners[0] = transform.TransformPoint(num, num2, 0f);
 			mCorners[1] = transform.TransformPoint(num, y, 0f);
 			mCorners[2] = transform.TransformPoint(x, y, 0f);
@@ -473,7 +473,7 @@ public class UIWidget : UIRect
 	{
 		get
 		{
-			return cachedTransform.TransformPoint(localCenter);
+			return base.cachedTransform.TransformPoint(localCenter);
 		}
 	}
 
@@ -613,7 +613,7 @@ public class UIWidget : UIRect
 		float num4 = num2 + (float)mHeight;
 		float x = (num + num3) * 0.5f;
 		float y = (num2 + num4) * 0.5f;
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		mCorners[0] = transform.TransformPoint(num, y, 0f);
 		mCorners[1] = transform.TransformPoint(x, num4, 0f);
 		mCorners[2] = transform.TransformPoint(num3, y, 0f);
@@ -645,7 +645,7 @@ public class UIWidget : UIRect
 			finalAlpha = 0f;
 			return;
 		}
-		UIRect uIRect = parent;
+		UIRect uIRect = base.parent;
 		finalAlpha = ((!(uIRect != null)) ? mColor.a : (uIRect.CalculateFinalAlpha(frameID) * mColor.a));
 	}
 
@@ -667,7 +667,7 @@ public class UIWidget : UIRect
 
 	public float CalculateCumulativeAlpha(int frameID)
 	{
-		UIRect uIRect = parent;
+		UIRect uIRect = base.parent;
 		return (!(uIRect != null)) ? mColor.a : (uIRect.CalculateFinalAlpha(frameID) * mColor.a);
 	}
 
@@ -686,7 +686,7 @@ public class UIWidget : UIRect
 		{
 			num4 = num4 >> 1 << 1;
 		}
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		Vector3 localPosition = transform.localPosition;
 		localPosition.x = Mathf.Floor(num + 0.5f);
 		localPosition.y = Mathf.Floor(num2 + 0.5f);
@@ -701,7 +701,7 @@ public class UIWidget : UIRect
 		transform.localPosition = localPosition;
 		this.width = num3;
 		this.height = num4;
-		if (isAnchored)
+		if (base.isAnchored)
 		{
 			transform = transform.parent;
 			if ((bool)leftAnchor.target)
@@ -727,7 +727,7 @@ public class UIWidget : UIRect
 	{
 		if (NGUITools.GetActive(this))
 		{
-			NGUITools.UpdateWidgetCollider(gameObject);
+			NGUITools.UpdateWidgetCollider(base.gameObject);
 		}
 	}
 
@@ -822,7 +822,7 @@ public class UIWidget : UIRect
 		if (NGUITools.GetActive(this))
 		{
 			mChanged = true;
-			if (panel != null && enabled && NGUITools.GetActive(gameObject) && !mPlayMode)
+			if (panel != null && base.enabled && NGUITools.GetActive(base.gameObject) && !mPlayMode)
 			{
 				SetDirty();
 				CheckLayer();
@@ -832,9 +832,9 @@ public class UIWidget : UIRect
 
 	public UIPanel CreatePanel()
 	{
-		if (mStarted && panel == null && enabled && NGUITools.GetActive(gameObject))
+		if (mStarted && panel == null && base.enabled && NGUITools.GetActive(base.gameObject))
 		{
-			panel = UIPanel.Find(cachedTransform, true, cachedGameObject.layer);
+			panel = UIPanel.Find(base.cachedTransform, true, base.cachedGameObject.layer);
 			if (panel != null)
 			{
 				mParentFound = false;
@@ -848,9 +848,9 @@ public class UIWidget : UIRect
 
 	public void CheckLayer()
 	{
-		if (panel != null && panel.gameObject.layer != gameObject.layer)
+		if (panel != null && panel.gameObject.layer != base.gameObject.layer)
 		{
-			gameObject.layer = panel.gameObject.layer;
+			base.gameObject.layer = panel.gameObject.layer;
 		}
 	}
 
@@ -859,7 +859,7 @@ public class UIWidget : UIRect
 		base.ParentHasChanged();
 		if (panel != null)
 		{
-			UIPanel uIPanel = UIPanel.Find(cachedTransform, true, cachedGameObject.layer);
+			UIPanel uIPanel = UIPanel.Find(base.cachedTransform, true, base.cachedGameObject.layer);
 			if (panel != uIPanel)
 			{
 				RemoveFromPanel();
@@ -870,7 +870,7 @@ public class UIWidget : UIRect
 
 	protected virtual void Awake()
 	{
-		mGo = gameObject;
+		mGo = base.gameObject;
 		mPlayMode = Application.isPlaying;
 	}
 
@@ -879,20 +879,20 @@ public class UIWidget : UIRect
 		base.OnInit();
 		RemoveFromPanel();
 		mMoved = true;
-		if (mWidth == 100 && mHeight == 100 && cachedTransform.localScale.magnitude > 8f)
+		if (mWidth == 100 && mHeight == 100 && base.cachedTransform.localScale.magnitude > 8f)
 		{
 			UpgradeFrom265();
-			cachedTransform.localScale = Vector3.one;
+			base.cachedTransform.localScale = Vector3.one;
 		}
 		Update();
 	}
 
 	protected virtual void UpgradeFrom265()
 	{
-		Vector3 localScale = cachedTransform.localScale;
+		Vector3 localScale = base.cachedTransform.localScale;
 		mWidth = Mathf.Abs(Mathf.RoundToInt(localScale.x));
 		mHeight = Mathf.Abs(Mathf.RoundToInt(localScale.y));
-		NGUITools.UpdateWidgetCollider(gameObject, true);
+		NGUITools.UpdateWidgetCollider(base.gameObject, true);
 	}
 
 	protected override void OnStart()
@@ -902,7 +902,7 @@ public class UIWidget : UIRect
 
 	protected override void OnAnchor()
 	{
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		Transform transform2 = transform.parent;
 		Vector3 localPosition = transform.localPosition;
 		Vector2 vector = pivotOffset;
@@ -976,7 +976,7 @@ public class UIWidget : UIRect
 		vector2.y = Mathf.Round(vector2.y);
 		int num5 = Mathf.FloorToInt(num2 - num + 0.5f);
 		int num6 = Mathf.FloorToInt(num4 - num3 + 0.5f);
-		if (keepAspectRatio != AspectRatioSource.Free && aspectRatio != 0f)
+		if (keepAspectRatio != 0 && aspectRatio != 0f)
 		{
 			if (keepAspectRatio == AspectRatioSource.BasedOnHeight)
 			{
@@ -997,7 +997,7 @@ public class UIWidget : UIRect
 		}
 		if (Vector3.SqrMagnitude(localPosition - vector2) > 0.001f)
 		{
-			cachedTransform.localPosition = vector2;
+			base.cachedTransform.localPosition = vector2;
 			if (mIsInFront)
 			{
 				mChanged = true;
@@ -1059,7 +1059,7 @@ public class UIWidget : UIRect
 
 	public bool UpdateTransform(int frame)
 	{
-		Transform transform = cachedTransform;
+		Transform transform = base.cachedTransform;
 		mPlayMode = Application.isPlaying;
 		if (mMoved)
 		{
@@ -1121,7 +1121,7 @@ public class UIWidget : UIRect
 				{
 					if (mMatrixFrame != frame)
 					{
-						mLocalToPanel = panel.worldToLocal * cachedTransform.localToWorldMatrix;
+						mLocalToPanel = panel.worldToLocal * base.cachedTransform.localToWorldMatrix;
 						mMatrixFrame = frame;
 					}
 					geometry.ApplyTransform(mLocalToPanel, panel.generateNormals);
@@ -1147,7 +1147,7 @@ public class UIWidget : UIRect
 		{
 			if (mMatrixFrame != frame)
 			{
-				mLocalToPanel = panel.worldToLocal * cachedTransform.localToWorldMatrix;
+				mLocalToPanel = panel.worldToLocal * base.cachedTransform.localToWorldMatrix;
 				mMatrixFrame = frame;
 			}
 			geometry.ApplyTransform(mLocalToPanel, panel.generateNormals);
@@ -1167,13 +1167,13 @@ public class UIWidget : UIRect
 
 	public virtual void MakePixelPerfect()
 	{
-		Vector3 localPosition = cachedTransform.localPosition;
+		Vector3 localPosition = base.cachedTransform.localPosition;
 		localPosition.z = Mathf.Round(localPosition.z);
 		localPosition.x = Mathf.Round(localPosition.x);
 		localPosition.y = Mathf.Round(localPosition.y);
-		cachedTransform.localPosition = localPosition;
-		Vector3 localScale = cachedTransform.localScale;
-		cachedTransform.localScale = new Vector3(Mathf.Sign(localScale.x), Mathf.Sign(localScale.y), 1f);
+		base.cachedTransform.localPosition = localPosition;
+		Vector3 localScale = base.cachedTransform.localScale;
+		base.cachedTransform.localScale = new Vector3(Mathf.Sign(localScale.x), Mathf.Sign(localScale.y), 1f);
 	}
 
 	public virtual void OnFill(BetterList<Vector3> verts, BetterList<Vector2> uvs, BetterList<Color32> cols)

@@ -11,7 +11,7 @@ namespace SYBO.Subway
 		{
 			if (!DeviceInfo.Instance.IsDeviceCapablePerformance(_minDevicePerformance))
 			{
-				Object.Destroy(gameObject);
+				Object.Destroy(base.gameObject);
 			}
 		}
 	}

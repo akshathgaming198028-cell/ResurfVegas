@@ -106,7 +106,7 @@ public class CelebrationPopupLabelTemplate : MonoBehaviour
 
 	public void Init(int backgroundDepth)
 	{
-		UIPanel component = gameObject.GetComponent<UIPanel>();
+		UIPanel component = base.gameObject.GetComponent<UIPanel>();
 		component.depth = backgroundDepth + 1;
 	}
 

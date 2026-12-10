@@ -120,17 +120,17 @@ public class So : MonoBehaviour
 		{
 			return null;
 		}
-		return playSound(audioClip.Clip, audioClip.Rollof, audioClip.minVolume, audioClip.maxVolume, audioClip.minPitch, audioClip.maxPitch, transform.position, willLoop);
+		return playSound(audioClip.Clip, audioClip.Rollof, audioClip.minVolume, audioClip.maxVolume, audioClip.minPitch, audioClip.maxPitch, base.transform.position, willLoop);
 	}
 
 	public Sound playSound(AudioClipInfo audioClipInfo, float hardVolume, float hardPitch)
 	{
-		return playSound(audioClipInfo.Clip, audioClipInfo.Rollof, hardVolume, hardVolume, hardPitch, hardPitch, transform.position);
+		return playSound(audioClipInfo.Clip, audioClipInfo.Rollof, hardVolume, hardVolume, hardPitch, hardPitch, base.transform.position);
 	}
 
 	public Sound playSound(AudioClipInfo audioClipInfo, float hardVolume, float hardPitch, bool willLoop = false)
 	{
-		return playSound(audioClipInfo.Clip, audioClipInfo.Rollof, hardVolume, hardVolume, hardPitch, hardPitch, transform.position, willLoop);
+		return playSound(audioClipInfo.Clip, audioClipInfo.Rollof, hardVolume, hardVolume, hardPitch, hardPitch, base.transform.position, willLoop);
 	}
 
 	public Sound playSound(AudioClip audioClip, AudioRolloffMode rolloff, float volume, Vector3 position)

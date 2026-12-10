@@ -20,7 +20,7 @@ public class TweenScale : UITweener
 		{
 			if (mTrans == null)
 			{
-				mTrans = transform;
+				mTrans = base.transform;
 			}
 			return mTrans;
 		}
@@ -60,7 +60,7 @@ public class TweenScale : UITweener
 		}
 		if (mTable == null)
 		{
-			mTable = NGUITools.FindInParents<UITable>(gameObject);
+			mTable = NGUITools.FindInParents<UITable>(base.gameObject);
 			if (mTable == null)
 			{
 				updateTable = false;

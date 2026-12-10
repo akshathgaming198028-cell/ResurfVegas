@@ -32,13 +32,13 @@ public class UIButtonMessage : MonoBehaviour
 	{
 		if (mStarted)
 		{
-			OnHover(UICamera.IsHighlighted(gameObject));
+			OnHover(UICamera.IsHighlighted(base.gameObject));
 		}
 	}
 
 	private void OnHover(bool isOver)
 	{
-		if (enabled && ((isOver && trigger == Trigger.OnMouseOver) || (!isOver && trigger == Trigger.OnMouseOut)))
+		if (base.enabled && ((isOver && trigger == Trigger.OnMouseOver) || (!isOver && trigger == Trigger.OnMouseOut)))
 		{
 			Send();
 		}
@@ -46,7 +46,7 @@ public class UIButtonMessage : MonoBehaviour
 
 	private void OnPress(bool isPressed)
 	{
-		if (enabled && ((isPressed && trigger == Trigger.OnPress) || (!isPressed && trigger == Trigger.OnRelease)))
+		if (base.enabled && ((isPressed && trigger == Trigger.OnPress) || (!isPressed && trigger == Trigger.OnRelease)))
 		{
 			Send();
 		}
@@ -54,7 +54,7 @@ public class UIButtonMessage : MonoBehaviour
 
 	private void OnSelect(bool isSelected)
 	{
-		if (enabled && (!isSelected || UICamera.currentScheme == UICamera.ControlScheme.Controller))
+		if (base.enabled && (!isSelected || UICamera.currentScheme == UICamera.ControlScheme.Controller))
 		{
 			OnHover(isSelected);
 		}
@@ -62,7 +62,7 @@ public class UIButtonMessage : MonoBehaviour
 
 	private void OnClick()
 	{
-		if (enabled && trigger == Trigger.OnClick)
+		if (base.enabled && trigger == Trigger.OnClick)
 		{
 			Send();
 		}
@@ -70,7 +70,7 @@ public class UIButtonMessage : MonoBehaviour
 
 	private void OnDoubleClick()
 	{
-		if (enabled && trigger == Trigger.OnDoubleClick)
+		if (base.enabled && trigger == Trigger.OnDoubleClick)
 		{
 			Send();
 		}
@@ -84,7 +84,7 @@ public class UIButtonMessage : MonoBehaviour
 		}
 		if (target == null)
 		{
-			target = gameObject;
+			target = base.gameObject;
 		}
 		if (includeChildren)
 		{
@@ -93,12 +93,12 @@ public class UIButtonMessage : MonoBehaviour
 			for (int num = componentsInChildren.Length; i < num; i++)
 			{
 				Transform transform = componentsInChildren[i];
-				transform.gameObject.SendMessage(functionName, gameObject, SendMessageOptions.DontRequireReceiver);
+				transform.gameObject.SendMessage(functionName, base.gameObject, SendMessageOptions.DontRequireReceiver);
 			}
 		}
 		else
 		{
-			target.SendMessage(functionName, gameObject, SendMessageOptions.DontRequireReceiver);
+			target.SendMessage(functionName, base.gameObject, SendMessageOptions.DontRequireReceiver);
 		}
 	}
 }

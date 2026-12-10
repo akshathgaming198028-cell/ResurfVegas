@@ -47,12 +47,12 @@ public class UIDraggableCamera : MonoBehaviour
 	private void Start()
 	{
 		mCam = GetComponent<Camera>();
-		mTrans = transform;
-		mRoot = NGUITools.FindInParents<UIRoot>(gameObject);
+		mTrans = base.transform;
+		mRoot = NGUITools.FindInParents<UIRoot>(base.gameObject);
 		if (rootForBounds == null)
 		{
-			SDebug.LogError(NGUITools.GetHierarchy(gameObject) + " needs the 'Root For Bounds' parameter to be set", this);
-			enabled = false;
+			SDebug.LogError(NGUITools.GetHierarchy(base.gameObject) + " needs the 'Root For Bounds' parameter to be set", this);
+			base.enabled = false;
 		}
 	}
 
@@ -84,7 +84,7 @@ public class UIDraggableCamera : MonoBehaviour
 				}
 				else
 				{
-					SpringPosition springPosition = SpringPosition.Begin(gameObject, mTrans.position - vector, 13f);
+					SpringPosition springPosition = SpringPosition.Begin(base.gameObject, mTrans.position - vector, 13f);
 					springPosition.ignoreTimeScale = true;
 					springPosition.worldSpace = true;
 				}
@@ -146,7 +146,7 @@ public class UIDraggableCamera : MonoBehaviour
 
 	public void Scroll(float delta)
 	{
-		if (enabled && NGUITools.GetActive(gameObject))
+		if (base.enabled && NGUITools.GetActive(base.gameObject))
 		{
 			if (Mathf.Sign(mScroll) != Mathf.Sign(delta))
 			{

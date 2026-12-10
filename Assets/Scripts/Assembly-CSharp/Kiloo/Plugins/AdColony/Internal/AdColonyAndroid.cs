@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Kiloo.Plugins.AdColony.Internal
@@ -9,10 +10,13 @@ namespace Kiloo.Plugins.AdColony.Internal
 
 		private AndroidJavaObject _androidBridge;
 
+		[method: MethodImpl(32)]
 		public event AdColonyV4VCRewardEvent onV4VCReward;
 
+		[method: MethodImpl(32)]
 		public event AdColonyAdAttemptFinishEvent onAdAttemptFinished;
 
+		[method: MethodImpl(32)]
 		public event AdColonyAdStartEvent onAdStarted;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -51,25 +55,25 @@ namespace Kiloo.Plugins.AdColony.Internal
 
 		private void _callback_onV4VCStarted(string empty)
 		{
-			if (onAdStarted != null)
+			if (this.onAdStarted != null)
 			{
-				onAdStarted();
+				this.onAdStarted();
 			}
 		}
 
 		private void _callback_onV4VCFinished(string empty)
 		{
-			if (onAdAttemptFinished != null)
+			if (this.onAdAttemptFinished != null)
 			{
-				onAdAttemptFinished();
+				this.onAdAttemptFinished();
 			}
 		}
 
 		private void _callback_onV4VCWatched(string msg)
 		{
-			if (onV4VCReward != null)
+			if (this.onV4VCReward != null)
 			{
-				onV4VCReward(msg == "1");
+				this.onV4VCReward(msg == "1");
 			}
 		}
 

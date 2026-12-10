@@ -68,7 +68,7 @@ public class UISlideInMissionSetHelper : UISlideIn
 
 	public void SetupSlideInMissionSet(int multiplier)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		if (_displayedMultiplier == _missionsInStoryLineSet)
 		{
 			_multiplierIsIncrementing = false;
@@ -101,7 +101,7 @@ public class UISlideInMissionSetHelper : UISlideIn
 
 	public void SetupCoin()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		superMysteryBox.enabled = false;
 		mysteryBox.enabled = false;
 		lineReward.enabled = false;
@@ -118,7 +118,7 @@ public class UISlideInMissionSetHelper : UISlideIn
 
 	public void SetupMysteryBox(MysteryBox.Type mysteryBoxType)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		lineReward.enabled = false;
 		lineRewardShadow.enabled = false;
 		eggHuntIcon.enabled = false;
@@ -145,7 +145,7 @@ public class UISlideInMissionSetHelper : UISlideIn
 
 	public void SetupEggHunt()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		lineReward.enabled = false;
 		lineRewardShadow.enabled = false;
 		superMysteryBox.enabled = false;
@@ -168,10 +168,10 @@ public class UISlideInMissionSetHelper : UISlideIn
 
 	public void NewCoinAmount(string coinAmount)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		coinLabel.text = coinAmount;
 		coinIcon.MakePixelPerfect();
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 	}
 
 	public void EnableCoinLabel(bool enable)

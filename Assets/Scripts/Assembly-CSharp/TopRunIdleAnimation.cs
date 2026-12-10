@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class TopRunIdleAnimation : MonoBehaviour
@@ -35,11 +36,12 @@ public class TopRunIdleAnimation : MonoBehaviour
 
 	private List<AnimationClip> topRunHandHitWeighted = new List<AnimationClip>();
 
+	[method: MethodImpl(32)]
 	public event AnimationFinishDelegate AnimationFinished;
 
 	private void Awake()
 	{
-		Target = FindAnimationInParent(gameObject);
+		Target = FindAnimationInParent(base.gameObject);
 		if (Target == null)
 		{
 			SDebug.LogError("AvatarAnimations: No animation component for avatar animations", this);
@@ -136,37 +138,37 @@ public class TopRunIdleAnimation : MonoBehaviour
 
 	private IEnumerator PlayTRmiss()
 	{
-		AnimationClip selectedClip = null;
-		selectedClip = topRunHandMiss[UnityEngine.Random.Range(0, topRunHandMiss.Count)];
-		Target.CrossFade(selectedClip.name, 0.1f);
-		nextAnimationTime = selectedClip.length;
+		AnimationClip selectedClip2 = null;
+		selectedClip2 = topRunHandMiss[UnityEngine.Random.Range(0, topRunHandMiss.Count)];
+		Target.CrossFade(selectedClip2.name, 0.1f);
+		nextAnimationTime = selectedClip2.length;
 		while (nextAnimationTime > 0.25f)
 		{
 			nextAnimationTime -= Time.deltaTime;
 			yield return null;
 		}
 		PlayIdleAnimations = false;
-		if (AnimationFinished != null)
+		if (this.AnimationFinished != null)
 		{
-			AnimationFinished();
+			this.AnimationFinished();
 		}
 	}
 
 	private IEnumerator PlayTRhit()
 	{
-		AnimationClip selectedClip = null;
-		selectedClip = topRunHandHitWeighted[UnityEngine.Random.Range(0, topRunHandHitWeighted.Count)];
-		Target.CrossFade(selectedClip.name, 0.1f);
-		nextAnimationTime = selectedClip.length;
+		AnimationClip selectedClip2 = null;
+		selectedClip2 = topRunHandHitWeighted[UnityEngine.Random.Range(0, topRunHandHitWeighted.Count)];
+		Target.CrossFade(selectedClip2.name, 0.1f);
+		nextAnimationTime = selectedClip2.length;
 		while (nextAnimationTime > 0.25f)
 		{
 			nextAnimationTime -= Time.deltaTime;
 			yield return null;
 		}
 		PlayIdleAnimations = false;
-		if (AnimationFinished != null)
+		if (this.AnimationFinished != null)
 		{
-			AnimationFinished();
+			this.AnimationFinished();
 		}
 	}
 }

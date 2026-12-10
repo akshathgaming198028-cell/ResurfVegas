@@ -47,15 +47,15 @@ public class LongMagnet : MonoBehaviour
 		characterController = character.CharacterController;
 		game = Game.Instance;
 		Variable<bool> isInGame = game.IsInGame;
-		isInGame.OnChange = (Variable<bool>.OnChangeDelegate)Delegate.Combine(isInGame.OnChange, (Variable<bool>.OnChangeDelegate)((bool value) =>
+		isInGame.OnChange = (Variable<bool>.OnChangeDelegate)Delegate.Combine(isInGame.OnChange, (Variable<bool>.OnChangeDelegate)delegate(bool value)
 		{
 			if (value)
 			{
 				longMagnetSuction.Clear();
 			}
-		}));
+		});
 		VariableBool variableBool = longMagnetSuction;
-		variableBool.OnChange = (VariableBool.OnChangeDelegate)Delegate.Combine(variableBool.OnChange, (VariableBool.OnChangeDelegate)((bool value) =>
+		variableBool.OnChange = (VariableBool.OnChangeDelegate)Delegate.Combine(variableBool.OnChange, (VariableBool.OnChangeDelegate)delegate(bool value)
 		{
 			if (value)
 			{
@@ -67,7 +67,7 @@ public class LongMagnet : MonoBehaviour
 				coinMagnetCollider.GetComponent<Collider>().enabled = false;
 				coinMagnetCollider.TriggerEnter -= CoinHit;
 			}
-		}));
+		});
 	}
 
 	public void CoinHit(Collider collider)
@@ -94,7 +94,7 @@ public class LongMagnet : MonoBehaviour
 		Vector3 position = pickupSpawnPoint.SpawnedPickupIcon.transform.position;
 		float distance = (position - characterController.transform.position).magnitude;
 		PickupSpawnPoint2 pickupSpawnPoint2 = default(PickupSpawnPoint2);
-		yield return StartCoroutine(pTween.To(distance / (pullSpeed * game.CurrentSpeedNormalized), (float t) =>
+		yield return StartCoroutine(pTween.To(distance / (pullSpeed * game.CurrentSpeedNormalized), delegate(float t)
 		{
 			if (pickupSpawnPoint2.SpawnedPickupIcon != null)
 			{

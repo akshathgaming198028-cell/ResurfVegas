@@ -250,7 +250,7 @@ namespace Kiloo.Common.Utility
 			public Value(TEnum key, T value)
 			{
 				Type type = value.GetType();
-				if (type == typeof(bool) || type == typeof(bool[]) || type == typeof(int) || type == typeof(int[]) || type == typeof(string) || type == typeof(string[]) || type == typeof(float) || type == typeof(float[]) || type == typeof(DateTime) || Utils.IsEnum(type) || (type.IsArray && Utils.IsEnum(type.GetElementType())))
+				if (type == typeof(bool) || type == typeof(bool[]) || type == typeof(int) || type == typeof(int[]) || type == typeof(string) || type == typeof(string[]) || type == typeof(float) || type == typeof(float[]) || type == typeof(DateTime) || type.IsEnum() || (type.IsArray && type.GetElementType().IsEnum()))
 				{
 					base.key = key;
 					ICloneable cloneable = value as ICloneable;
@@ -391,7 +391,7 @@ namespace Kiloo.Common.Utility
 					}
 					else
 					{
-						if (!Utils.IsEnum(elementType))
+						if (!elementType.IsEnum())
 						{
 							return;
 						}
@@ -425,7 +425,7 @@ namespace Kiloo.Common.Utility
 					writer.Write((byte)8);
 					writer.Write((string)(object)value);
 				}
-				else if (Utils.IsEnum(type))
+				else if (type.IsEnum())
 				{
 					writer.Write((byte)4);
 					writer.Write(type.FullName);
@@ -484,7 +484,7 @@ namespace Kiloo.Common.Utility
 
 		static DataStore()
 		{
-			if (!Utils.IsEnum(typeof(TEnum)))
+			if (!typeof(TEnum).IsEnum())
 			{
 				throw new Exception("DataStore: Generic type TEnum must be an enum type");
 			}

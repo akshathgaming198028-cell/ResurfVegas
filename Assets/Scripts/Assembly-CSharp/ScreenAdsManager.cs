@@ -220,7 +220,7 @@ public class ScreenAdsManager
 
 	private void ShowInterstitialIfAble()
 	{
-		if (HasCachedInterstial && interstitialsEnabled && !VideoAdsManager.instance.isVideoPlaying && _currentShowLocation.id != LocationID.DisableShow)
+		if (HasCachedInterstial && interstitialsEnabled && !VideoAdsManager.instance.isVideoPlaying && _currentShowLocation.id != 0)
 		{
 			DateTime now = DateTime.Now;
 			if (Globals.DEBUG_INTERSTITIAL_PROVIDERS_IGNORE_TIME_LIMIT || (now >= NextAllowedShowTime() && DidNotExceedNumberOfInterstitials()))
@@ -384,15 +384,15 @@ public class ScreenAdsManager
 	private DateTime NextAllowedShowTime()
 	{
 		DateTime result = DateTime.MaxValue;
-		if (_currentShowLocation.id != LocationID.DisableShow)
+		if (_currentShowLocation.id != 0)
 		{
 			if (!PlayerPrefs.HasKey("seen_first_interstitial"))
 			{
 				if (PlayerPrefs.HasKey("cb_alwnxt_ticks"))
 				{
-					string s = PlayerPrefs.GetString("cb_alwnxt_ticks");
+					string @string = PlayerPrefs.GetString("cb_alwnxt_ticks");
 					long result2;
-					if (!long.TryParse(s, out result2))
+					if (!long.TryParse(@string, out result2))
 					{
 						result2 = DateTime.Now.Ticks;
 					}

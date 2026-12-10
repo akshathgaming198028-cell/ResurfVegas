@@ -10,7 +10,7 @@ public class ScrollPanelPixelPerfect : MonoBehaviour
 
 	private void Start()
 	{
-		_transform = transform;
+		_transform = base.transform;
 		float num = UIRoot.list[0].activeHeight;
 		float num2 = Screen.height;
 		_pixelFactor = num / num2;

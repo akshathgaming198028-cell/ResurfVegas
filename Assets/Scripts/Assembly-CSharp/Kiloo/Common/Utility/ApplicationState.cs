@@ -217,7 +217,7 @@ namespace Kiloo.Common.Utility
 			}
 			if (Application.isEditor)
 			{
-				UnityEngine.Object.DestroyImmediate(gameObject);
+				UnityEngine.Object.DestroyImmediate(base.gameObject);
 			}
 		}
 

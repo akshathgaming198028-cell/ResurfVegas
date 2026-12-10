@@ -105,16 +105,16 @@ public class Statistics
 		{
 			_statChangedHandlers = new StatChangedDelegate[_values.Length];
 		}
-		StatChangedDelegate[] statChangedHandlers = _statChangedHandlers;
-		statChangedHandlers[(int)stat] = (StatChangedDelegate)Delegate.Combine(statChangedHandlers[(int)stat], handler);
+		ref StatChangedDelegate reference = ref _statChangedHandlers[(int)stat];
+		reference = (StatChangedDelegate)Delegate.Combine(reference, handler);
 	}
 
 	public void RemoveStatChangedHandler(Stat stat, StatChangedDelegate handler)
 	{
 		if (_statChangedHandlers != null)
 		{
-			StatChangedDelegate[] statChangedHandlers = _statChangedHandlers;
-			statChangedHandlers[(int)stat] = (StatChangedDelegate)Delegate.Remove(statChangedHandlers[(int)stat], handler);
+			ref StatChangedDelegate reference = ref _statChangedHandlers[(int)stat];
+			reference = (StatChangedDelegate)Delegate.Remove(reference, handler);
 		}
 	}
 

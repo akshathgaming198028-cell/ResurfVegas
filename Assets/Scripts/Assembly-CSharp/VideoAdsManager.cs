@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 using Kiloo.Plugins.DeviceUtility;
 using UnityEngine;
@@ -130,10 +131,13 @@ public class VideoAdsManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnVideoCacherDelegate OnVideoCached;
 
+	[method: MethodImpl(32)]
 	public event Action<VideoAdProvider> OnTakeoverBegan;
 
+	[method: MethodImpl(32)]
 	public event Action<VideoAdProvider> OnTakeoverEnded;
 
 	private VideoAdsManager()
@@ -197,7 +201,7 @@ public class VideoAdsManager
 
 	public void StartCachingVideo()
 	{
-		if (state != State.Uninitialized)
+		if (state != 0)
 		{
 			ResumeProvider();
 			if (currentProvider != null && currentVideoState != VideoState.Downloading)
@@ -233,9 +237,9 @@ public class VideoAdsManager
 			{
 				_onVideoStateChangedHandler();
 			}
-			if (OnVideoCached != null)
+			if (this.OnVideoCached != null)
 			{
-				OnVideoCached();
+				this.OnVideoCached();
 			}
 		}
 	}

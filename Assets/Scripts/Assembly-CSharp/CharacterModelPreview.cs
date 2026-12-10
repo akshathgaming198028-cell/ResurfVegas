@@ -23,7 +23,7 @@ public class CharacterModelPreview : MonoBehaviour
 	private void BuildRig()
 	{
 		GameObject gameObject = Object.Instantiate(_rigPrefab);
-		gameObject.transform.parent = transform;
+		gameObject.transform.parent = base.transform;
 		gameObject.transform.localPosition = Vector3.zero;
 		gameObject.transform.localRotation = Quaternion.identity;
 		gameObject.transform.localScale = Vector3.one;

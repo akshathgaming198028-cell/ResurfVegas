@@ -61,7 +61,7 @@ public class TweenWidth : UITweener
 		}
 		if (mTable == null)
 		{
-			mTable = NGUITools.FindInParents<UITable>(gameObject);
+			mTable = NGUITools.FindInParents<UITable>(base.gameObject);
 			if (mTable == null)
 			{
 				updateTable = false;

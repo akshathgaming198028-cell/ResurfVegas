@@ -18,12 +18,12 @@ public class BouncerRotater : MonoBehaviour
 
 	private void Awake()
 	{
-		initialTransform = transform.localPosition;
+		initialTransform = base.transform.localPosition;
 	}
 
 	private void Update()
 	{
-		transform.localPosition = initialTransform + Vector3.up * (Mathf.Sin((Time.time + timeOffset) * yBounceSpeed) * yBounceAmp);
-		transform.Rotate(0f, Time.deltaTime * yRotateSpeed, 0f);
+		base.transform.localPosition = initialTransform + Vector3.up * (Mathf.Sin((Time.time + timeOffset) * yBounceSpeed) * yBounceAmp);
+		base.transform.Rotate(0f, Time.deltaTime * yRotateSpeed, 0f);
 	}
 }

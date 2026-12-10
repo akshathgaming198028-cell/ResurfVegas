@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Monetization.Inmobi.Internal;
 using UnityEngine;
 
@@ -8,14 +9,19 @@ namespace Kiloo.Monetization.Inmobi
 	{
 		private static IInmobiPlatformBridge _platformBridge;
 
+		[method: MethodImpl(32)]
 		public static event InmobiCallback onCacheAd;
 
+		[method: MethodImpl(32)]
 		public static event InmobiCallback onFailToLoadAd;
 
+		[method: MethodImpl(32)]
 		public static event InmobiCallback onDismissAd;
 
+		[method: MethodImpl(32)]
 		public static event InmobiCallback willShowAd;
 
+		[method: MethodImpl(32)]
 		public static event InmobiCallback onCompleteIncentive;
 
 		private static void LogError(string msg, Object context = null)
@@ -86,25 +92,25 @@ namespace Kiloo.Monetization.Inmobi
 			}
 			if (_platformBridge != null)
 			{
-				_platformBridge.didCacheAd += (string obj) =>
+				_platformBridge.didCacheAd += delegate(string obj)
 				{
-					TriggerEvent(onCacheAd, obj);
+					TriggerEvent(Inmobi.onCacheAd, obj);
 				};
-				_platformBridge.didDismissAd += (string obj) =>
+				_platformBridge.didDismissAd += delegate(string obj)
 				{
-					TriggerEvent(onDismissAd, obj);
+					TriggerEvent(Inmobi.onDismissAd, obj);
 				};
-				_platformBridge.didFailToLoadAd += (string obj) =>
+				_platformBridge.didFailToLoadAd += delegate(string obj)
 				{
-					TriggerEvent(onFailToLoadAd, obj);
+					TriggerEvent(Inmobi.onFailToLoadAd, obj);
 				};
-				_platformBridge.willShowAd += (string obj) =>
+				_platformBridge.willShowAd += delegate(string obj)
 				{
-					TriggerEvent(willShowAd, obj);
+					TriggerEvent(Inmobi.willShowAd, obj);
 				};
-				_platformBridge.didCompleteIncentive += (string obj) =>
+				_platformBridge.didCompleteIncentive += delegate(string obj)
 				{
-					TriggerEvent(onCompleteIncentive, obj);
+					TriggerEvent(Inmobi.onCompleteIncentive, obj);
 				};
 				_platformBridge.Init(appId);
 			}

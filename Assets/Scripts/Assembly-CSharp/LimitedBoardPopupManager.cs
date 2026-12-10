@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 
 public class LimitedBoardPopupManager
@@ -40,8 +41,10 @@ public class LimitedBoardPopupManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnLimitedBoardStartedHandler;
 
+	[method: MethodImpl(32)]
 	public static event Action OnLimitedBoardExpiredHandler;
 
 	private LimitedBoardPopupManager()
@@ -92,13 +95,13 @@ public class LimitedBoardPopupManager
 		if (now.CompareTo(dateTime) < 0)
 		{
 			float timeLeft = (float)(dateTime - now).TotalSeconds;
-			_startTimerCoroutine = Timer(timeLeft, OnLimitedBoardStartedHandler);
+			_startTimerCoroutine = Timer(timeLeft, LimitedBoardPopupManager.OnLimitedBoardStartedHandler);
 			CoroutineUtil.StartCoroutine(_startTimerCoroutine);
 		}
 		if (now.CompareTo(dateTime2) < 0)
 		{
 			float timeLeft2 = (float)(dateTime2 - now).TotalSeconds;
-			_endTimerCoroutine = Timer(timeLeft2, OnLimitedBoardExpiredHandler);
+			_endTimerCoroutine = Timer(timeLeft2, LimitedBoardPopupManager.OnLimitedBoardExpiredHandler);
 			CoroutineUtil.StartCoroutine(_endTimerCoroutine);
 		}
 	}

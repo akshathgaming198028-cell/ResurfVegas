@@ -91,8 +91,8 @@ public class AssetBundleVersionControl
 		}
 		_shippedBundlesData = ReadAssetBundleManifest(false);
 		_downloadableBundlesData = ReadAssetBundleManifest(true);
-		string lastSeenVersion = PlayerPrefs.GetString("lastSeenBundleVersionKey", string.Empty);
-		if (HasAppBeenUpdated(lastSeenVersion) || IsFreshInstall(lastSeenVersion))
+		string @string = PlayerPrefs.GetString("lastSeenBundleVersionKey", string.Empty);
+		if (HasAppBeenUpdated(@string) || IsFreshInstall(@string))
 		{
 			PlayerInfo.Instance.LatestAvailableAssetBundlesVersion = OnlineSettings.instance.GetValue("asset_bundles_version", 1);
 			PlayerInfo.Instance.SaveIfDirty();

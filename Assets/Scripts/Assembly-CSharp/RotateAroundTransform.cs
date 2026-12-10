@@ -38,7 +38,7 @@ public class RotateAroundTransform : MonoBehaviour
 			_lastMousePosition = Vector3.zero;
 		}
 		Vector3 vector2 = _target.position + _offset;
-		transform.position = vector2 - Quaternion.Euler(_eulerAngles) * Vector3.forward * _distance;
-		transform.LookAt(_target.position + _offset, Vector3.up);
+		base.transform.position = vector2 - Quaternion.Euler(_eulerAngles) * Vector3.forward * _distance;
+		base.transform.LookAt(_target.position + _offset, Vector3.up);
 	}
 }

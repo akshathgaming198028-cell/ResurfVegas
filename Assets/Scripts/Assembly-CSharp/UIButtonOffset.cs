@@ -28,7 +28,7 @@ public class UIButtonOffset : MonoBehaviour
 			mStarted = true;
 			if (tweenTarget == null)
 			{
-				tweenTarget = transform;
+				tweenTarget = base.transform;
 			}
 			mPos = tweenTarget.localPosition;
 		}
@@ -38,7 +38,7 @@ public class UIButtonOffset : MonoBehaviour
 	{
 		if (mStarted)
 		{
-			OnHover(UICamera.IsHighlighted(gameObject));
+			OnHover(UICamera.IsHighlighted(base.gameObject));
 		}
 	}
 
@@ -58,30 +58,19 @@ public class UIButtonOffset : MonoBehaviour
 	private void OnPress(bool isPressed)
 	{
 		mPressed = isPressed;
-		if (enabled)
+		if (base.enabled)
 		{
 			if (!mStarted)
 			{
 				Start();
 			}
-			GameObject go = tweenTarget.gameObject;
-			float num = duration;
-			Vector3 pos;
-			if (isPressed)
-			{
-				pos = mPos + pressed;
-			}
-			else
-			{
-				pos = ((!UICamera.IsHighlighted(gameObject)) ? mPos : (mPos + hover));
-			}
-			TweenPosition.Begin(go, num, pos).method = UITweener.Method.EaseInOut;
+			TweenPosition.Begin(tweenTarget.gameObject, duration, isPressed ? (mPos + pressed) : ((!UICamera.IsHighlighted(base.gameObject)) ? mPos : (mPos + hover))).method = UITweener.Method.EaseInOut;
 		}
 	}
 
 	private void OnHover(bool isOver)
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			if (!mStarted)
 			{
@@ -109,7 +98,7 @@ public class UIButtonOffset : MonoBehaviour
 
 	private void OnSelect(bool isSelected)
 	{
-		if (enabled && (!isSelected || UICamera.currentScheme == UICamera.ControlScheme.Controller))
+		if (base.enabled && (!isSelected || UICamera.currentScheme == UICamera.ControlScheme.Controller))
 		{
 			OnHover(isSelected);
 		}

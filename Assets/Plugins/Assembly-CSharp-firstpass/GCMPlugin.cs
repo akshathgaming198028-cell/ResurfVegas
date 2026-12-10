@@ -1,6 +1,7 @@
 #define ENABLE_ERROR_LOGS
 using System;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -34,6 +35,7 @@ public class GCMPlugin : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event AndroidNotificationReceivedDelegate onNotificationReceived;
 
 	public static void UnregisterDevice()
@@ -73,7 +75,7 @@ public class GCMPlugin : MonoBehaviour
 	{
 		_deviceToken = regId;
 		CompleteRegistration(_registrationCompleteHandler);
-		UnityEngine.Object.Destroy(gameObject);
+		UnityEngine.Object.Destroy(base.gameObject);
 	}
 
 	private void OnGCMRegistrationError(string errorId)
@@ -81,12 +83,12 @@ public class GCMPlugin : MonoBehaviour
 		LogError("GCMPlugin.OnGCMRegistrationError: " + errorId);
 		_deviceToken = string.Empty;
 		CompleteRegistration(_registrationCompleteHandler);
-		UnityEngine.Object.Destroy(gameObject);
+		UnityEngine.Object.Destroy(base.gameObject);
 	}
 
 	private void OnNotificationReceived(string payload)
 	{
-		AndroidNotificationReceivedDelegate androidNotificationReceivedDelegate = onNotificationReceived;
+		AndroidNotificationReceivedDelegate androidNotificationReceivedDelegate = GCMPlugin.onNotificationReceived;
 		if (androidNotificationReceivedDelegate != null)
 		{
 			androidNotificationReceivedDelegate(payload);

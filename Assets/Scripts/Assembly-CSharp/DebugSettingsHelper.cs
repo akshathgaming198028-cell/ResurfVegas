@@ -324,31 +324,37 @@ public class DebugSettingsHelper : MonoBehaviour
 			DebugSettingsPopup.DownloadNewOS = true;
 			break;
 		case DebugSetting.InterstitialProvider:
+		{
 			Globals.DEBUG_INTERSTITIAL_PROVIDER_INMOBI = false;
 			Globals.DEBUG_INTERSTITIAL_PROVIDER_CHARTBOOST = false;
 			Globals.DEBUG_INTERSTITIAL_PROVIDER_MDOTM = false;
 			Globals.DEBUG_INTERSTITIAL_PROVIDER_SUPERSONIC = false;
-			foreach (string value in PopupList.multipleValues.Values)
+			using (Dictionary<string, string>.ValueCollection.Enumerator enumerator = PopupList.multipleValues.Values.GetEnumerator())
 			{
-				switch (value)
+				while (enumerator.MoveNext())
 				{
-				case "InMobi":
-					Globals.DEBUG_INTERSTITIAL_PROVIDER_INMOBI = true;
-					break;
-				case "Chartboost":
-					Globals.DEBUG_INTERSTITIAL_PROVIDER_CHARTBOOST = true;
-					break;
-				case "MdotM":
-					Globals.DEBUG_INTERSTITIAL_PROVIDER_MDOTM = true;
-					break;
-				case "Supersonic":
-					Globals.DEBUG_INTERSTITIAL_PROVIDER_SUPERSONIC = true;
-					break;
+					switch (enumerator.Current)
+					{
+					case "InMobi":
+						Globals.DEBUG_INTERSTITIAL_PROVIDER_INMOBI = true;
+						break;
+					case "Chartboost":
+						Globals.DEBUG_INTERSTITIAL_PROVIDER_CHARTBOOST = true;
+						break;
+					case "MdotM":
+						Globals.DEBUG_INTERSTITIAL_PROVIDER_MDOTM = true;
+						break;
+					case "Supersonic":
+						Globals.DEBUG_INTERSTITIAL_PROVIDER_SUPERSONIC = true;
+						break;
+					}
 				}
 			}
 			DebugSettingsPopup.RefreshInterstitials = true;
 			break;
+		}
 		case DebugSetting.VideoAdsProvider:
+		{
 			Globals.DEBUG_VIDEOADS_PROVIDERS_ADCOLONY = false;
 			Globals.DEBUG_VIDEOADS_PROVIDERS_FLURRY = false;
 			Globals.DEBUG_VIDEOADS_PROVIDERS_VUNGLE = false;
@@ -356,35 +362,39 @@ public class DebugSettingsHelper : MonoBehaviour
 			Globals.DEBUG_VIDEOADS_PROVIDERS_TABJOY = false;
 			Globals.DEBUG_VIDEOADS_PROVIDERS_CHARTBOOST = false;
 			Globals.DEBUG_VIDEOADS_PROVIDERS_SUPERSONIC = false;
-			foreach (string value2 in PopupList.multipleValues.Values)
+			using (Dictionary<string, string>.ValueCollection.Enumerator enumerator2 = PopupList.multipleValues.Values.GetEnumerator())
 			{
-				switch (value2)
+				while (enumerator2.MoveNext())
 				{
-				case "AdColony":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_ADCOLONY = true;
-					break;
-				case "Flurry":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_FLURRY = true;
-					break;
-				case "InMobi":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_INMOBI = true;
-					break;
-				case "TabJoy":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_TABJOY = true;
-					break;
-				case "Vungle":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_VUNGLE = true;
-					break;
-				case "Chartboost":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_CHARTBOOST = true;
-					break;
-				case "Supersonic":
-					Globals.DEBUG_VIDEOADS_PROVIDERS_SUPERSONIC = true;
-					break;
+					switch (enumerator2.Current)
+					{
+					case "AdColony":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_ADCOLONY = true;
+						break;
+					case "Flurry":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_FLURRY = true;
+						break;
+					case "InMobi":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_INMOBI = true;
+						break;
+					case "TabJoy":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_TABJOY = true;
+						break;
+					case "Vungle":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_VUNGLE = true;
+						break;
+					case "Chartboost":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_CHARTBOOST = true;
+						break;
+					case "Supersonic":
+						Globals.DEBUG_VIDEOADS_PROVIDERS_SUPERSONIC = true;
+						break;
+					}
 				}
 			}
 			DebugSettingsPopup.RefreshVideoAds = true;
 			break;
+		}
 		case DebugSetting.FPSTargetFramerate:
 			if (PopupList.value == "Default")
 			{

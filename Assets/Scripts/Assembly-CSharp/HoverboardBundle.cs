@@ -161,7 +161,7 @@ public class HoverboardBundle : MonoBehaviour
 	private GameObject InstatiateAndParentModelPrefab(GameObject prefab)
 	{
 		GameObject gameObject = UnityEngine.Object.Instantiate(prefab);
-		gameObject.transform.parent = transform;
+		gameObject.transform.parent = base.transform;
 		gameObject.transform.localPosition = Vector3.zero;
 		gameObject.transform.localRotation = Quaternion.identity;
 		gameObject.transform.localScale = Vector3.one;

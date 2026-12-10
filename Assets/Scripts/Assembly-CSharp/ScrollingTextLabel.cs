@@ -21,7 +21,7 @@ public class ScrollingTextLabel : MonoBehaviour
 		_labelBaseColor = label.color;
 		if (_destroyOnDisable)
 		{
-			NGUITools.Destroy(gameObject);
+			NGUITools.Destroy(base.gameObject);
 		}
 	}
 
@@ -74,7 +74,7 @@ public class ScrollingTextLabel : MonoBehaviour
 		_isScrolling = false;
 		if (destroyWhenDone)
 		{
-			NGUITools.Destroy(gameObject);
+			NGUITools.Destroy(base.gameObject);
 		}
 	}
 }

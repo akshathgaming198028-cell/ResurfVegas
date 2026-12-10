@@ -220,11 +220,11 @@ public class MemoryLog
 		UIScreenController.Instance.ClosePopup();
 		UIScreenController.Instance.ClosePopup();
 		yield return StartWaitForRealSeconds(1f);
-		for (int i = 0; i < 3; i++)
+		for (int k = 0; k < 3; k++)
 		{
 			if (RUN_UI_BENCHMARK)
 			{
-				for (int j = 0; j < 10; j++)
+				for (int l = 0; l < 10; l++)
 				{
 					int startLogIndex = _logMemory.Length;
 					yield return CoroutineUtil.StartCoroutine(UIBenchmark());
@@ -239,7 +239,7 @@ public class MemoryLog
 				int logLength2 = _logMemory.Length - startLogIndex2;
 				string time = GetFormattedTime(180);
 			}
-			if (i + 1 == 3)
+			if (k + 1 == 3)
 			{
 				_endMemory = LogCurrentMemoryUsage();
 			}
@@ -257,10 +257,10 @@ public class MemoryLog
 		logResults.AppendLine();
 		logResults.AppendFormat("Max: {0}", _maxMemory);
 		string[] results = logResults.ToString().Split('\n');
-		for (int k = 0; k < results.Length; k++)
+		for (int j = 0; j < results.Length; j++)
 		{
 		}
-		for (int l = 0; l < _rawDataLogs.Count; l++)
+		for (int i = 0; i < _rawDataLogs.Count; i++)
 		{
 		}
 		DeviceUtility.ShowNativePopup("Benchmark results", logResults.ToString(), "OK");

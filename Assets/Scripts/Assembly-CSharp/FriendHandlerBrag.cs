@@ -350,7 +350,7 @@ public class FriendHandlerBrag : MonoBehaviour
 
 	public void ShowFriendList()
 	{
-		Transform parent = transform.parent;
+		Transform parent = base.transform.parent;
 		bool flag = false;
 		Friend[] array = SocialManager.instance.FriendsSortedByScore();
 		Globals.LogInState loginState = Globals.GetLoginState();

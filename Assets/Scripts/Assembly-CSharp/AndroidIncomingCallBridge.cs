@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class AndroidIncomingCallBridge : MonoBehaviour
@@ -9,6 +10,7 @@ public class AndroidIncomingCallBridge : MonoBehaviour
 
 	private AndroidJavaObject _androidBridge;
 
+	[method: MethodImpl(32)]
 	public event IncomingCallEvent onPhoneStateChanged;
 
 	public static AndroidIncomingCallBridge CreatePlugin()
@@ -28,9 +30,9 @@ public class AndroidIncomingCallBridge : MonoBehaviour
 
 	private void _callback_onAudioStateChanged(string isModeNormal)
 	{
-		if (onPhoneStateChanged != null)
+		if (this.onPhoneStateChanged != null)
 		{
-			onPhoneStateChanged(isModeNormal);
+			this.onPhoneStateChanged(isModeNormal);
 		}
 	}
 

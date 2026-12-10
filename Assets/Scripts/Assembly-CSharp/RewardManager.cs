@@ -41,7 +41,7 @@ public static class RewardManager
 
 	public static void AddRewardToUnlock(CelebrationReward reward, bool shouldSaveToDisk = true)
 	{
-		if (reward.CelebrationRewardOrigin != CelebrationRewardOrigin.Notset && reward.rewardType != CelebrationRewardType._notset)
+		if (reward.CelebrationRewardOrigin != 0 && reward.rewardType != 0)
 		{
 			AddMysteryBoxToUnlock(reward, shouldSaveToDisk);
 		}

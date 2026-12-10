@@ -22,7 +22,7 @@ public class UISlideInSpinner : UISlideIn
 
 	private void SetupSlidein(string message)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		messageLabel.text = message;
 		SlideIn();
 	}

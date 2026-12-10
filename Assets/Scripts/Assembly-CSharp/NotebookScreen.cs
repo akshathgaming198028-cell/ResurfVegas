@@ -51,7 +51,7 @@ public class NotebookScreen : UIScreen
 		}
 		if (uIRoot == null)
 		{
-			uIRoot = NGUITools.FindInParents<UIRoot>(gameObject);
+			uIRoot = NGUITools.FindInParents<UIRoot>(base.gameObject);
 		}
 		if (!isOnLoadScreen && UIScreen.IsScreenHeightOutOfProportion() && background != null && decal != null)
 		{

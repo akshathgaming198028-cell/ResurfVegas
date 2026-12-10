@@ -173,7 +173,7 @@ namespace Ionic.Zlib
 			{
 				_streamMode = StreamMode.Writer;
 			}
-			else if (_streamMode != StreamMode.Writer)
+			else if (_streamMode != 0)
 			{
 				throw new ZlibException("Cannot Write after Reading.");
 			}

@@ -44,7 +44,7 @@ public class UIToggledComponents : MonoBehaviour
 
 	public void Toggle()
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			for (int i = 0; i < activate.Count; i++)
 			{

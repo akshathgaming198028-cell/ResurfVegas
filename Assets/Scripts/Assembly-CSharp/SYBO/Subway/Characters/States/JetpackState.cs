@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Utilities;
 using SYBO.Subway.Coins;
@@ -258,10 +259,13 @@ namespace SYBO.Subway.Characters.States
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event OnActivateTurboHeadstartDelegate OnActivateTurboHeadstart;
 
+		[method: MethodImpl(32)]
 		public event OnDeactivateTurboHeadstartDelegate OnDeactivateTurboHeadstart;
 
+		[method: MethodImpl(32)]
 		public event OnHidTurboHeadstartButtonsDelegate OnHidTurboHeadstartButtons;
 
 		protected override void Awake()
@@ -360,9 +364,9 @@ namespace SYBO.Subway.Characters.States
 			if (_isHeadStart)
 			{
 				float duration = PlayerInfo.Instance.GetPowerupDuration(_powerupType) - flyAheadDuration;
-				if (OnActivateTurboHeadstart != null)
+				if (this.OnActivateTurboHeadstart != null)
 				{
-					OnActivateTurboHeadstart();
+					this.OnActivateTurboHeadstart();
 				}
 				_headStartSpeed = PlayerInfo.Instance.GetPowerupSpeed(_powerupType);
 				_headStartDistance = duration * _headStartSpeed;
@@ -394,7 +398,7 @@ namespace SYBO.Subway.Characters.States
 			landingZ = _character.z + _jetpackDistanceCorrected;
 			float cameraZ = _character.z;
 			_startTime = Time.time;
-			float percentageThroughMovement = GetRatioRemainingForFlyAhead();
+			float percentageThroughMovement2 = GetRatioRemainingForFlyAhead();
 			_game.SetCurrentSpeed(_jetpackSpeed);
 			if (!_isHeadStart)
 			{
@@ -407,23 +411,23 @@ namespace SYBO.Subway.Characters.States
 				OnFlyAheadStart();
 			}
 			bool hasExploded = false;
-			while (percentageThroughMovement < 1f)
+			while (percentageThroughMovement2 < 1f)
 			{
 				if (!_canActivateLongHeadstart)
 				{
 					_canActivateLongHeadstart = true;
 				}
-				Vector3 currentCameraOffset = Vector3.Lerp(startCameraOffset, cameraOffset, Mathf.SmoothStep(0f, 1f, percentageThroughMovement));
-				float characterAimOffset = Mathf.Lerp(startCameraAimOffset, cameraAimOffset, Mathf.SmoothStep(0f, 1f, percentageThroughMovement));
+				Vector3 currentCameraOffset = Vector3.Lerp(startCameraOffset, cameraOffset, Mathf.SmoothStep(0f, 1f, percentageThroughMovement2));
+				float characterAimOffset = Mathf.Lerp(startCameraAimOffset, cameraAimOffset, Mathf.SmoothStep(0f, 1f, percentageThroughMovement2));
 				_character.z += _jetpackSpeed * Time.deltaTime;
-				Vector3 pivot = Route.GetPosition(_character.x, _character.z) + Vector3.up * (startY + (flyHeight - startY) * Mathf.SmoothStep(0f, 1f, percentageThroughMovement));
+				Vector3 pivot = Route.GetPosition(_character.x, _character.z) + Vector3.up * (startY + (flyHeight - startY) * Mathf.SmoothStep(0f, 1f, percentageThroughMovement2));
 				_characterTransform.position = pivot;
 				smoothCameraX.Update();
 				smoothCameraX.Target = _character.CurrentTransformPosition.x * 0.9f;
 				cameraZ += ((!_isHeadStart) ? _game.CurrentLevelSpeed : _jetpackSpeed) * Time.deltaTime;
 				Vector3 cameraPositionEnd = new Vector3(smoothCameraX.Value, pivot.y, _character.z) + currentCameraOffset;
 				Vector3 cameraTargetEnd = new Vector3(smoothCameraX.Value, pivot.y, pivot.z) + Vector3.up * characterAimOffset;
-				float warpedRatio = flyAhead.cameraMovement.Evaluate(percentageThroughMovement);
+				float warpedRatio = flyAhead.cameraMovement.Evaluate(percentageThroughMovement2);
 				Vector3 cameraPositionNew = Vector3.Lerp(cameraPositionStart, cameraPositionEnd, warpedRatio);
 				Vector3 cameraTargetNew = Vector3.Lerp(cameraTargetStart, cameraTargetEnd, warpedRatio);
 				cameraPositionNew.x = smoothCameraX.Value;
@@ -432,7 +436,7 @@ namespace SYBO.Subway.Characters.States
 				_characterCamera.Target = cameraTargetNew;
 				if (OnFlyAheadUpdate != null)
 				{
-					OnFlyAheadUpdate(percentageThroughMovement);
+					OnFlyAheadUpdate(percentageThroughMovement2);
 				}
 				if (!hasExploded && pivot.y > _character.SubwayMaxY && _character.IsInsideSubway)
 				{
@@ -443,22 +447,22 @@ namespace SYBO.Subway.Characters.States
 				}
 				_game.UpdateMeters();
 				yield return null;
-				percentageThroughMovement = GetRatioRemainingForFlyAhead();
+				percentageThroughMovement2 = GetRatioRemainingForFlyAhead();
 			}
 			_character.CharacterTrigger.enabled = true;
 			_startTime = Time.time;
-			for (percentageThroughMovement = GetRatioRemainingForFlying(); percentageThroughMovement < 1f; percentageThroughMovement = GetRatioRemainingForFlying())
+			for (percentageThroughMovement2 = GetRatioRemainingForFlying(); percentageThroughMovement2 < 1f; percentageThroughMovement2 = GetRatioRemainingForFlying())
 			{
-				if (percentageThroughMovement > 0.8f && !_deactivateTurboHeadstart && OnHidTurboHeadstartButtons != null)
+				if (percentageThroughMovement2 > 0.8f && !_deactivateTurboHeadstart && this.OnHidTurboHeadstartButtons != null)
 				{
-					OnHidTurboHeadstartButtons();
+					this.OnHidTurboHeadstartButtons();
 				}
-				if (percentageThroughMovement > 0.9f && !_deactivateTurboHeadstart)
+				if (percentageThroughMovement2 > 0.9f && !_deactivateTurboHeadstart)
 				{
 					_deactivateTurboHeadstart = true;
-					if (OnDeactivateTurboHeadstart != null)
+					if (this.OnDeactivateTurboHeadstart != null)
 					{
-						OnDeactivateTurboHeadstart();
+						this.OnDeactivateTurboHeadstart();
 					}
 				}
 				if (_isHeadStart)
@@ -672,7 +676,7 @@ namespace SYBO.Subway.Characters.States
 		{
 			float fov_start = _characterCamera.Camera.fieldOfView;
 			float fov_end = (RunningState.Instance.cameraFOV + megaHeadstartFOV) / _characterCamera.Camera.aspect;
-			StartCoroutine(pTween.To(trasitionTime, (float t) =>
+			StartCoroutine(pTween.To(trasitionTime, delegate(float t)
 			{
 				_characterCamera.Camera.fieldOfView = Mathf.Lerp(fov_start, fov_end, t);
 			}));
@@ -694,7 +698,7 @@ namespace SYBO.Subway.Characters.States
 			{
 				fov_end = RunningState.Instance.cameraFOV / _characterCamera.Camera.aspect;
 			}
-			StartCoroutine(pTween.To(trasitionTime, (float t) =>
+			StartCoroutine(pTween.To(trasitionTime, delegate(float t)
 			{
 				if (Game.Instance.CharacterState == Game.Instance.RunningState || Game.Instance.CharacterState == Game.Instance.JetpackState)
 				{

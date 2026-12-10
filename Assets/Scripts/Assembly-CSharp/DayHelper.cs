@@ -200,7 +200,7 @@ public class DayHelper : MonoBehaviour
 		}
 		else
 		{
-			SDebug.LogError("Day was not set properly.", gameObject);
+			SDebug.LogError("Day was not set properly.", base.gameObject);
 		}
 	}
 }

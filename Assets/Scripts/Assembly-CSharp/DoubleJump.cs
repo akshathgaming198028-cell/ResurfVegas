@@ -47,18 +47,18 @@ public class DoubleJump : CharacterModifier
 	public override IEnumerator Begin()
 	{
 		GameStats.Instance.pickedUpPowerups++;
-		Paused = false;
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleJump);
-		float duration = Powerup.timeLeft;
+		base.Paused = false;
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleJump);
+		float duration = base.Powerup.timeLeft;
 		StartDoubleJump();
 		stop = StopSignal.DONT_STOP;
-		while (Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
 		{
-			ratio = Powerup.timeLeft / duration;
+			ratio = base.Powerup.timeLeft / duration;
 			yield return null;
 		}
 		StopDoubleJump();
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}
@@ -66,7 +66,7 @@ public class DoubleJump : CharacterModifier
 
 	public override void ExpireSoon()
 	{
-		Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
+		base.Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
 	}
 
 	public override void Reset()
@@ -99,7 +99,7 @@ public class DoubleJump : CharacterModifier
 
 	public void StartDoubleJump()
 	{
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleJump);
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.doubleJump);
 		UIScreenController.Instance.messageHelper.ShowMessage(Strings.Get(Upgrades.upgrades[PowerupType.doubleJump].name), true);
 		doubleJumpEnabled = true;
 		character.IsDoubleJumping = true;
@@ -111,7 +111,7 @@ public class DoubleJump : CharacterModifier
 
 	public void StopDoubleJump()
 	{
-		Paused = false;
+		base.Paused = false;
 		doubleJumpEnabled = false;
 		character.IsDoubleJumping = false;
 		if (character.CharacterModel.DoubleJumpers != null)

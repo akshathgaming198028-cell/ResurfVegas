@@ -13,13 +13,13 @@ public class UIMessageHelper : MonoBehaviour
 	{
 		_label = GetComponent<UILabel>();
 		_label.alpha = 0f;
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 	}
 
 	public void ShowMessage(string message, bool bigText = false)
 	{
 		_wasPermanentlyHidden = false;
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		_label.enabled = true;
 		_label.text = message;
 		_label.color = shownColor;
@@ -50,7 +50,7 @@ public class UIMessageHelper : MonoBehaviour
 		yield return new WaitForSeconds(0.5f);
 		_label.text = string.Empty;
 		_label.transform.localScale = scaleFrom;
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 		UIScreenController.Instance.ReadyForNextMessage();
 	}
 

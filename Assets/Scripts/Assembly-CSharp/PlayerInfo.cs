@@ -3107,12 +3107,12 @@ public class PlayerInfo
 	public void OldTrophySpawned(OldTrophies.Trophy trophy)
 	{
 		Stat stat = StatForTrophyType(trophy);
-		Statistics statistics2;
-		Statistics statistics = (statistics2 = _stats);
-		Stat stat3;
-		Stat stat2 = (stat3 = stat);
-		int num = statistics2[stat3];
-		statistics[stat2] = num + 1;
+		Statistics statistics;
+		Statistics statistics2 = (statistics = _stats);
+		Stat stat2;
+		Stat stat3 = (stat2 = stat);
+		int num = statistics[stat2];
+		statistics2[stat3] = num + 1;
 	}
 
 	public bool shouldSpawnTrophy(OldTrophies.Trophy trophy)
@@ -3503,10 +3503,10 @@ public class PlayerInfo
 		{
 			Dictionary<PowerupType, int> upgradeAmounts;
 			Dictionary<PowerupType, int> dictionary = (upgradeAmounts = _upgradeAmounts);
-			PowerupType key2;
-			PowerupType key = (key2 = type);
-			int num = upgradeAmounts[key2];
-			dictionary[key] = num - 1;
+			PowerupType key;
+			PowerupType key2 = (key = type);
+			int num = upgradeAmounts[key];
+			dictionary[key2] = num - 1;
 			_dirty = true;
 			Action<PowerupType, int> action = onPowerupAmountChanged;
 			if (action != null)
@@ -3529,10 +3529,10 @@ public class PlayerInfo
 		{
 			Dictionary<PowerupType, int> upgradeAmounts;
 			Dictionary<PowerupType, int> dictionary = (upgradeAmounts = _upgradeAmounts);
-			PowerupType key2;
-			PowerupType key = (key2 = type);
-			int num = upgradeAmounts[key2];
-			dictionary[key] = num + amount;
+			PowerupType key;
+			PowerupType key2 = (key = type);
+			int num = upgradeAmounts[key];
+			dictionary[key2] = num + amount;
 			_dirty = true;
 			Action<PowerupType, int> action = onPowerupAmountChanged;
 			if (action != null)

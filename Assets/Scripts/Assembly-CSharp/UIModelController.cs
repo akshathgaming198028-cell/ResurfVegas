@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using SYBO.Subway;
 using SYBO.Subway.Info;
 using UnityEngine;
@@ -108,8 +109,10 @@ public class UIModelController : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnChangedCurrentlyShownCharacter;
 
+	[method: MethodImpl(32)]
 	public static event Action OnChangedCurrentlyShownHoverboard;
 
 	public void ActivateGameOverModel()
@@ -188,7 +191,7 @@ public class UIModelController : MonoBehaviour
 			string modelName = Characters.characterData[(Characters.CharacterType)PlayerInfo.Instance.currentCharacter].modelName;
 			Game.Instance.Character.CharacterModel.ChangeCharacterModel(modelName, PlayerInfo.Instance.currentThemeIndex, false, true);
 		}
-		Action onChangedCurrentlyShownCharacter = OnChangedCurrentlyShownCharacter;
+		Action onChangedCurrentlyShownCharacter = UIModelController.OnChangedCurrentlyShownCharacter;
 		if (onChangedCurrentlyShownCharacter != null)
 		{
 			onChangedCurrentlyShownCharacter();
@@ -210,7 +213,7 @@ public class UIModelController : MonoBehaviour
 		_currentlyShownModel = (Characters.CharacterType)PlayerInfo.Instance.currentCharacter;
 		_currentlyShownThemeIndex = PlayerInfo.Instance.currentThemeIndex;
 		_ActivateModel(_currentlyShownModel, _currentlyShownThemeIndex, screen);
-		Action onChangedCurrentlyShownHoverboard = OnChangedCurrentlyShownHoverboard;
+		Action onChangedCurrentlyShownHoverboard = UIModelController.OnChangedCurrentlyShownHoverboard;
 		if (onChangedCurrentlyShownHoverboard != null)
 		{
 			onChangedCurrentlyShownHoverboard();
@@ -221,7 +224,7 @@ public class UIModelController : MonoBehaviour
 	{
 		GameObject hoverboardGameObject = _cachedActiveModel.GetHoverboardGameObject();
 		HoverboardModelPreviewFactory.Instance.ChangeHoverboard(currentlyShownBoard, hoverboardGameObject, _cachedActiveModel.CharacterAnimation, willUpdateAnimation, willAllowSignatureAnimation, boardAbility);
-		Action onChangedCurrentlyShownHoverboard = OnChangedCurrentlyShownHoverboard;
+		Action onChangedCurrentlyShownHoverboard = UIModelController.OnChangedCurrentlyShownHoverboard;
 		if (onChangedCurrentlyShownHoverboard != null)
 		{
 			onChangedCurrentlyShownHoverboard();
@@ -231,7 +234,7 @@ public class UIModelController : MonoBehaviour
 	public void SelectCurrentlyShownBoard(Hoverboards.BoardType boardType)
 	{
 		PlayerInfo.Instance.currentHoverboard = boardType;
-		Action onChangedCurrentlyShownHoverboard = OnChangedCurrentlyShownHoverboard;
+		Action onChangedCurrentlyShownHoverboard = UIModelController.OnChangedCurrentlyShownHoverboard;
 		if (onChangedCurrentlyShownHoverboard != null)
 		{
 			onChangedCurrentlyShownHoverboard();
@@ -433,13 +436,13 @@ public class UIModelController : MonoBehaviour
 	{
 		CharacterAnimationControl _charAnimCtrl = model.GetComponentInChildren<CharacterAnimationControl>();
 		model.transform.localPosition = CHAR_FROM_POS;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / 3.5f;
-			factor = Mathf.Clamp01(factor);
-			float animCurveFactor = celebrationBackgroundHelper.GetBragCelebrationAnimationCurveValue(factor);
-			float inverseFactor = 1f - factor;
+			factor2 += Time.deltaTime / 3.5f;
+			factor2 = Mathf.Clamp01(factor2);
+			float animCurveFactor = celebrationBackgroundHelper.GetBragCelebrationAnimationCurveValue(factor2);
+			float inverseFactor = 1f - factor2;
 			celebrationBackgroundHelper.SetParticleAnimationSpeed(Mathf.Lerp(0.5f, 3.5f, inverseFactor));
 			float runFactor = Mathf.Clamp(inverseFactor, 0.45f, 1f);
 			_charAnimCtrl.Play();
@@ -469,14 +472,14 @@ public class UIModelController : MonoBehaviour
 		Vector3 offset2BgRotationCharScreen = new Vector3(35f, 0f, 0f);
 		Vector3 offset3BgRotationCharScreen = new Vector3(35f, -30f, 0f);
 		int index = 0;
-		Vector3 currentRotation = new Vector3(0f, 0f, 0f);
-		Vector3 currentOffset = new Vector3(0f, 0f, 0f);
-		Vector3 currentBackgroundRotationOffset = new Vector3(0f, 0f, 0f);
-		Vector3 currentCharPosition = new Vector3(0f, 0f, 0f);
+		Vector3 currentRotation2 = new Vector3(0f, 0f, 0f);
+		Vector3 currentOffset2 = new Vector3(0f, 0f, 0f);
+		Vector3 currentBackgroundRotationOffset2 = new Vector3(0f, 0f, 0f);
+		Vector3 currentCharPosition2 = new Vector3(0f, 0f, 0f);
 		if (_currentActivatedScreenModel == ModelScreen.CelebrationHighScore)
 		{
-			currentBackgroundRotationOffset = new Vector3(0f, 0f, 350f);
-			UpdateCelebrationRotation(go, rotation3CharWithBoard, charWithBoardPosition, offset3PosBoard, currentBackgroundRotationOffset, celebrationShouldAnimateStripes, _isCelebrationBackgroundRotating);
+			currentBackgroundRotationOffset2 = new Vector3(0f, 0f, 350f);
+			UpdateCelebrationRotation(go, rotation3CharWithBoard, charWithBoardPosition, offset3PosBoard, currentBackgroundRotationOffset2, celebrationShouldAnimateStripes, _isCelebrationBackgroundRotating);
 			yield break;
 		}
 		while (true)
@@ -486,50 +489,50 @@ public class UIModelController : MonoBehaviour
 			case 0:
 				if (_isCelebrationCharacterScreen)
 				{
-					currentRotation = rotation1character;
-					currentOffset = offset1PosCharacter;
-					currentBackgroundRotationOffset = offset1BgRotationCharScreen;
-					currentCharPosition = charPosition;
+					currentRotation2 = rotation1character;
+					currentOffset2 = offset1PosCharacter;
+					currentBackgroundRotationOffset2 = offset1BgRotationCharScreen;
+					currentCharPosition2 = charPosition;
 				}
 				else
 				{
-					currentRotation = rotation1CharWithBoard;
-					currentOffset = offset1PosBoard;
-					currentCharPosition = charWithBoardPosition;
+					currentRotation2 = rotation1CharWithBoard;
+					currentOffset2 = offset1PosBoard;
+					currentCharPosition2 = charWithBoardPosition;
 				}
 				break;
 			case 1:
 				if (_isCelebrationCharacterScreen)
 				{
-					currentRotation = rotation2character;
-					currentOffset = offset2PosCharacter;
-					currentBackgroundRotationOffset = offset2BgRotationCharScreen;
-					currentCharPosition = charPosition;
+					currentRotation2 = rotation2character;
+					currentOffset2 = offset2PosCharacter;
+					currentBackgroundRotationOffset2 = offset2BgRotationCharScreen;
+					currentCharPosition2 = charPosition;
 				}
 				else
 				{
-					currentRotation = rotation2CharWithBoard;
-					currentOffset = offset2PosBoard;
-					currentCharPosition = charWithBoardPosition;
+					currentRotation2 = rotation2CharWithBoard;
+					currentOffset2 = offset2PosBoard;
+					currentCharPosition2 = charWithBoardPosition;
 				}
 				break;
 			default:
 				if (_isCelebrationCharacterScreen)
 				{
-					currentRotation = rotation3character;
-					currentOffset = offset3PosCharacter;
-					currentBackgroundRotationOffset = offset3BgRotationCharScreen;
-					currentCharPosition = charPosition;
+					currentRotation2 = rotation3character;
+					currentOffset2 = offset3PosCharacter;
+					currentBackgroundRotationOffset2 = offset3BgRotationCharScreen;
+					currentCharPosition2 = charPosition;
 				}
 				else
 				{
-					currentRotation = rotation3CharWithBoard;
-					currentOffset = offset3PosBoard;
-					currentCharPosition = charWithBoardPosition;
+					currentRotation2 = rotation3CharWithBoard;
+					currentOffset2 = offset3PosBoard;
+					currentCharPosition2 = charWithBoardPosition;
 				}
 				break;
 			}
-			UpdateCelebrationRotation(go, currentRotation, currentCharPosition, currentOffset, currentBackgroundRotationOffset, celebrationShouldAnimateStripes, _isCelebrationBackgroundRotating);
+			UpdateCelebrationRotation(go, currentRotation2, currentCharPosition2, currentOffset2, currentBackgroundRotationOffset2, celebrationShouldAnimateStripes, _isCelebrationBackgroundRotating);
 			index++;
 			yield return new WaitForSeconds(2.5f);
 		}
@@ -568,7 +571,7 @@ public class UIModelController : MonoBehaviour
 		{
 			_cachedActiveModel = null;
 		}
-		if (screen != ModelScreen.Character)
+		if (screen != 0)
 		{
 			ClearScreenAnchor(ModelScreen.Character);
 		}

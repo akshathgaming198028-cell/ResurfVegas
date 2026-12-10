@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace SYBO.Common
@@ -39,6 +40,7 @@ namespace SYBO.Common
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<SafeAnimationEventEventArgs> OnSafeAnimationEvent;
 
 		public SafeAnimation(Animation animation, bool loggingEnabled)
@@ -185,9 +187,9 @@ namespace SYBO.Common
 		private void RaiseOnSafeAnimationEvent(string methodName, object message = null)
 		{
 			string message2 = methodName + "() " + message;
-			if (OnSafeAnimationEvent != null)
+			if (this.OnSafeAnimationEvent != null)
 			{
-				OnSafeAnimationEvent(this, new SafeAnimationEventEventArgs(message2));
+				this.OnSafeAnimationEvent(this, new SafeAnimationEventEventArgs(message2));
 			}
 		}
 	}

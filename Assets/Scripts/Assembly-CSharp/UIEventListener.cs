@@ -65,7 +65,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onSubmit != null)
 		{
-			onSubmit(gameObject);
+			onSubmit(base.gameObject);
 		}
 	}
 
@@ -73,7 +73,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onClick != null)
 		{
-			onClick(gameObject);
+			onClick(base.gameObject);
 		}
 	}
 
@@ -81,7 +81,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onDoubleClick != null)
 		{
-			onDoubleClick(gameObject);
+			onDoubleClick(base.gameObject);
 		}
 	}
 
@@ -89,7 +89,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onHover != null)
 		{
-			onHover(gameObject, isOver);
+			onHover(base.gameObject, isOver);
 		}
 	}
 
@@ -97,7 +97,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onPress != null)
 		{
-			onPress(gameObject, isPressed);
+			onPress(base.gameObject, isPressed);
 		}
 	}
 
@@ -105,7 +105,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onSelect != null)
 		{
-			onSelect(gameObject, selected);
+			onSelect(base.gameObject, selected);
 		}
 	}
 
@@ -113,7 +113,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onScroll != null)
 		{
-			onScroll(gameObject, delta);
+			onScroll(base.gameObject, delta);
 		}
 	}
 
@@ -121,7 +121,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (onDragStart != null)
 		{
-			onDragStart(gameObject);
+			onDragStart(base.gameObject);
 		}
 	}
 
@@ -129,7 +129,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (onDrag != null)
 		{
-			onDrag(gameObject, delta);
+			onDrag(base.gameObject, delta);
 		}
 	}
 
@@ -137,7 +137,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onDragOver != null)
 		{
-			onDragOver(gameObject);
+			onDragOver(base.gameObject);
 		}
 	}
 
@@ -145,7 +145,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onDragOut != null)
 		{
-			onDragOut(gameObject);
+			onDragOut(base.gameObject);
 		}
 	}
 
@@ -153,7 +153,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (onDragEnd != null)
 		{
-			onDragEnd(gameObject);
+			onDragEnd(base.gameObject);
 		}
 	}
 
@@ -161,7 +161,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onDrop != null)
 		{
-			onDrop(gameObject, go);
+			onDrop(base.gameObject, go);
 		}
 	}
 
@@ -169,7 +169,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onKey != null)
 		{
-			onKey(gameObject, key);
+			onKey(base.gameObject, key);
 		}
 	}
 
@@ -177,7 +177,7 @@ public class UIEventListener : MonoBehaviour
 	{
 		if (isColliderEnabled && onTooltip != null)
 		{
-			onTooltip(gameObject, show);
+			onTooltip(base.gameObject, show);
 		}
 	}
 

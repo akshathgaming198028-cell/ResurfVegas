@@ -35,10 +35,10 @@ public class SpringPosition : MonoBehaviour
 
 	private void Start()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 		if (updateScrollView)
 		{
-			mSv = NGUITools.FindInParents<UIScrollView>(gameObject);
+			mSv = NGUITools.FindInParents<UIScrollView>(base.gameObject);
 		}
 	}
 
@@ -56,7 +56,7 @@ public class SpringPosition : MonoBehaviour
 			{
 				mTrans.position = target;
 				NotifyListeners();
-				enabled = false;
+				base.enabled = false;
 			}
 		}
 		else
@@ -70,7 +70,7 @@ public class SpringPosition : MonoBehaviour
 			{
 				mTrans.localPosition = target;
 				NotifyListeners();
-				enabled = false;
+				base.enabled = false;
 			}
 		}
 		if (mSv != null)

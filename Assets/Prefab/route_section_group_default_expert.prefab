@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1267278618762965}
+  m_IsPrefabParent: 1
+--- !u!1 &1267278618762965
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4955807241385608}
+  - 114: {fileID: 114594355351884558}
+  m_Layer: 0
+  m_Name: route_section_group_default_expert
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4955807241385608
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1267278618762965}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114594355351884558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1267278618762965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c311ae1bb29dd99b4a345c44f86ac259, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _routeSections:
+  - Weight: 10
+    Prefab: {fileID: 114054646272601084, guid: b4dad42b742651f438f9984cff059f34, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114101904779060600, guid: c239d3a82ad7b47498a20d5cf1b4cf58, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114917476316108187, guid: a1ad88b369ea96b4299c55341d1991e4, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114276776828925575, guid: 2fe94f22605e7f3429e261f82a610e59, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114696178714446715, guid: 8c5ba629d75faa74b8cc18e116070fd8, type: 2}
+  - Weight: 10
+    Prefab: {fileID: 114833452455964185, guid: b3a34117852e6da4ca6684952a720d2a, type: 2}

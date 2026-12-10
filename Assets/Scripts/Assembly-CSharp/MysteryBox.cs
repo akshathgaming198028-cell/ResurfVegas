@@ -592,7 +592,7 @@ public static class MysteryBox
 		{
 			if (availableCharacterTokens.Count <= 0)
 			{
-				celebrationReward = ((mysteryBoxType != Type.Normal) ? SUPERMYSTERYBOX_CONSOLATION_REWARD : MYSTERYBOX_CONSOLATION_REWARD);
+				celebrationReward = ((mysteryBoxType != 0) ? SUPERMYSTERYBOX_CONSOLATION_REWARD : MYSTERYBOX_CONSOLATION_REWARD);
 			}
 			else
 			{
@@ -605,7 +605,7 @@ public static class MysteryBox
 		{
 			if (availableTrophyList.Count <= 0)
 			{
-				celebrationReward = ((mysteryBoxType != Type.Normal) ? SUPERMYSTERYBOX_CONSOLATION_REWARD : MYSTERYBOX_CONSOLATION_REWARD);
+				celebrationReward = ((mysteryBoxType != 0) ? SUPERMYSTERYBOX_CONSOLATION_REWARD : MYSTERYBOX_CONSOLATION_REWARD);
 			}
 			else
 			{
@@ -625,10 +625,10 @@ public static class MysteryBox
 	public static int GetMegaJackpotAmount(Type mysteryBoxType)
 	{
 		int num = 0;
-		num = ((mysteryBoxType != Type.Normal) ? OnlineSettings.instance.GetValue("event_jackpot_supermysterybox_value", 1500000) : OnlineSettings.instance.GetValue("event_jackpot_mysterybox_value", 900000));
+		num = ((mysteryBoxType != 0) ? OnlineSettings.instance.GetValue("event_jackpot_supermysterybox_value", 1500000) : OnlineSettings.instance.GetValue("event_jackpot_mysterybox_value", 900000));
 		if (num <= 0)
 		{
-			num = ((mysteryBoxType != Type.Normal) ? 1500000 : 900000);
+			num = ((mysteryBoxType != 0) ? 1500000 : 900000);
 		}
 		return num;
 	}

@@ -1204,7 +1204,7 @@ namespace Ionic.Zlib
 			if (status == INIT_STATE)
 			{
 				int num2 = Z_DEFLATED + (w_bits - 8 << 4) << 8;
-				int num3 = (int)((compressionLevel - 1) & (CompressionLevel)0xFF) >> 1;
+				int num3 = (int)((compressionLevel - 1) & (CompressionLevel)255) >> 1;
 				if (num3 > 3)
 				{
 					num3 = 3;
@@ -1223,7 +1223,7 @@ namespace Ionic.Zlib
 					pending[pendingCount++] = (byte)((_codec._Adler32 & 0xFF000000u) >> 24);
 					pending[pendingCount++] = (byte)((_codec._Adler32 & 0xFF0000) >> 16);
 					pending[pendingCount++] = (byte)((_codec._Adler32 & 0xFF00) >> 8);
-					pending[pendingCount++] = (byte)(_codec._Adler32 & 0xFF);
+					pending[pendingCount++] = (byte)(_codec._Adler32 & 0xFFu);
 				}
 				_codec._Adler32 = Adler.Adler32(0u, null, 0, 0);
 			}
@@ -1245,7 +1245,7 @@ namespace Ionic.Zlib
 				_codec.Message = _ErrorMessage[7];
 				throw new ZlibException("status == FINISH_STATE && _codec.AvailableBytesIn != 0");
 			}
-			if (_codec.AvailableBytesIn != 0 || lookahead != 0 || (flush != FlushType.None && status != FINISH_STATE))
+			if (_codec.AvailableBytesIn != 0 || lookahead != 0 || (flush != 0 && status != FINISH_STATE))
 			{
 				BlockState blockState = DeflateFunction(flush);
 				if (blockState == BlockState.FinishStarted || blockState == BlockState.FinishDone)
@@ -1297,7 +1297,7 @@ namespace Ionic.Zlib
 			pending[pendingCount++] = (byte)((_codec._Adler32 & 0xFF000000u) >> 24);
 			pending[pendingCount++] = (byte)((_codec._Adler32 & 0xFF0000) >> 16);
 			pending[pendingCount++] = (byte)((_codec._Adler32 & 0xFF00) >> 8);
-			pending[pendingCount++] = (byte)(_codec._Adler32 & 0xFF);
+			pending[pendingCount++] = (byte)(_codec._Adler32 & 0xFFu);
 			_codec.flush_pending();
 			Rfc1950BytesEmitted = true;
 			return (pendingCount == 0) ? 1 : 0;

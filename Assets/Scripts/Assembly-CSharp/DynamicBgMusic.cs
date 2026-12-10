@@ -31,14 +31,14 @@ public class DynamicBgMusic : MonoBehaviour
 
 	private void Awake()
 	{
-		masterSource = gameObject.AddComponent<AudioSource>();
+		masterSource = base.gameObject.AddComponent<AudioSource>();
 		masterSource.loop = true;
 		masterSource.clip = masterClip;
 		masterSource.volume = masterSourceVolume;
 		masterSource.Play();
 		for (int i = 0; i < audioSources.Length; i++)
 		{
-			audioSources[i] = gameObject.AddComponent<AudioSource>();
+			audioSources[i] = base.gameObject.AddComponent<AudioSource>();
 			audioSources[i].clip = audioClips[Random.Range(0, audioClips.Length)];
 			audioSources[i].loop = true;
 			if (Random.Range(0, 1) == 0)
@@ -84,31 +84,31 @@ public class DynamicBgMusic : MonoBehaviour
 			audioSources[audioSourceID].clip = FindNotYetPlayingLoop();
 			audioSources[audioSourceID].time = masterSource.time;
 			audioSources[audioSourceID].Play();
-			float counter = 0f;
-			float startFade = audioSources[audioSourceID].volume;
-			float fadeSpeed = 1f / Random.Range(minFadeTime, maxFadeTime);
-			float targetVolume = Random.Range(minPlayingVolume, maxPlayingVolume);
-			while (counter < 1f)
+			float counter2 = 0f;
+			float startFade2 = audioSources[audioSourceID].volume;
+			float fadeSpeed2 = 1f / Random.Range(minFadeTime, maxFadeTime);
+			float targetVolume2 = Random.Range(minPlayingVolume, maxPlayingVolume);
+			while (counter2 < 1f)
 			{
-				float nowValue = Mathf.Lerp(startFade, targetVolume, counter);
-				audioSources[audioSourceID].volume = nowValue;
-				counter += Time.deltaTime * fadeSpeed;
+				float nowValue2 = Mathf.Lerp(startFade2, targetVolume2, counter2);
+				audioSources[audioSourceID].volume = nowValue2;
+				counter2 += Time.deltaTime * fadeSpeed2;
 				yield return null;
 			}
-			audioSources[audioSourceID].volume = targetVolume;
+			audioSources[audioSourceID].volume = targetVolume2;
 			yield return new WaitForSeconds(Random.Range(minPlayingTime, maxPlayingTime));
-			counter = 0f;
-			startFade = audioSources[audioSourceID].volume;
-			fadeSpeed = 1f / Random.Range(minFadeTime, maxFadeTime);
-			targetVolume = 0f;
-			while (counter < 1f)
+			counter2 = 0f;
+			startFade2 = audioSources[audioSourceID].volume;
+			fadeSpeed2 = 1f / Random.Range(minFadeTime, maxFadeTime);
+			targetVolume2 = 0f;
+			while (counter2 < 1f)
 			{
-				float nowValue = Mathf.Lerp(startFade, targetVolume, counter);
-				audioSources[audioSourceID].volume = nowValue;
-				counter += Time.deltaTime * fadeSpeed;
+				float nowValue2 = Mathf.Lerp(startFade2, targetVolume2, counter2);
+				audioSources[audioSourceID].volume = nowValue2;
+				counter2 += Time.deltaTime * fadeSpeed2;
 				yield return 0;
 			}
-			audioSources[audioSourceID].volume = targetVolume;
+			audioSources[audioSourceID].volume = targetVolume2;
 			yield return new WaitForSeconds(Random.Range(minPauseTime, maxPauseTime));
 		}
 	}

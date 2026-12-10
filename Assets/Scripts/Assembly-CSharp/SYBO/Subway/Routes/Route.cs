@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Utilities;
 using SYBO.Subway.Characters;
 using SYBO.Subway.Routes.Builders;
@@ -105,16 +106,22 @@ namespace SYBO.Subway.Routes
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<CharacterEntryStartedEventArgs> OnCharacterEntryStarted;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<CharacterEntrySkippedEventArgs> OnCharacterEntrySkipped;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<CharacterEnteredEventArgs> OnCharacterEntered;
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnCharacterEnteredLanded;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<CharacterExitedEventArgs> OnCharacterExited;
 
+		[method: MethodImpl(32)]
 		public event EventHandler OnDestructing;
 
 		public virtual void Initialize(RouteManager routeManager, Vector3 originPosition, SectionSpawnMode sectionSpawnMode, ChunkBuildMode chunkBuildMode, RouteType previousRouteType, SyboRandom randomGenerator)
@@ -131,9 +138,9 @@ namespace SYBO.Subway.Routes
 
 		protected virtual void OnDestroy()
 		{
-			if (OnDestructing != null)
+			if (this.OnDestructing != null)
 			{
-				OnDestructing(this, EventArgs.Empty);
+				this.OnDestructing(this, EventArgs.Empty);
 			}
 			if (_character != null)
 			{
@@ -168,18 +175,18 @@ namespace SYBO.Subway.Routes
 		public virtual void CharacterStartEntryTransition(Route fromRoute, Route toRoute)
 		{
 			HasCharacterStartedEntryTransition = true;
-			if (OnCharacterEntryStarted != null)
+			if (this.OnCharacterEntryStarted != null)
 			{
-				OnCharacterEntryStarted(this, new CharacterEntryStartedEventArgs(fromRoute, toRoute));
+				this.OnCharacterEntryStarted(this, new CharacterEntryStartedEventArgs(fromRoute, toRoute));
 			}
 		}
 
 		public virtual void NotifyCharacterEntrySkipped()
 		{
 			CharacterSkippedEntry = true;
-			if (OnCharacterEntrySkipped != null)
+			if (this.OnCharacterEntrySkipped != null)
 			{
-				OnCharacterEntrySkipped(this, new CharacterEntrySkippedEventArgs(HasCharacterStartedEntryTransition));
+				this.OnCharacterEntrySkipped(this, new CharacterEntrySkippedEventArgs(HasCharacterStartedEntryTransition));
 			}
 		}
 
@@ -218,22 +225,22 @@ namespace SYBO.Subway.Routes
 
 		public override string ToString()
 		{
-			return name;
+			return base.name;
 		}
 
 		protected virtual void RaiseOnCharacterEntered(CharacterEnteredEventArgs args)
 		{
-			if (OnCharacterEntered != null)
+			if (this.OnCharacterEntered != null)
 			{
-				OnCharacterEntered(this, args);
+				this.OnCharacterEntered(this, args);
 			}
 		}
 
 		protected virtual void RaiseOnCharacterExited(CharacterExitedEventArgs args)
 		{
-			if (OnCharacterExited != null)
+			if (this.OnCharacterExited != null)
 			{
-				OnCharacterExited(this, args);
+				this.OnCharacterExited(this, args);
 			}
 		}
 
@@ -245,9 +252,9 @@ namespace SYBO.Subway.Routes
 			}
 			_characterEnteredAndLanded = true;
 			_character.OnLanding -= Character_OnLanding;
-			if (OnCharacterEnteredLanded != null)
+			if (this.OnCharacterEnteredLanded != null)
 			{
-				OnCharacterEnteredLanded(this, EventArgs.Empty);
+				this.OnCharacterEnteredLanded(this, EventArgs.Empty);
 			}
 		}
 	}

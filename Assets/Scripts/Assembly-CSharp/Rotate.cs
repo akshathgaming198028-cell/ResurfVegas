@@ -12,7 +12,7 @@ public class Rotate : MonoBehaviour
 
 	private void Start()
 	{
-		m_trans = gameObject.transform;
+		m_trans = base.gameObject.transform;
 	}
 
 	private void Update()

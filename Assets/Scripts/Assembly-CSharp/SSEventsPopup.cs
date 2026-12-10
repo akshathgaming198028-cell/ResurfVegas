@@ -352,7 +352,7 @@ public class SSEventsPopup : UIScreen
 		}
 		SSEventType activeEventType = _activeEventManager.GetEventType();
 		DisableAllStates();
-		if (activeEventType != SSEventType.None)
+		if (activeEventType != 0)
 		{
 			if (activeEventType != SSEventType.RouteEvent)
 			{
@@ -463,7 +463,7 @@ public class SSEventsPopup : UIScreen
 				return;
 			}
 			Characters.Model model = Characters.characterData[characterType.Value];
-			CharacterModelPreviewFactory.Instance.GetEventScreenModel(model.modelName, 0, (GameObject lC) =>
+			CharacterModelPreviewFactory.Instance.GetEventScreenModel(model.modelName, 0, delegate(GameObject lC)
 			{
 				_limitedCharacter = lC;
 				if (!(_limitedCharacter == null))
@@ -686,9 +686,9 @@ public class SSEventsPopup : UIScreen
 	{
 		yield return new WaitForEndOfFrame();
 		Vector3 trackerPos = tracker.transform.position;
-		Vector3 pixelPos = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
-		pixelPos = new Vector3(pixelPos.x, pixelPos.y, 1f);
-		Vector3 worldPos = UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos);
+		Vector3 pixelPos2 = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
+		pixelPos2 = new Vector3(pixelPos2.x, pixelPos2.y, 1f);
+		Vector3 worldPos = UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos2);
 		objectToPosition.transform.position = worldPos;
 		objectToPosition.transform.localPosition = objectToPosition.transform.localPosition + positionOffset;
 		objectToPosition.transform.localRotation = Quaternion.Euler(newRotation);

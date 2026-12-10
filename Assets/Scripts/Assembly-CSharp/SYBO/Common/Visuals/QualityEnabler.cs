@@ -24,9 +24,9 @@ namespace SYBO.Common.Visuals
 		public void ApplyQuality()
 		{
 			bool flag = SingletonMonobehavior<QualityManager>.Instance.IsSupported(_feature);
-			if (flag != gameObject.activeSelf)
+			if (flag != base.gameObject.activeSelf)
 			{
-				gameObject.SetActive(flag);
+				base.gameObject.SetActive(flag);
 			}
 			if (flag && SingletonMonobehavior<QualityManager>.Instance.PrewarmParticleSystems(_feature))
 			{

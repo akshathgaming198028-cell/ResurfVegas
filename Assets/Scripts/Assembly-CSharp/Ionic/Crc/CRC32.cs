@@ -114,7 +114,7 @@ namespace Ionic.Crc
 				}
 				else
 				{
-					uint num3 = (_register & 0xFF) ^ b;
+					uint num3 = (_register & 0xFFu) ^ b;
 					_register = (_register >> 8) ^ crc32Table[num3];
 				}
 			}
@@ -130,7 +130,7 @@ namespace Ionic.Crc
 			}
 			else
 			{
-				uint num2 = (_register & 0xFF) ^ b;
+				uint num2 = (_register & 0xFFu) ^ b;
 				_register = (_register >> 8) ^ crc32Table[num2];
 			}
 		}
@@ -146,7 +146,7 @@ namespace Ionic.Crc
 				}
 				else
 				{
-					uint num2 = (_register & 0xFF) ^ b;
+					uint num2 = (_register & 0xFFu) ^ b;
 					_register = (_register >> 8) ^ crc32Table[(num2 < 0) ? (num2 + 256) : num2];
 				}
 			}
@@ -155,10 +155,10 @@ namespace Ionic.Crc
 		private static uint ReverseBits(uint data)
 		{
 			uint num = data;
-			num = ((num & 0x55555555) << 1) | ((num >> 1) & 0x55555555);
-			num = ((num & 0x33333333) << 2) | ((num >> 2) & 0x33333333);
-			num = ((num & 0xF0F0F0F) << 4) | ((num >> 4) & 0xF0F0F0F);
-			return (num << 24) | ((num & 0xFF00) << 8) | ((num >> 8) & 0xFF00) | (num >> 24);
+			num = ((num & 0x55555555) << 1) | ((num >> 1) & 0x55555555u);
+			num = ((num & 0x33333333) << 2) | ((num >> 2) & 0x33333333u);
+			num = ((num & 0xF0F0F0F) << 4) | ((num >> 4) & 0xF0F0F0Fu);
+			return (num << 24) | ((num & 0xFF00) << 8) | ((num >> 8) & 0xFF00u) | (num >> 24);
 		}
 
 		private static byte ReverseBits(byte data)

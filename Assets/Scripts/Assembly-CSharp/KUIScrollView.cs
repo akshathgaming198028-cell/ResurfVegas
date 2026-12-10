@@ -26,11 +26,11 @@ public class KUIScrollView : UIScrollView
 			}
 			Vector4 baseClipRegion = mPanel.baseClipRegion;
 			Bounds bounds = this.bounds;
-			if (canMoveHorizontally && bounds.size.x > baseClipRegion.z)
+			if (base.canMoveHorizontally && bounds.size.x > baseClipRegion.z)
 			{
 				return true;
 			}
-			if (canMoveVertically && bounds.size.y > baseClipRegion.w)
+			if (base.canMoveVertically && bounds.size.y > baseClipRegion.w)
 			{
 				return true;
 			}

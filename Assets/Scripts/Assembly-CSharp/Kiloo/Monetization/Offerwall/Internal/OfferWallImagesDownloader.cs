@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Kiloo.Plugins.DeviceUtility;
 using UnityEngine;
 
@@ -39,7 +40,13 @@ namespace Kiloo.Monetization.Offerwall.Internal
 			}
 		}
 
-		public static event Action<bool, T> _onImageDownloaded = null;
+		[method: MethodImpl(32)]
+		public static event Action<bool, T> _onImageDownloaded;
+
+		static OfferWallImagesDownloader()
+		{
+			OfferWallImagesDownloader<T>._onImageDownloaded = null;
+		}
 
 		public static void DownloadImagesForOffers(List<T> offers)
 		{
@@ -63,7 +70,7 @@ namespace Kiloo.Monetization.Offerwall.Internal
 			if (num > -1 && _cachedImages != null)
 			{
 				offer.texture = _cachedImages.ElementAt(num).texture;
-				Action<bool, T> onImageDownloaded = _onImageDownloaded;
+				Action<bool, T> onImageDownloaded = OfferWallImagesDownloader<T>._onImageDownloaded;
 				if (onImageDownloaded != null)
 				{
 					onImageDownloaded(true, offer);
@@ -126,11 +133,9 @@ namespace Kiloo.Monetization.Offerwall.Internal
 
 		private static void SaveTextureWithUrl(Texture2D texture, string url)
 		{
-			TextureUrl value = new TextureUrl
-			{
-				texture = texture,
-				url = url
-			};
+			TextureUrl value = default(TextureUrl);
+			value.texture = texture;
+			value.url = url;
 			if (_cachedImages == null)
 			{
 				_cachedImages = new NewestEntriesList<TextureUrl>();
@@ -150,7 +155,7 @@ namespace Kiloo.Monetization.Offerwall.Internal
 					SaveTextureWithUrl(imgDownloader.image, imgDownloader.url);
 				}
 				_downloadingQueue.Remove(val);
-				Action<bool, T> onImageDownloaded = _onImageDownloaded;
+				Action<bool, T> onImageDownloaded = OfferWallImagesDownloader<T>._onImageDownloaded;
 				if (onImageDownloaded != null)
 				{
 					onImageDownloaded(success, val);

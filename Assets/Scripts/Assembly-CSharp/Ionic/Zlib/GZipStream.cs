@@ -304,11 +304,11 @@ namespace Ionic.Zlib
 			byte b = 0;
 			if (Comment != null)
 			{
-				b ^= 0x10;
+				b = (byte)(b ^ 0x10u);
 			}
 			if (FileName != null)
 			{
-				b ^= 8;
+				b = (byte)(b ^ 8u);
 			}
 			array3[num4++] = b;
 			if (!LastModified.HasValue)

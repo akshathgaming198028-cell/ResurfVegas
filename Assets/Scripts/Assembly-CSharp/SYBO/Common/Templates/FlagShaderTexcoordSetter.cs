@@ -11,13 +11,13 @@ namespace SYBO.Common.Templates
 			MeshFilter component = GetComponent<MeshFilter>();
 			if (component == null)
 			{
-				SDebug.LogError(string.Format("FlagShaderTexcoordSetter missing MeshFilter on {0}", transform.GetLongName()), this);
+				SDebug.LogError(string.Format("FlagShaderTexcoordSetter missing MeshFilter on {0}", base.transform.GetLongName()), this);
 				return;
 			}
 			Mesh sharedMesh = component.sharedMesh;
 			if (sharedMesh == null)
 			{
-				SDebug.LogError(string.Format("FlagShaderTexcoordSetter missing a mesh on {0}", transform.GetLongName()), this);
+				SDebug.LogError(string.Format("FlagShaderTexcoordSetter missing a mesh on {0}", base.transform.GetLongName()), this);
 			}
 			else if (sharedMesh != null)
 			{

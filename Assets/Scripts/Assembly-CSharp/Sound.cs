@@ -74,7 +74,7 @@ public class Sound
 
 	public IEnumerator fadeOutAndStop(float duration)
 	{
-		return audioSource.fadeOut(duration, () =>
+		return audioSource.fadeOut(duration, delegate
 		{
 			Stop();
 		});

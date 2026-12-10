@@ -27,18 +27,18 @@ public class PlusMultiplier : CharacterModifier
 	public override IEnumerator Begin()
 	{
 		GameStats.Instance.pickedUpPowerups++;
-		Paused = false;
+		base.Paused = false;
 		stop = StopSignal.DONT_STOP;
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.plusMultiplier);
-		float duration = Powerup.timeLeft;
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.plusMultiplier);
+		float duration = base.Powerup.timeLeft;
 		StartPlusMultiplier();
-		while (Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft >= 0f && stop == StopSignal.DONT_STOP)
 		{
-			ratio = Powerup.timeLeft / duration;
+			ratio = base.Powerup.timeLeft / duration;
 			yield return null;
 		}
 		StopPlusMultiplier();
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}
@@ -46,7 +46,7 @@ public class PlusMultiplier : CharacterModifier
 
 	public override void ExpireSoon()
 	{
-		Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
+		base.Powerup.timeLeft = CharacterModifierCollection.TIME_LEFT_FOR_EXPIRE_SOON;
 	}
 
 	public override void Reset()
@@ -57,7 +57,7 @@ public class PlusMultiplier : CharacterModifier
 
 	public void StartPlusMultiplier()
 	{
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.plusMultiplier);
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.plusMultiplier);
 		UIScreenController.Instance.messageHelper.ShowMessage(Strings.Get(Upgrades.upgrades[PowerupType.plusMultiplier].name), true);
 		plusMultiplierEnabled = true;
 		ChangeTheMultiplier();

@@ -12,13 +12,13 @@ public class SetParticleZVelo : MonoBehaviour
 
 	private void Awake()
 	{
-		_particleSystem = gameObject.GetComponent<ParticleSystem>();
+		_particleSystem = base.gameObject.GetComponent<ParticleSystem>();
 		_game = Game.Instance;
 	}
 
 	private void Update()
 	{
-		transform.rotation = Quaternion.identity;
+		base.transform.rotation = Quaternion.identity;
 		if (_speedMultiplier > 0f)
 		{
 			_particleSystem.startSpeed = _game.CurrentSpeed * _speedMultiplier;

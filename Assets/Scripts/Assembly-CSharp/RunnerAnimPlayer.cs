@@ -61,8 +61,8 @@ public class RunnerAnimPlayer : AnimationSoundPlayer
 
 	public void Initialize()
 	{
-		TargetAnimation = gameObject.GetComponentInChildren<Animation>();
-		gameObject.GetComponentInChildren<AnimationEventBroadcaster>().SendPlayKeyframeAnimation += PlayKeyframeAnimation;
+		TargetAnimation = base.gameObject.GetComponentInChildren<Animation>();
+		base.gameObject.GetComponentInChildren<AnimationEventBroadcaster>().SendPlayKeyframeAnimation += PlayKeyframeAnimation;
 		game = Game.Instance;
 		AudioClips.Add(new KeyFrameAudio
 		{

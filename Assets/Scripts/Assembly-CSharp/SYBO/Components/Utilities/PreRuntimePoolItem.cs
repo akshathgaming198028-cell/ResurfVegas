@@ -19,11 +19,11 @@ namespace SYBO.Components.Utilities
 			if (!PoolManager.Pools.TryGetValue(poolName, out spawnPool))
 			{
 				string format = "PreRuntimePoolItem Error ('{0}'): No pool with the name '{1}' exists! Create one using the PoolManager Inspector interface or PoolManager.CreatePool().See the online docs for more information at http://docs.poolmanager.path-o-logical.com";
-				SDebug.LogError(string.Format(format, name, poolName));
+				SDebug.LogError(string.Format(format, base.name, poolName));
 			}
 			else
 			{
-				spawnPool.Add(transform, prefabName, despawnOnStart, !doNotReparent);
+				spawnPool.Add(base.transform, prefabName, despawnOnStart, !doNotReparent);
 			}
 		}
 	}

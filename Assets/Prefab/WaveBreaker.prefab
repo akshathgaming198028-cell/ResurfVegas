@@ -1,0 +1,250 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1989409538901577}
+  m_IsPrefabParent: 1
+--- !u!1 &1989409538901577
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4840926095993593}
+  - 114: {fileID: 114498648231368565}
+  - 33: {fileID: 33077248135919737}
+  - 23: {fileID: 23954856661289053}
+  m_Layer: 0
+  m_Name: WaveBreaker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4840926095993593
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1989409538901577}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114498648231368565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1989409538901577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7085b527947a953c8305086568d1d4b0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  defaultHoverboardAnimation: {fileID: 0}
+  runAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: 52abb993a1871bf4da2cb1d60fba571e, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 332cb519c942b1f4fa78c1aa0e657141, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 52abb993a1871bf4da2cb1d60fba571e, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  landAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: b7a24828778e7a84eaae2a035a889210, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  jumpAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: 73789690bdc60d24aa42780394a04114, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: fc20492ec35598d4087c77f5d682d983, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: d6a386ecb49bea24c8a08a34f3d2c893, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 96b6190b357690f428f3e1cdb61d8a8c, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 3008b56f295e4cc499aa683fceb9350d, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: d5920791540ae8847995f58c97f36043, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 8ea879d7755ba8f4ea1eacdfac1ffad1, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 03af7582f3e1ff54e8ed3f021006de55, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 03af7582f3e1ff54e8ed3f021006de55, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 8ea879d7755ba8f4ea1eacdfac1ffad1, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: d5920791540ae8847995f58c97f36043, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 69abcbd5c0ee3c34f83e33500e8885b7, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: bbd8a6c0ac0e5b943beceb418b44957b, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  hangtimeAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: 338532be6d05f5348b0ed5ad62daa049, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: fc20492ec35598d4087c77f5d682d983, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 941e26ab0ddb4eb4c9f1988ca5b6c195, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: d6a386ecb49bea24c8a08a34f3d2c893, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 202df77e43a72be41aa34817f9ad2b06, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 96b6190b357690f428f3e1cdb61d8a8c, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 3008b56f295e4cc499aa683fceb9350d, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 16a40c3445c162c499d298bbb8696626, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: cd54e7a21181e4c4d8bed34e763a32c5, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: d5920791540ae8847995f58c97f36043, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 8ea879d7755ba8f4ea1eacdfac1ffad1, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 03af7582f3e1ff54e8ed3f021006de55, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 03af7582f3e1ff54e8ed3f021006de55, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: ddcc2198b0976664680c215b072cecfd, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 8ea879d7755ba8f4ea1eacdfac1ffad1, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: d5920791540ae8847995f58c97f36043, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 69abcbd5c0ee3c34f83e33500e8885b7, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: bbd8a6c0ac0e5b943beceb418b44957b, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 3557da10c81dae4408fbfb88b96ee794, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  rollAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: 053cd29cf9020794b8f1994f350d6a5c, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 7c174cceafee2f54390fcfca25504b52, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  dodgeLeftAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: d0d547491bc17e145ad67f041fad43a2, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  dodgeRightAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: 140097e827d33ee4a9a3b760e2910f13, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  grindAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: 15625dced7032dd4b87b81469706b40d, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 009a6bdc88abd504e9097cc72ae9adf4, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 478f033ee66b6964389f140d26ca5dbd, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  grindLandAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: f184a6901ad7a834ab1ac5448fa244fe, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 36600efa70d86c0408dfeba837617bc9, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  - characterAnimationClip: {fileID: 7400000, guid: 30a8cc7e77dd3044dbd59961e7b4e359, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  getOnBoardAnimations:
+  - characterAnimationClip: {fileID: 7400000, guid: b5c7fda9c82b81e468872d344c20851d, type: 2}
+    hoverboardAnimationClip: {fileID: 0}
+  abilityAnimationLists:
+  - ability: 2
+    prio: 1
+    defaultHoverboardAnimation: {fileID: 0}
+    runAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: e34e00e0080ba8c4998d7df15d679daa, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    landAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 66141bcd3cd21a741b01dfb74f064b85, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    jumpAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 268142d5cb9a29a4babec3ce8aaf4b25, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    hangtimeAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 268142d5cb9a29a4babec3ce8aaf4b25, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    rollAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 46af94d94f66b9b47b44360e9c24fe56, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    dodgeLeftAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 67aa8e30f8f270c4abb8f8a1c6d0de37, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    dodgeRightAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: d2ce97d463dcce24895834412fc63e89, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    grindAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 2d1ff4e9e941d764ab0a558e51b39355, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    grindLandAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: 5a080a094efe24b46ac6fba09d15edd2, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+    getOnBoardAnimations:
+    - characterAnimationClip: {fileID: 7400000, guid: ae8534b62afb04747a5f62c812f5cdf5, type: 2}
+      hoverboardAnimationClip: {fileID: 0}
+--- !u!33 &33077248135919737
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1989409538901577}
+  m_Mesh: {fileID: 4300000, guid: 65acf667fb4788b4da402c0725274426, type: 2}
+--- !u!23 &23954856661289053
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1989409538901577}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 58fbad363bd2f604a9f9297e7fba64a4, type: 2}
+  m_SubsetIndices: []
+  m_StaticBatchRoot: {fileID: 0}
+  m_UseLightProbes: 0
+  m_ReflectionProbeUsage: 1
+  m_ProbeAnchor: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingOrder: 0

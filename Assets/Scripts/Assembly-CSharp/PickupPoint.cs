@@ -6,7 +6,7 @@ public class PickupPoint : MonoBehaviour
 
 	private void Awake()
 	{
-		_trackObject = gameObject.GetComponent<TrackObject>();
+		_trackObject = base.gameObject.GetComponent<TrackObject>();
 		_trackObject.OnActivate += OnActivate;
 		_trackObject.OnDeactivate += OnDeactivate;
 	}

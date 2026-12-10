@@ -179,7 +179,7 @@ public class UISprite : UIBasicSprite
 	{
 		get
 		{
-			Vector2 vector = pivotOffset;
+			Vector2 vector = base.pivotOffset;
 			float num = (0f - vector.x) * (float)mWidth;
 			float num2 = (0f - vector.y) * (float)mHeight;
 			float num3 = num + (float)mWidth;
@@ -190,7 +190,7 @@ public class UISprite : UIBasicSprite
 				int num6 = mSprite.paddingBottom;
 				int num7 = mSprite.paddingRight;
 				int num8 = mSprite.paddingTop;
-				if (mType != Type.Simple)
+				if (mType != 0)
 				{
 					float num9 = pixelSize;
 					if (num9 != 1f)
@@ -207,11 +207,11 @@ public class UISprite : UIBasicSprite
 				float num13 = 1f;
 				if (num10 > 0 && num11 > 0 && (mType == Type.Simple || mType == Type.Filled))
 				{
-					if ((num10 & 1) != 0)
+					if (((uint)num10 & (true ? 1u : 0u)) != 0)
 					{
 						num7++;
 					}
-					if ((num11 & 1) != 0)
+					if (((uint)num11 & (true ? 1u : 0u)) != 0)
 					{
 						num8++;
 					}
@@ -339,8 +339,8 @@ public class UISprite : UIBasicSprite
 			{
 				num2++;
 			}
-			width = num;
-			height = num2;
+			base.width = num;
+			base.height = num2;
 		}
 	}
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class UIHoverboardThemeShifter : MonoBehaviour
@@ -29,6 +30,7 @@ public class UIHoverboardThemeShifter : MonoBehaviour
 
 	private HoverboardManager.ScreenContext _context;
 
+	[method: MethodImpl(32)]
 	public event Action<int> OnClickedTheme;
 
 	private void Awake()
@@ -155,7 +157,7 @@ public class UIHoverboardThemeShifter : MonoBehaviour
 
 	public void DisableThemeShifter()
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 	}
 
 	public void UpdateThemeStates()
@@ -178,10 +180,10 @@ public class UIHoverboardThemeShifter : MonoBehaviour
 		{
 			PlayerInfo.Instance.HoverboardCustomizationData.SetThemeSeen(_cachedBoard, HoverboardThemes.GetThemeIdentifier(_cachedBoard, index - 1));
 		}
-		Action<int> onClickedTheme = OnClickedTheme;
+		Action<int> onClickedTheme = this.OnClickedTheme;
 		if (onClickedTheme != null)
 		{
-			OnClickedTheme(index);
+			this.OnClickedTheme(index);
 		}
 	}
 

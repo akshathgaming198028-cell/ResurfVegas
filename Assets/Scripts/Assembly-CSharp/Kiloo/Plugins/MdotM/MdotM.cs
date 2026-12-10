@@ -1,5 +1,6 @@
 #define ENABLE_ERROR_LOGS
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Plugins.MdotM.Internal;
 using UnityEngine;
 
@@ -9,16 +10,22 @@ namespace Kiloo.Plugins.MdotM
 	{
 		private static IMdotMPlatformBridge _platformBridge;
 
+		[method: MethodImpl(32)]
 		public static event MdotMLocationCallback onCacheInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event MdotMLocationCallback onFailToLoadInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event MdotMLocationCallback onDismissInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event MdotMLocationCallback onCloseInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event MdotMLocationCallback onClickInterstitial;
 
+		[method: MethodImpl(32)]
 		public static event MdotMLocationCallback onShowInterstitial;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -87,29 +94,29 @@ namespace Kiloo.Plugins.MdotM
 			}
 			if (_platformBridge != null)
 			{
-				_platformBridge.didCacheInterstitial += (string obj) =>
+				_platformBridge.didCacheInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onCacheInterstitial, obj);
+					TriggerEvent(MdotM.onCacheInterstitial, obj);
 				};
-				_platformBridge.didClickInterstitial += (string obj) =>
+				_platformBridge.didClickInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onClickInterstitial, obj);
+					TriggerEvent(MdotM.onClickInterstitial, obj);
 				};
-				_platformBridge.didCloseInterstitial += (string obj) =>
+				_platformBridge.didCloseInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onCloseInterstitial, obj);
+					TriggerEvent(MdotM.onCloseInterstitial, obj);
 				};
-				_platformBridge.didDismissInterstitial += (string obj) =>
+				_platformBridge.didDismissInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onDismissInterstitial, obj);
+					TriggerEvent(MdotM.onDismissInterstitial, obj);
 				};
-				_platformBridge.didFailToLoadInterstitial += (string obj) =>
+				_platformBridge.didFailToLoadInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onFailToLoadInterstitial, obj);
+					TriggerEvent(MdotM.onFailToLoadInterstitial, obj);
 				};
-				_platformBridge.didShowInterstitial += (string obj) =>
+				_platformBridge.didShowInterstitial += delegate(string obj)
 				{
-					TriggerEvent(onShowInterstitial, obj);
+					TriggerEvent(MdotM.onShowInterstitial, obj);
 				};
 				_platformBridge.StartSession(appId);
 			}

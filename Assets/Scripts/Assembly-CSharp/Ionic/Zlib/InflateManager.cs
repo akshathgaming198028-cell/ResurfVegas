@@ -155,7 +155,7 @@ namespace Ionic.Zlib
 					}
 					else
 					{
-						mode = (((num3 & 0x20) != 0) ? InflateManagerMode.DICT4 : InflateManagerMode.BLOCKS);
+						mode = ((((uint)num3 & 0x20u) != 0) ? InflateManagerMode.DICT4 : InflateManagerMode.BLOCKS);
 					}
 					break;
 				}

@@ -14,7 +14,7 @@ public class CenterAnchor : MonoBehaviour
 		{
 			if (useY)
 			{
-				transform.localPosition = new Vector3(transform.localPosition.x, num / 2f, transform.localPosition.z);
+				base.transform.localPosition = new Vector3(base.transform.localPosition.x, num / 2f, base.transform.localPosition.z);
 			}
 			hasInited = true;
 		}

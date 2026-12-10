@@ -322,12 +322,12 @@ public class CharacterRig : MonoBehaviour
 	{
 		characterAnimation = GetComponentInChildren<Animation>();
 		characterCustomization = GetComponent<CharacterCustomization>();
-		AnimationEventBroadcaster componentInChildren = gameObject.GetComponentInChildren<AnimationEventBroadcaster>();
+		AnimationEventBroadcaster componentInChildren = base.gameObject.GetComponentInChildren<AnimationEventBroadcaster>();
 		if (componentInChildren == null)
 		{
 			characterAnimation.gameObject.AddComponent<AnimationEventBroadcaster>();
 		}
-		SkinnedMeshRenderer[] componentsInChildren = gameObject.GetComponentsInChildren<SkinnedMeshRenderer>();
+		SkinnedMeshRenderer[] componentsInChildren = base.gameObject.GetComponentsInChildren<SkinnedMeshRenderer>();
 		SkinnedMeshRenderer[] array = componentsInChildren;
 		foreach (SkinnedMeshRenderer skinnedMeshRenderer in array)
 		{
@@ -359,7 +359,7 @@ public class CharacterRig : MonoBehaviour
 				rocketSkates.material = powerupMaterial;
 			}
 		}
-		Transform[] componentsInChildren2 = gameObject.GetComponentsInChildren<Transform>();
+		Transform[] componentsInChildren2 = base.gameObject.GetComponentsInChildren<Transform>();
 		Transform[] array2 = componentsInChildren2;
 		foreach (Transform transform in array2)
 		{
@@ -420,7 +420,7 @@ public class CharacterRig : MonoBehaviour
 				blendShapeController = transform;
 			}
 		}
-		avatarAnimations = gameObject.GetComponent<AvatarAnimations>();
+		avatarAnimations = base.gameObject.GetComponent<AvatarAnimations>();
 		avatarAnimations.Target = characterAnimation;
 		avatarAnimations.Head = headModel;
 		avatarAnimations.BlendshapeController = blendShapeController;

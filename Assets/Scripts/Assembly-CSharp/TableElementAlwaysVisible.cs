@@ -60,7 +60,7 @@ public class TableElementAlwaysVisible : MonoBehaviour
 	{
 		if (_scrollPanel == null)
 		{
-			_scrollPanel = NGUITools.FindInParents<UIPanel>(gameObject);
+			_scrollPanel = NGUITools.FindInParents<UIPanel>(base.gameObject);
 		}
 	}
 
@@ -123,7 +123,7 @@ public class TableElementAlwaysVisible : MonoBehaviour
 	public void ToggleButtonScale()
 	{
 		float num = (float)(_largestTweenHeight.to - _largestTweenHeight.from) / 2f;
-		float num2 = ((!WillExpand()) ? (gameObject.transform.localPosition.y + num) : (gameObject.transform.localPosition.y - num));
+		float num2 = ((!WillExpand()) ? (base.gameObject.transform.localPosition.y + num) : (base.gameObject.transform.localPosition.y - num));
 		float y = _scrollPanel.transform.localPosition.y;
 		float num3 = ((!WillExpand()) ? _largestTweenHeight.from : _largestTweenHeight.to);
 		float num4 = num2 - num3 / 2f;

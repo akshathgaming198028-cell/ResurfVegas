@@ -1,0 +1,349 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1514416815969510}
+  m_IsPrefabParent: 1
+--- !u!1 &1514416815969510
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4813473622845508}
+  - 114: {fileID: 114668981712611072}
+  - 111: {fileID: 111753502051003227}
+  - 114: {fileID: 114055132182958941}
+  - 114: {fileID: 114454369239717651}
+  - 114: {fileID: 114968776147703483}
+  m_Layer: 0
+  m_Name: LetterHuntDailyIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4813473622845508
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1514416815969510}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4731236531070184}
+  - {fileID: 4220314413480498}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114668981712611072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1514416815969510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62cbbc312ecad587513a34c07d82f476, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  Comment: "WARNING:\n* The 2 letter pickups are the only to have there own collider.\n* srivello created because the DailyLetterPickup (Old) needed one.\n* TBD: Remove the need for this collider after removing PickupSystem2014..."
+--- !u!111 &111753502051003227
+Animation:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1514416815969510}
+  m_Enabled: 1
+  m_Animation: {fileID: 7400000, guid: d34c156a4b320a043b6ad0f06d4e174e, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: d34c156a4b320a043b6ad0f06d4e174e, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 1
+--- !u!114 &114055132182958941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1514416815969510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99a580029b653ee3630cfce0f53544d4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _debugActivateOnStart: 0
+--- !u!114 &114454369239717651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1514416815969510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc9a92360e54d6987140b269a0f2a6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &114968776147703483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1514416815969510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9a2f6e9861caafb6ec60036c1a7588c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  pickupCollider: {fileID: 0}
+  meshRenderer: {fileID: 23227539893566923}
+  glow: {fileID: 114981370971965868}
+  LetterMesh: {fileID: 33432161719862951}
+  Letters:
+  - {fileID: 4300000, guid: f7ad5f277600c3c41a64bd5c9a8b4934, type: 2}
+  - {fileID: 4300000, guid: d567b74c4f92993428a19954f45f16d7, type: 2}
+  - {fileID: 4300000, guid: 981ffb788a796404eac5f138cc80aca5, type: 2}
+  - {fileID: 4300000, guid: 6bdf76befd84e2448b8f5a812a567045, type: 2}
+  - {fileID: 4300000, guid: de72c2edb4b3a6241b6817ef32bb9d59, type: 2}
+  - {fileID: 4300000, guid: ce456280acc3ef14e8ff20f3b05e64e2, type: 2}
+  - {fileID: 4300000, guid: f82efb631f9e98b449d26cc53f2f9c81, type: 2}
+  - {fileID: 4300000, guid: bfa6981a8cf89bf43861f82bc37680a9, type: 2}
+  - {fileID: 4300000, guid: a171f34efcc826d4e9a189efb9314a1d, type: 2}
+  - {fileID: 4300000, guid: 4f592dcc7755c42409aa4595b58bcd8d, type: 2}
+  - {fileID: 4300000, guid: 5a20ae26ed3ee6a4398b71eab53a9c84, type: 2}
+  - {fileID: 4300000, guid: e02586b8531aa3f41b548bb0f201e94e, type: 2}
+  - {fileID: 4300000, guid: 5cf1df699ed6c564dabc6f3965fc2eed, type: 2}
+  - {fileID: 4300000, guid: e090204aba7319e4c8313973c0f78b5e, type: 2}
+  - {fileID: 4300000, guid: 57f32360f98e5b64daf08b86adb9b26a, type: 2}
+  - {fileID: 4300000, guid: bdbd6af1aaf4a3f4581171aaa4f05469, type: 2}
+  - {fileID: 4300000, guid: 03a0fa7087f0f7e46a2344915298cc18, type: 2}
+  - {fileID: 4300000, guid: 84fdc2904f7e9814f8e2aa666cc3d110, type: 2}
+  - {fileID: 4300000, guid: 54158c23722ac4e45bbc5769c3505c85, type: 2}
+  - {fileID: 4300000, guid: 507e1349f0babf64c8259dd5f1a66dbc, type: 2}
+  - {fileID: 4300000, guid: 1086bb42b13470044be3fb3e2625489a, type: 2}
+  - {fileID: 4300000, guid: f1f8146b786b45343a65067cd5c25ba9, type: 2}
+  - {fileID: 4300000, guid: 42afbbfdb518e774fa211747efe24f8d, type: 2}
+  - {fileID: 4300000, guid: 251574f77255728408019238e37b3e18, type: 2}
+  - {fileID: 4300000, guid: 99476e1365a5ddb4cb4f9e6b7a9af514, type: 2}
+  - {fileID: 4300000, guid: 1879294d25187284ea642f08877b17a6, type: 2}
+  shouldSpawnParticles: 1
+--- !u!1 &1355557561491936
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4731236531070184}
+  m_Layer: 0
+  m_Name: PickupIconGeometry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4731236531070184
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1355557561491936}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4988066249971851}
+  m_Father: {fileID: 4813473622845508}
+  m_RootOrder: 0
+--- !u!1 &1881635806441013
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4988066249971851}
+  - 33: {fileID: 33432161719862951}
+  - 23: {fileID: 23227539893566923}
+  m_Layer: 0
+  m_Name: Letter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4988066249971851
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1881635806441013}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_Children: []
+  m_Father: {fileID: 4731236531070184}
+  m_RootOrder: 0
+--- !u!33 &33432161719862951
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1881635806441013}
+  m_Mesh: {fileID: 4300000, guid: f7ad5f277600c3c41a64bd5c9a8b4934, type: 2}
+--- !u!23 &23227539893566923
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1881635806441013}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 67cc1dcca02d8244ca077c4873abbeaf, type: 2}
+  m_SubsetIndices: []
+  m_StaticBatchRoot: {fileID: 0}
+  m_UseLightProbes: 0
+  m_ReflectionProbeUsage: 1
+  m_ProbeAnchor: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+--- !u!1 &1106241242726374
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4220314413480498}
+  - 114: {fileID: 114981370971965868}
+  m_Layer: 0
+  m_Name: Glow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4220314413480498
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1106241242726374}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4711919822615323}
+  m_Father: {fileID: 4813473622845508}
+  m_RootOrder: 1
+--- !u!114 &114981370971965868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1106241242726374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27110b9f63395a34fd92e99f26b6ce71, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!1 &1046715589597731
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4711919822615323}
+  - 111: {fileID: 111191911802601914}
+  - 33: {fileID: 33375908747856365}
+  - 23: {fileID: 23745565300512760}
+  m_Layer: 0
+  m_Name: powBoost
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4711919822615323
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1046715589597731}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_Children: []
+  m_Father: {fileID: 4220314413480498}
+  m_RootOrder: 0
+--- !u!111 &111191911802601914
+Animation:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1046715589597731}
+  m_Enabled: 1
+  m_Animation: {fileID: 7400000, guid: dbef1ee60d6d4ec4cb557bde85a795fe, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: a9391727accecf04cabba8a19c633c59, type: 2}
+  - {fileID: 7400000, guid: dbef1ee60d6d4ec4cb557bde85a795fe, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 1
+--- !u!33 &33375908747856365
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1046715589597731}
+  m_Mesh: {fileID: 4300000, guid: fcd0c2b310a524243a4dc26b5df038b1, type: 2}
+--- !u!23 &23745565300512760
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1046715589597731}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_Materials:
+  - {fileID: 2100000, guid: de09cad1ce40fed4989d8fe271f1306f, type: 2}
+  m_SubsetIndices: []
+  m_StaticBatchRoot: {fileID: 0}
+  m_UseLightProbes: 0
+  m_ReflectionProbeUsage: 1
+  m_ProbeAnchor: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingOrder: 0

@@ -77,7 +77,7 @@ public class CoinEarnerVideoAds : MonoBehaviour
 		_earnCurrencyProfileIndex = earnCurrencyProfileIndex;
 		_onClickDelegate = onClickDelegate;
 		_icon.spriteName = iconName;
-		gameObject.GetComponent<UIDragScrollView>().scrollView = _panel;
+		base.gameObject.GetComponent<UIDragScrollView>().scrollView = _panel;
 		GetVideoState();
 	}
 
@@ -107,7 +107,7 @@ public class CoinEarnerVideoAds : MonoBehaviour
 			Flurry.LogEventWithAParameter("Video Ads button clicked", "State", string.Concat(ButtonState.NoVideo, string.Empty));
 			_adsManagerInstance.TryCachingVideosAgain();
 		}
-		else if (_currentButtonState != ButtonState.Loading)
+		else if (_currentButtonState != 0)
 		{
 		}
 	}
@@ -206,7 +206,7 @@ public class CoinEarnerVideoAds : MonoBehaviour
 		{
 			UnityEngine.Object.Destroy(_btColor);
 		}
-		_btColor = gameObject.AddComponent<UIButtonColor>();
+		_btColor = base.gameObject.AddComponent<UIButtonColor>();
 		_btColor.tweenTarget = tweenTarget.gameObject;
 		_btColor.hover = GlobalColors.COLOR_WHITE;
 		_btColor.pressed = GlobalColors.COLOR_PRESSED;
@@ -217,7 +217,7 @@ public class CoinEarnerVideoAds : MonoBehaviour
 	{
 		_adsManagerInstance.AddOnVideoStateChangedHandler(GetVideoState);
 		_adsManagerInstance.AddOnKeyVideoWatchedChangedHandler(GetVideoState);
-		if (!(gameObject.GetComponent<UIDragScrollView>().scrollView != null))
+		if (!(base.gameObject.GetComponent<UIDragScrollView>().scrollView != null))
 		{
 		}
 	}

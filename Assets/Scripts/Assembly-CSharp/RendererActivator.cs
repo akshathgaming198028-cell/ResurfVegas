@@ -4,7 +4,7 @@ public class RendererActivator : MonoBehaviour
 {
 	public void Awake()
 	{
-		TrackObject trackObject = GetComponent<TrackObject>() ?? gameObject.AddComponent<TrackObject>();
+		TrackObject trackObject = GetComponent<TrackObject>() ?? base.gameObject.AddComponent<TrackObject>();
 		trackObject.OnActivate += OnActivate;
 		trackObject.OnDeactivate += OnDeactivate;
 		GetComponent<Renderer>().enabled = false;

@@ -29,7 +29,7 @@ namespace SYBO.Subway.Level.Placeholders
 
 		protected virtual void Initialize()
 		{
-			_transform = transform;
+			_transform = base.transform;
 			_initializers = GetComponents<IPlaceholderInitializer>();
 			_initialized = true;
 		}
@@ -44,7 +44,7 @@ namespace SYBO.Subway.Level.Placeholders
 
 		protected virtual void OnValidate()
 		{
-			PlaceholderLifecycle component = gameObject.GetComponent<PlaceholderLifecycle>();
+			PlaceholderLifecycle component = base.gameObject.GetComponent<PlaceholderLifecycle>();
 			if (component == null)
 			{
 				SDebug.LogError("No lifecycle2 for placeholder " + this.GetLongName(), this);
@@ -55,9 +55,9 @@ namespace SYBO.Subway.Level.Placeholders
 		{
 			InitializeCheck();
 			bool flag = false;
-			for (int i = 0; i < transform.childCount; i++)
+			for (int i = 0; i < base.transform.childCount; i++)
 			{
-				PlaceholderPrefab component = transform.GetChild(i).GetComponent<PlaceholderPrefab>();
+				PlaceholderPrefab component = base.transform.GetChild(i).GetComponent<PlaceholderPrefab>();
 				if (component != null)
 				{
 					flag = true;
@@ -82,7 +82,7 @@ namespace SYBO.Subway.Level.Placeholders
 				transform = PoolManager.Spawn(prefab);
 				if (transform == null)
 				{
-					SDebug.LogError("Placeholder on [" + name + "] failed to get object");
+					SDebug.LogError("Placeholder on [" + base.name + "] failed to get object");
 					return null;
 				}
 			}
@@ -174,9 +174,9 @@ namespace SYBO.Subway.Level.Placeholders
 			{
 				if (Application.isEditor)
 				{
-					for (int i = 0; i < transform.childCount; i++)
+					for (int i = 0; i < base.transform.childCount; i++)
 					{
-						Transform child = transform.GetChild(i);
+						Transform child = base.transform.GetChild(i);
 					}
 				}
 				return;

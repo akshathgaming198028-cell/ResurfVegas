@@ -23,13 +23,13 @@ namespace Kiloo.Common.Utility
 
 		public static void DrawCircle(Vector3 center, float radius)
 		{
-			Vector3 vector = center + new Vector3(radius, 0f, 0f);
+			Vector3 from = center + new Vector3(radius, 0f, 0f);
 			for (int i = 1; i <= 16; i++)
 			{
 				float f = (float)i / 16f * (float)Math.PI * 2f;
-				Vector3 vector2 = center + new Vector3(Mathf.Cos(f) * radius, 0f, Mathf.Sin(f) * radius);
-				Gizmos.DrawLine(vector, vector2);
-				vector = vector2;
+				Vector3 vector = center + new Vector3(Mathf.Cos(f) * radius, 0f, Mathf.Sin(f) * radius);
+				Gizmos.DrawLine(from, vector);
+				from = vector;
 			}
 		}
 	}

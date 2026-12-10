@@ -1,14 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &147589
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1952112843555211}
+  m_IsPrefabParent: 1
+--- !u!1 &1952112843555211
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 479954}
-  - 114: {fileID: 11409266}
+  - 4: {fileID: 4412088721258183}
+  - 114: {fileID: 114117237834227508}
   m_Layer: 0
   m_Name: miami
   m_TagString: Untagged
@@ -16,24 +27,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &479954
+--- !u!4 &4412088721258183
 Transform:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1952112843555211}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
---- !u!114 &11409266
+--- !u!114 &114117237834227508
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1952112843555211}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40a2a5f2f3786419cb30b409e5d95c4b, type: 3}
@@ -51,16 +62,16 @@ MonoBehaviour:
     ExtraMenuFXPrefab: {fileID: 0}
   - ability: 8
     baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: 8ba4256d3d480374e92537b419aff0f6, type: 2}
-    VanityFxPrefab: {fileID: 147589, guid: c982c9d25f05b9b48a712a552e1d5de0, type: 2}
-    VanityMenuFxPrefab: {fileID: 147589, guid: 17a218501e8509d4a982c6790bb829f9, type: 2}
+    modelPrefab: {fileID: 1173049939346688, guid: 6bf1215e4c101a14baa168f72b468cd3, type: 2}
+    VanityFxPrefab: {fileID: 1587933341350332, guid: f4bea6e622f06234e87191045384e614, type: 2}
+    VanityMenuFxPrefab: {fileID: 1452698215769108, guid: 0aa72f60f1d289041987423150baa5eb, type: 2}
     useDefaultmodel: 0
     useSuperSneakers: 0
     ExtraFXPrefab: {fileID: 0}
     ExtraMenuFXPrefab: {fileID: 0}
   - ability: 6
     baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: ac278bde49df5b5448ecadef070404c5, type: 2}
+    modelPrefab: {fileID: 1561306964950167, guid: 5d8223feee697dc4fa97554405140a29, type: 2}
     VanityFxPrefab: {fileID: 0}
     VanityMenuFxPrefab: {fileID: 0}
     useDefaultmodel: 0
@@ -68,16 +79,5 @@ MonoBehaviour:
     ExtraFXPrefab: {fileID: 0}
     ExtraMenuFXPrefab: {fileID: 0}
   boardType: 7
-  modelPrefab: {fileID: 147589, guid: 64bd654878ffbd147a04ee2262b78d73, type: 2}
+  modelPrefab: {fileID: 1910534104968859, guid: 2425843b0f3f6c447b3482f8732a4219, type: 2}
   previewModelPrefab: {fileID: 0}
---- !u!1001 &100100000
-Prefab:
-  serializedVersion: 2
-  m_ObjectHideFlags: 1
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 147589}
-  m_IsPrefabParent: 1

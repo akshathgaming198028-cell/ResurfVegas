@@ -8,12 +8,12 @@ public class Mirror : MonoBehaviour
 
 	private void Awake()
 	{
-		trackObject = GetComponent<TrackObject>() ?? gameObject.AddComponent<TrackObject>();
+		trackObject = GetComponent<TrackObject>() ?? base.gameObject.AddComponent<TrackObject>();
 		trackObject.OnActivate += OnActivate;
-		children = new Transform[transform.childCount];
-		for (int i = 0; i < transform.childCount; i++)
+		children = new Transform[base.transform.childCount];
+		for (int i = 0; i < base.transform.childCount; i++)
 		{
-			children[i] = transform.GetChild(i);
+			children[i] = base.transform.GetChild(i);
 		}
 	}
 

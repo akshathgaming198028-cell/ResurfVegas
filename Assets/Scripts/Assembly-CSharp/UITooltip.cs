@@ -50,12 +50,12 @@ public class UITooltip : MonoBehaviour
 
 	protected virtual void Start()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 		mWidgets = GetComponentsInChildren<UIWidget>();
 		mPos = mTrans.localPosition;
 		if (uiCamera == null)
 		{
-			uiCamera = NGUITools.FindCameraForLayer(gameObject.layer);
+			uiCamera = NGUITools.FindCameraForLayer(base.gameObject.layer);
 		}
 		SetAlpha(0f);
 	}

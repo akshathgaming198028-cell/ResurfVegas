@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Kiloo;
 using Kiloo.Common.Utility;
 using Kiloo.HTTP;
@@ -16,150 +15,6 @@ using UnityEngine;
 
 public class AssetBundleManager
 {
-	[CompilerGenerated]
-	private sealed class _003CCacheNeededAssetBundles_003Ec__Iterator19 : IDisposable, IEnumerator, IEnumerator<float>
-	{
-		internal Dictionary<string, int> _003CneededBundles_003E__0;
-
-		internal int _003CnShippedBundles_003E__1;
-
-		internal int _003CnBundlesProcessed_003E__2;
-
-		internal Dictionary<string, int>.KeyCollection.Enumerator _003C_0024s_59_003E__3;
-
-		internal string _003CbundleName_003E__4;
-
-		internal int _003CshippedVersion_003E__5;
-
-		internal float _003Cpercentage_003E__6;
-
-		internal int _0024PC;
-
-		internal float _0024current;
-
-		internal AssetBundleManager _003C_003Ef__this;
-
-		float IEnumerator<float>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return System_002ECollections_002EGeneric_002EIEnumerator_003Cfloat_003E_002Eget_Current();
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return _0024current;
-			}
-		}
-
-		[DebuggerHidden]
-		private float System_002ECollections_002EGeneric_002EIEnumerator_003Cfloat_003E_002Eget_Current()
-		{
-			return _0024current;
-		}
-
-		public bool MoveNext()
-		{
-			uint num = (uint)_0024PC;
-			_0024PC = -1;
-			bool flag = false;
-			switch (num)
-			{
-			case 0u:
-				_003CneededBundles_003E__0 = _003C_003Ef__this._versionControl.GetNeededBundles();
-				_003CnShippedBundles_003E__1 = _003CneededBundles_003E__0.Count;
-				_003CnBundlesProcessed_003E__2 = 0;
-				_003C_003Ef__this.succesfullyPrecached = 0;
-				_003C_003Ef__this.attemptingToPrecacheAmount = 0;
-				_003C_0024s_59_003E__3 = _003CneededBundles_003E__0.Keys.GetEnumerator();
-				num = 4294967293u;
-				goto case 1u;
-			case 1u:
-				try
-				{
-					switch (num)
-					{
-					default:
-						if (!_003C_0024s_59_003E__3.MoveNext())
-						{
-							break;
-						}
-						_003CbundleName_003E__4 = _003C_0024s_59_003E__3.Current;
-						_003CshippedVersion_003E__5 = _003C_003Ef__this._versionControl.GetAvailableShippedVersionForBundle(_003CbundleName_003E__4);
-						if (_003CshippedVersion_003E__5 >= 0)
-						{
-							if (!AssetBundleCache.IsAssetBundleCached(_003CbundleName_003E__4, _003CneededBundles_003E__0[_003CbundleName_003E__4]))
-							{
-								_003C_003Ef__this.attemptingToPrecacheAmount++;
-								if (_003C_003Ef__this.CacheAssetBundle(_003CbundleName_003E__4, _003C_003Ef__this._versionControl.GetAvailableShippedVersionForBundle(_003CbundleName_003E__4)))
-								{
-									_003C_003Ef__this.succesfullyPrecached++;
-								}
-							}
-						}
-						else if (!AssetBundleCache.IsAssetBundleCached(_003CbundleName_003E__4, AssetBundleVersionControl.Instance.GetLatestVersionForBundle(_003CbundleName_003E__4)))
-						{
-							_003C_003Ef__this.AddAssetBundleDownloadRequest(_003CbundleName_003E__4, _003C_003Ef__this._versionControl.GetLatestVersionForBundle(_003CbundleName_003E__4));
-						}
-						_003CnBundlesProcessed_003E__2++;
-						_003Cpercentage_003E__6 = (float)_003CnBundlesProcessed_003E__2 / (float)_003CnShippedBundles_003E__1;
-						_0024current = _003Cpercentage_003E__6;
-						_0024PC = 1;
-						flag = true;
-						goto IL_01fc;
-					}
-				}
-				finally
-				{
-					if (!flag)
-					{
-						((IDisposable)_003C_0024s_59_003E__3).Dispose();
-					}
-				}
-				_0024PC = -1;
-				goto default;
-			default:
-				{
-					return false;
-				}
-				IL_01fc:
-				return true;
-			}
-		}
-
-		[DebuggerHidden]
-		public void Dispose()
-		{
-			uint num = (uint)_0024PC;
-			_0024PC = -1;
-			switch (num)
-			{
-			case 1u:
-				try
-				{
-					break;
-				}
-				finally
-				{
-					((IDisposable)_003C_0024s_59_003E__3).Dispose();
-				}
-			case 0u:
-				break;
-			}
-		}
-
-		[DebuggerHidden]
-		public void Reset()
-		{
-			throw new NotSupportedException();
-		}
-	}
-
 	public const string COMPRESSION_SIGNATURE = "subway_bundles";
 
 	private const string ASSET_BUNDLE_RESOURCES_PATH = "AssetBundles";
@@ -305,14 +160,14 @@ public class AssetBundleManager
 	{
 		string text = Application.dataPath;
 		List<string> list = path.Split('\\').ToList();
-		for (int i = 0; i < Enumerable.Count(list, (string s) => s == ".."); i++)
+		for (int i = 0; i < list.Count((string s) => s == ".."); i++)
 		{
 			text = Directory.GetParent(text).FullName;
 		}
 		list.RemoveAll((string s) => s == "..");
-		for (int num = 0; num < list.Count; num++)
+		for (int j = 0; j < list.Count; j++)
 		{
-			text = Path.Combine(text, list[num]);
+			text = Path.Combine(text, list[j]);
 		}
 		return text;
 	}
@@ -408,13 +263,34 @@ public class AssetBundleManager
 		return assetBundle;
 	}
 
-	[DebuggerHidden]
 	public IEnumerator<float> CacheNeededAssetBundles()
 	{
-		//yield-return decompiler failed: Could not find currentField
-		_003CCacheNeededAssetBundles_003Ec__Iterator19 obj = new _003CCacheNeededAssetBundles_003Ec__Iterator19();
-		obj._003C_003Ef__this = this;
-		return obj;
+		Dictionary<string, int> neededBundles = _versionControl.GetNeededBundles();
+		int nShippedBundles = neededBundles.Count;
+		int nBundlesProcessed = 0;
+		succesfullyPrecached = 0;
+		attemptingToPrecacheAmount = 0;
+		foreach (string bundleName in neededBundles.Keys)
+		{
+			int shippedVersion = _versionControl.GetAvailableShippedVersionForBundle(bundleName);
+			if (shippedVersion >= 0)
+			{
+				if (!AssetBundleCache.IsAssetBundleCached(bundleName, neededBundles[bundleName]))
+				{
+					attemptingToPrecacheAmount++;
+					if (CacheAssetBundle(bundleName, _versionControl.GetAvailableShippedVersionForBundle(bundleName)))
+					{
+						succesfullyPrecached++;
+					}
+				}
+			}
+			else if (!AssetBundleCache.IsAssetBundleCached(bundleName, AssetBundleVersionControl.Instance.GetLatestVersionForBundle(bundleName)))
+			{
+				AddAssetBundleDownloadRequest(bundleName, _versionControl.GetLatestVersionForBundle(bundleName));
+			}
+			nBundlesProcessed++;
+			yield return (float)nBundlesProcessed / (float)nShippedBundles;
+		}
 	}
 
 	public void PerformAvailabilityCheck()

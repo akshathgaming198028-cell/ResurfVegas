@@ -20,8 +20,8 @@ public class ParticleFollow : MonoBehaviour
 
 	private void Awake()
 	{
-		baseRotation = transform.localEulerAngles;
-		gameObject.SetActive(false);
+		baseRotation = base.transform.localEulerAngles;
+		base.gameObject.SetActive(false);
 	}
 
 	private void OnEnable()
@@ -39,7 +39,7 @@ public class ParticleFollow : MonoBehaviour
 	private void LateUpdate()
 	{
 		Vector3 position = Target.position;
-		position.x = transform.position.x;
+		position.x = base.transform.position.x;
 		float num = Mathf.SmoothDamp(position.x, Target.position.x, ref tweenVelocity, TweenTime);
 		if (!float.IsNaN(num))
 		{
@@ -50,11 +50,11 @@ public class ParticleFollow : MonoBehaviour
 			tweenVelocity = 0f;
 			tweenRotVelocity = 0f;
 		}
-		transform.position = position;
+		base.transform.position = position;
 		Vector3 localEulerAngles = baseRotation;
 		localEulerAngles.y = Mathf.SmoothDampAngle(localEulerAngles.y, Target.localEulerAngles.y, ref tweenRotVelocity, RotationTweenTime);
 		float num2 = Mathf.Sin(SineOffset + Time.time * SineSpeed) * 5.5f;
 		localEulerAngles.y += num2;
-		transform.localEulerAngles = localEulerAngles;
+		base.transform.localEulerAngles = localEulerAngles;
 	}
 }

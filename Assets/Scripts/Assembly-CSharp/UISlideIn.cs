@@ -20,20 +20,20 @@ public class UISlideIn : MonoBehaviour
 
 	protected virtual void Start()
 	{
-		transform.localPosition = posOff;
-		gameObject.SetActive(false);
+		base.transform.localPosition = posOff;
+		base.gameObject.SetActive(false);
 	}
 
 	public void SetupSlideIn()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		SlideIn();
 	}
 
 	protected virtual void SlideIn(Action onDidShowCallback = null)
 	{
 		_onDidShowCallback = onDidShowCallback;
-		SpringPosition.Begin(gameObject, posOn, 10f).ignoreTimeScale = true;
+		SpringPosition.Begin(base.gameObject, posOn, 10f).ignoreTimeScale = true;
 		_slideOutTimer = 3f;
 		_readyForNextTimer = 1f;
 		StartCoroutine("InvokeDidShowCallback", 0.5f);
@@ -57,13 +57,13 @@ public class UISlideIn : MonoBehaviour
 
 	protected virtual void SlideOut()
 	{
-		SpringPosition.Begin(gameObject, posOff, 10f).ignoreTimeScale = true;
+		SpringPosition.Begin(base.gameObject, posOff, 10f).ignoreTimeScale = true;
 		_triggerReadyForNext = true;
 	}
 
 	protected virtual void ReadyForNewMessage()
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 		UIScreenController.Instance.ReadyForNextSlide();
 	}
 
@@ -96,9 +96,9 @@ public class UISlideIn : MonoBehaviour
 
 	public IEnumerator PreloadSlideIn()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		yield return null;
 		yield return null;
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 	}
 }

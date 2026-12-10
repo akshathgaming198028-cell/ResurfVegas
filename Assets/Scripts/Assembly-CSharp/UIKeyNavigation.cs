@@ -50,7 +50,7 @@ public class UIKeyNavigation : MonoBehaviour
 	{
 		get
 		{
-			if (enabled && gameObject.activeInHierarchy)
+			if (base.enabled && base.gameObject.activeInHierarchy)
 			{
 				Collider component = GetComponent<Collider>();
 				if (component != null)
@@ -78,7 +78,7 @@ public class UIKeyNavigation : MonoBehaviour
 		mStarted = true;
 		if (startsSelected && isColliderEnabled)
 		{
-			UICamera.hoveredObject = gameObject;
+			UICamera.hoveredObject = base.gameObject;
 		}
 	}
 
@@ -158,7 +158,7 @@ public class UIKeyNavigation : MonoBehaviour
 	{
 		Transform transform = base.transform;
 		myDir = transform.TransformDirection(myDir);
-		Vector3 center = GetCenter(gameObject);
+		Vector3 center = GetCenter(base.gameObject);
 		float num = float.MaxValue;
 		GameObject result = null;
 		for (int i = 0; i < list.size; i++)

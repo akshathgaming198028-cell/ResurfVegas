@@ -36,15 +36,7 @@ namespace Debugging
 			if ((double)_timeleft <= 0.0)
 			{
 				int deviceFreeMemory = DeviceUtility.GetDeviceFreeMemory();
-				Color color;
-				if (deviceFreeMemory >= 100)
-				{
-					color = Color.green;
-				}
-				else
-				{
-					color = ((deviceFreeMemory <= 50) ? Color.yellow : Color.red);
-				}
+				Color color = ((deviceFreeMemory >= 100) ? Color.green : ((deviceFreeMemory <= 50) ? Color.yellow : Color.red));
 				_label.text = string.Format("{0} MB Free", deviceFreeMemory);
 				_label.color = color;
 				_timeleft = UpdateInterval;

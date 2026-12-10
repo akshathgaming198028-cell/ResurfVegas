@@ -100,7 +100,7 @@ public class UpgradeHelper : MonoBehaviour
 		powerupIcon.cachedTransform.localPosition = localPosition;
 		titleLabel.text = Strings.Get(Upgrades.upgrades[type].name);
 		StringID description = Upgrades.upgrades[type].description;
-		descLabel.text = ((description != StringID.NULL) ? Strings.Get(description) : string.Empty);
+		descLabel.text = ((description != 0) ? Strings.Get(description) : string.Empty);
 		priceLabel.text = string.Empty + Upgrades.upgrades[type].getPrice(0);
 		animState = AnimState.Closed;
 		switch (type)
@@ -163,7 +163,7 @@ public class UpgradeHelper : MonoBehaviour
 		powerupIcon.cachedTransform.localPosition = localPosition;
 		titleLabel.text = Strings.Get(Upgrades.upgrades[type].name);
 		StringID description = Upgrades.upgrades[type].description;
-		descLabel.text = ((description != StringID.NULL) ? Strings.Get(description) : string.Empty);
+		descLabel.text = ((description != 0) ? Strings.Get(description) : string.Empty);
 		if (tierHelper != null)
 		{
 			tierHelper.SetupTiers(type);
@@ -174,8 +174,8 @@ public class UpgradeHelper : MonoBehaviour
 			if (_fullBG == null)
 			{
 				priceLabel.text = Strings.Get(StringID.UPGRADES_HELPER_FULL);
-				priceLabel.color = new Color(69f / 255f, 67f / 255f, 67f / 255f, 1f);
-				priceLabel.effectColor = new Color(218f / 255f, 218f / 255f, 218f / 255f, 1f);
+				priceLabel.color = new Color(23f / 85f, 0.2627451f, 0.2627451f, 1f);
+				priceLabel.effectColor = new Color(0.85490197f, 0.85490197f, 0.85490197f, 1f);
 				priceLabel.effectStyle = UILabel.Effect.Shadow;
 				priceLabel.pivot = UIWidget.Pivot.Top;
 				priceLabel.transform.localPosition = new Vector3(101f, priceLabel.transform.localPosition.y, priceLabel.transform.localPosition.z);
@@ -185,7 +185,7 @@ public class UpgradeHelper : MonoBehaviour
 				uISprite.transform.localPosition = new Vector3(101f, 28f, 0f);
 				uISprite.width = 52;
 				uISprite.height = 20;
-				uISprite.color = new Color(156f / 255f, 156f / 255f, 156f / 255f, 1f);
+				uISprite.color = new Color(52f / 85f, 52f / 85f, 52f / 85f, 1f);
 				uISprite.name = "4FullBG";
 				uISprite.centerType = UIBasicSprite.AdvancedType.Sliced;
 				uISprite.MakePixelPerfect();
@@ -239,8 +239,8 @@ public class UpgradeHelper : MonoBehaviour
 				if (_fullBG == null)
 				{
 					priceLabel.text = Strings.Get(StringID.UPGRADES_HELPER_FULL);
-					priceLabel.color = new Color(69f / 255f, 67f / 255f, 67f / 255f, 1f);
-					priceLabel.effectColor = new Color(218f / 255f, 218f / 255f, 218f / 255f, 1f);
+					priceLabel.color = new Color(23f / 85f, 0.2627451f, 0.2627451f, 1f);
+					priceLabel.effectColor = new Color(0.85490197f, 0.85490197f, 0.85490197f, 1f);
 					priceLabel.effectStyle = UILabel.Effect.Shadow;
 					priceLabel.pivot = UIWidget.Pivot.Top;
 					priceLabel.transform.localPosition = new Vector3(101f, priceLabel.transform.localPosition.y, priceLabel.transform.localPosition.z);
@@ -250,7 +250,7 @@ public class UpgradeHelper : MonoBehaviour
 					uISprite.width = 52;
 					uISprite.height = 20;
 					uISprite.pivot = UIWidget.Pivot.Center;
-					uISprite.color = new Color(156f / 255f, 156f / 255f, 156f / 255f, 1f);
+					uISprite.color = new Color(52f / 85f, 52f / 85f, 52f / 85f, 1f);
 					uISprite.name = "4FullBG";
 					uISprite.centerType = UIBasicSprite.AdvancedType.Sliced;
 					uISprite.MakePixelPerfect();
@@ -352,8 +352,8 @@ public class UpgradeHelper : MonoBehaviour
 				if (_fullBG == null)
 				{
 					priceLabel.text = Strings.Get(StringID.UPGRADES_HELPER_FULL);
-					priceLabel.color = new Color(69f / 255f, 67f / 255f, 67f / 255f, 1f);
-					priceLabel.effectColor = new Color(218f / 255f, 218f / 255f, 218f / 255f, 1f);
+					priceLabel.color = new Color(23f / 85f, 0.2627451f, 0.2627451f, 1f);
+					priceLabel.effectColor = new Color(0.85490197f, 0.85490197f, 0.85490197f, 1f);
 					priceLabel.effectStyle = UILabel.Effect.Shadow;
 					priceLabel.pivot = UIWidget.Pivot.Top;
 					priceLabel.transform.localPosition = new Vector3(101f, priceLabel.transform.localPosition.y, priceLabel.transform.localPosition.z);
@@ -363,7 +363,7 @@ public class UpgradeHelper : MonoBehaviour
 					uISprite.width = 52;
 					uISprite.height = 20;
 					uISprite.pivot = UIWidget.Pivot.Center;
-					uISprite.color = new Color(156f / 255f, 156f / 255f, 156f / 255f, 1f);
+					uISprite.color = new Color(52f / 85f, 52f / 85f, 52f / 85f, 1f);
 					uISprite.name = "4FullBG";
 					uISprite.centerType = UIBasicSprite.AdvancedType.Sliced;
 					uISprite.MakePixelPerfect();
@@ -407,7 +407,7 @@ public class UpgradeHelper : MonoBehaviour
 			animState = AnimState.Opening;
 			if (_upgradeScreen == null)
 			{
-				_upgradeScreen = NGUITools.FindInParents<UpgradeScreen>(gameObject);
+				_upgradeScreen = NGUITools.FindInParents<UpgradeScreen>(base.gameObject);
 			}
 			foreach (UpgradeHelper cachedUpgradeHelper in _upgradeScreen.cachedUpgradeHelpers)
 			{
@@ -426,7 +426,7 @@ public class UpgradeHelper : MonoBehaviour
 		{
 			_parentPanel.Refresh();
 		}
-		Collider component = gameObject.GetComponent<Collider>();
+		Collider component = base.gameObject.GetComponent<Collider>();
 		if (component != null)
 		{
 			component.enabled = false;
@@ -438,7 +438,7 @@ public class UpgradeHelper : MonoBehaviour
 	{
 		if (animState == AnimState.Closing || animState == AnimState.Opening)
 		{
-			NGUITools.AddWidgetCollider(gameObject);
+			NGUITools.AddWidgetCollider(base.gameObject);
 			animState = ((animState != AnimState.Closing) ? AnimState.Open : AnimState.Closed);
 			contentChanger.TriggerContent();
 		}
@@ -450,7 +450,7 @@ public class UpgradeHelper : MonoBehaviour
 
 	private void ColliderFixer()
 	{
-		NGUITools.AddWidgetCollider(gameObject);
+		NGUITools.AddWidgetCollider(base.gameObject);
 	}
 
 	private void Update()

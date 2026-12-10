@@ -1,75 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &147589
-GameObject:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_Component:
-  - 4: {fileID: 479954}
-  - 114: {fileID: 11409266}
-  m_Layer: 0
-  m_Name: greatWhiteWakeboard
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &479954
-Transform:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 0
---- !u!114 &11409266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40a2a5f2f3786419cb30b409e5d95c4b, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  customSets:
-  - ability: 0
-    baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: 8cd3b46596e33664eb73180e8f890efc, type: 2}
-    VanityFxPrefab: {fileID: 0}
-    VanityMenuFxPrefab: {fileID: 0}
-    useDefaultmodel: 1
-    useSuperSneakers: 1
-    ExtraFXPrefab: {fileID: 0}
-    ExtraMenuFXPrefab: {fileID: 0}
-  - ability: 3
-    baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: 3d032065ee7d63a439a56bb347e4f012, type: 2}
-    VanityFxPrefab: {fileID: 147589, guid: 2a24d31f0034e74408b18e32bc042ead, type: 2}
-    VanityMenuFxPrefab: {fileID: 147589, guid: 8cb07d177ead14649b92c2fa18112cb2, type: 2}
-    useDefaultmodel: 1
-    useSuperSneakers: 1
-    ExtraFXPrefab: {fileID: 0}
-    ExtraMenuFXPrefab: {fileID: 0}
-  - ability: 6
-    baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: bb36a797be337fc469a7d5dd06bde4b5, type: 2}
-    VanityFxPrefab: {fileID: 0}
-    VanityMenuFxPrefab: {fileID: 0}
-    useDefaultmodel: 0
-    useSuperSneakers: 1
-    ExtraFXPrefab: {fileID: 0}
-    ExtraMenuFXPrefab: {fileID: 0}
-  boardType: 18
-  modelPrefab: {fileID: 147589, guid: 9ff0bcdb0c047cb489ad3809104ab152, type: 2}
-  previewModelPrefab: {fileID: 0}
 --- !u!1001 &100100000
 Prefab:
   serializedVersion: 2
@@ -79,5 +9,75 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 147589}
+  m_RootGameObject: {fileID: 1798032227817038}
   m_IsPrefabParent: 1
+--- !u!1 &1798032227817038
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 4510462135877151}
+  - 114: {fileID: 114436042048406012}
+  m_Layer: 0
+  m_Name: greatWhiteWakeboard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4510462135877151
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1798032227817038}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &114436042048406012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1798032227817038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40a2a5f2f3786419cb30b409e5d95c4b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  customSets:
+  - ability: 0
+    baseModelPrefab: {fileID: 0}
+    modelPrefab: {fileID: 1541817044406449, guid: cc44fe751bc34b64ea65d5c29aa3a205, type: 2}
+    VanityFxPrefab: {fileID: 0}
+    VanityMenuFxPrefab: {fileID: 0}
+    useDefaultmodel: 1
+    useSuperSneakers: 1
+    ExtraFXPrefab: {fileID: 0}
+    ExtraMenuFXPrefab: {fileID: 0}
+  - ability: 3
+    baseModelPrefab: {fileID: 0}
+    modelPrefab: {fileID: 1421060958497462, guid: 8c451a85fd36f0547a92250cc77b2392, type: 2}
+    VanityFxPrefab: {fileID: 1829503768419653, guid: 8be615d6cd2817d4e9e008380d83c49c, type: 2}
+    VanityMenuFxPrefab: {fileID: 1655305456258546, guid: d182b2228419735409eaafcc4c4dbd88, type: 2}
+    useDefaultmodel: 1
+    useSuperSneakers: 1
+    ExtraFXPrefab: {fileID: 0}
+    ExtraMenuFXPrefab: {fileID: 0}
+  - ability: 6
+    baseModelPrefab: {fileID: 0}
+    modelPrefab: {fileID: 1165208471855274, guid: f51e5022ced49d948a7bafeb234a5e0f, type: 2}
+    VanityFxPrefab: {fileID: 0}
+    VanityMenuFxPrefab: {fileID: 0}
+    useDefaultmodel: 0
+    useSuperSneakers: 1
+    ExtraFXPrefab: {fileID: 0}
+    ExtraMenuFXPrefab: {fileID: 0}
+  boardType: 18
+  modelPrefab: {fileID: 1834039266891173, guid: a6b5821443c751c4d87c788bae1d8ec5, type: 2}
+  previewModelPrefab: {fileID: 0}

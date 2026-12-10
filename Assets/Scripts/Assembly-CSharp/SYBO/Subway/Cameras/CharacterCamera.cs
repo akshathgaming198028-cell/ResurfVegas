@@ -132,8 +132,8 @@ namespace SYBO.Subway.Cameras
 				_cameraPosition = new SmoothDampVector3B(_position, _currentCameraData.CameraPositionOffsetSmoothTime);
 				_fieldOfViewSmoothDampFloat.Target = _currentCameraData.FieldOfView.Target / _camera.aspect;
 				_fieldOfViewSmoothDampFloat.SmoothTime = _currentCameraData.FieldOfView.SmoothTime;
-				_previousCameraEndYPosition = transform.position.y;
-				_previousCameraEndXRotation = transform.rotation.eulerAngles.x;
+				_previousCameraEndYPosition = base.transform.position.y;
+				_previousCameraEndXRotation = base.transform.rotation.eulerAngles.x;
 				_tweenTimeTransform = 0f;
 			}
 		}
@@ -243,7 +243,7 @@ namespace SYBO.Subway.Cameras
 
 		protected void Awake()
 		{
-			_lastZ = transform.position.z;
+			_lastZ = base.transform.position.z;
 			_camera = GetComponent<Camera>();
 			if (instance == null)
 			{
@@ -326,19 +326,19 @@ namespace SYBO.Subway.Cameras
 					_position.y = Mathf.Min(subwayMaxY, _position.y);
 					_target = _position - _currentCameraData.CameraPositionOffset + _currentCameraData.CameraTargetOffset;
 				}
-				transform.position = _position;
-				transform.LookAt(_target);
+				base.transform.position = _position;
+				base.transform.LookAt(_target);
 				if (_tweenTimeTransform / _currentCameraData.TransformTweenDuration < 1f)
 				{
-					Vector3 eulerAngles = transform.rotation.eulerAngles;
-					Vector3 position2 = transform.position;
+					Vector3 eulerAngles = base.transform.rotation.eulerAngles;
+					Vector3 position2 = base.transform.position;
 					position2.y = Mathf.SmoothStep(_previousCameraEndYPosition, _position.y, _tweenTimeTransform / _currentCameraData.TransformTweenDuration);
-					eulerAngles.x = Mathf.LerpAngle(_previousCameraEndXRotation, transform.rotation.eulerAngles.x, _tweenTimeTransform / _currentCameraData.TransformTweenDuration);
-					transform.position = position2;
-					transform.rotation = Quaternion.Euler(eulerAngles);
+					eulerAngles.x = Mathf.LerpAngle(_previousCameraEndXRotation, base.transform.rotation.eulerAngles.x, _tweenTimeTransform / _currentCameraData.TransformTweenDuration);
+					base.transform.position = position2;
+					base.transform.rotation = Quaternion.Euler(eulerAngles);
 					_tweenTimeTransform += Time.deltaTime;
 				}
-				transform.position += _shake;
+				base.transform.position = base.transform.position + _shake;
 				if (Mathf.Abs(_camera.fieldOfView - _fieldOfViewSmoothDampFloat.Target) > 0.5f)
 				{
 					_fieldOfViewSmoothDampFloat.Update();
@@ -352,8 +352,8 @@ namespace SYBO.Subway.Cameras
 			}
 			else if (CameraData.CameraDataMode == CameraDataMode.CameraUpdateEnabled_DoNotUseMyCameraData)
 			{
-				transform.position = _position;
-				transform.LookAt(_target);
+				base.transform.position = _position;
+				base.transform.LookAt(_target);
 				_cameraTarget.Value = _target;
 				_cameraTarget.Update();
 				_cameraPosition.Target = _position;
@@ -363,9 +363,9 @@ namespace SYBO.Subway.Cameras
 
 		private void DebugLogCameraDetails()
 		{
-			if (transform.position != _lastCameraTransformPosition || _target != _lastCameraTarget)
+			if (base.transform.position != _lastCameraTransformPosition || _target != _lastCameraTarget)
 			{
-				_lastCameraTransformPosition = transform.position;
+				_lastCameraTransformPosition = base.transform.position;
 				_lastCameraTarget = _target;
 			}
 		}
@@ -380,7 +380,7 @@ namespace SYBO.Subway.Cameras
 		{
 			_diff = Vector3.zero;
 			float amplitude = 100f;
-			StartCoroutine(pTween.To(0.3f, (float t) =>
+			StartCoroutine(pTween.To(0.3f, delegate(float t)
 			{
 				_diff += Random.insideUnitSphere;
 				_shake = (1f - t) * _diff * amplitude * Time.deltaTime;
@@ -405,7 +405,7 @@ namespace SYBO.Subway.Cameras
 			}
 			_fovGipping = true;
 			float startFOV = _camera.fieldOfView;
-			StartCoroutine(pTween.To(time, (float t) =>
+			StartCoroutine(pTween.To(time, delegate(float t)
 			{
 				if ((double)t < 0.5)
 				{
@@ -463,7 +463,7 @@ namespace SYBO.Subway.Cameras
 			{
 				_characterTransform = Game.Instance.Character.transform;
 			}
-			if (_currentCharacterState == null || (_currentCharacterState != characterStateChangedEventArgs.NewCharacterState && characterStateChangedEventArgs.NewCharacterState != null && characterStateChangedEventArgs.NewCharacterState.CameraData.CameraDataMode != CameraDataMode.CameraUpdateEnabled_IgnoreMe && characterStateChangedEventArgs.NewCharacterState != characterStateChangedEventArgs.OldCharacterState))
+			if (_currentCharacterState == null || (_currentCharacterState != characterStateChangedEventArgs.NewCharacterState && characterStateChangedEventArgs.NewCharacterState != null && characterStateChangedEventArgs.NewCharacterState.CameraData.CameraDataMode != 0 && characterStateChangedEventArgs.NewCharacterState != characterStateChangedEventArgs.OldCharacterState))
 			{
 				SetCurrentCharacterState(characterStateChangedEventArgs.NewCharacterState);
 			}
@@ -479,8 +479,8 @@ namespace SYBO.Subway.Cameras
 				if (characterModifier.GetType() == typeof(SuperSneakers))
 				{
 					_hasSuperSneakers = true;
-					_previousCameraEndYPosition = transform.position.y;
-					_previousCameraEndXRotation = transform.rotation.eulerAngles.x;
+					_previousCameraEndYPosition = base.transform.position.y;
+					_previousCameraEndXRotation = base.transform.rotation.eulerAngles.x;
 					_tweenTimeTransform = 0f;
 				}
 				break;
@@ -488,8 +488,8 @@ namespace SYBO.Subway.Cameras
 				if (characterModifier.GetType() == typeof(SuperSneakers))
 				{
 					_hasSuperSneakers = false;
-					_previousCameraEndYPosition = transform.position.y;
-					_previousCameraEndXRotation = transform.rotation.eulerAngles.x;
+					_previousCameraEndYPosition = base.transform.position.y;
+					_previousCameraEndXRotation = base.transform.rotation.eulerAngles.x;
 					_tweenTimeTransform = 0f;
 				}
 				break;

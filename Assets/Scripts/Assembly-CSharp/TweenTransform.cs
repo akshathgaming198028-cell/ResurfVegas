@@ -23,7 +23,7 @@ public class TweenTransform : UITweener
 		{
 			if (mTrans == null)
 			{
-				mTrans = transform;
+				mTrans = base.transform;
 				mPos = mTrans.position;
 				mRot = mTrans.rotation;
 				mScale = mTrans.localScale;

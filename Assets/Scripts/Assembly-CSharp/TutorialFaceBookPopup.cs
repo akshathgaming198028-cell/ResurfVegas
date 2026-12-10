@@ -62,7 +62,7 @@ public class TutorialFaceBookPopup : CharacterPopup
 		UIScreenController.Instance.ignoreLastPopupClosed = true;
 		UIScreenController.Instance.PushScreen("LeaderboardUI");
 		SocialManager.instance.FacebookLogin(UIScreenController.Instance.FacebookLogIn);
-		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 		UIScreenController.Instance.CloseActivePopups(screenName);
 	}
 
@@ -70,7 +70,7 @@ public class TutorialFaceBookPopup : CharacterPopup
 	{
 		UIScreenController.Instance.ignoreLastPopupClosed = true;
 		UIScreenController.Instance.PushScreen("LeaderboardUI");
-		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 		UIScreenController.Instance.CloseActivePopups(screenName);
 	}
 }

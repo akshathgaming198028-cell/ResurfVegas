@@ -84,7 +84,7 @@ public class SuperMysteryBoxEffect : MonoBehaviour
 
 	public void SetVisible(bool visible)
 	{
-		gameObject.SetActive(visible);
+		base.gameObject.SetActive(visible);
 	}
 
 	public void FastForwardEffect(int time)

@@ -28,7 +28,7 @@ public class RenderQueueModifier : MonoBehaviour
 			return;
 		}
 		int renderQueue = m_target.drawCall.renderQueue;
-		renderQueue += ((m_type != RenderType.FRONT) ? (-2) : 2);
+		renderQueue += ((m_type != 0) ? (-2) : 2);
 		if (_lastQueue != renderQueue)
 		{
 			_lastQueue = renderQueue;

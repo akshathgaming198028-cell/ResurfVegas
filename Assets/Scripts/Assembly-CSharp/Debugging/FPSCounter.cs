@@ -63,15 +63,7 @@ namespace Debugging
 			if ((double)timeleft <= 0.0)
 			{
 				float num = accum / (float)frames;
-				Color color;
-				if (num >= 30f)
-				{
-					color = Color.green;
-				}
-				else
-				{
-					color = ((!(num > 10f)) ? Color.yellow : Color.red);
-				}
+				Color color = ((num >= 30f) ? Color.green : ((!(num > 10f)) ? Color.yellow : Color.red));
 				_label.text = string.Format("{0:F1} FPS", num);
 				_label.color = color;
 				timeleft = UpdateInterval;
@@ -80,15 +72,7 @@ namespace Debugging
 				if (OptionalMinFPSLabel != null)
 				{
 					float num2 = 1f / maxFrame;
-					Color color2;
-					if (num2 >= 30f)
-					{
-						color2 = Color.green;
-					}
-					else
-					{
-						color2 = ((!(num2 > 10f)) ? Color.yellow : Color.red);
-					}
+					Color color2 = ((num2 >= 30f) ? Color.green : ((!(num2 > 10f)) ? Color.yellow : Color.red));
 					OptionalMinFPSLabel.text = string.Format("{0:F1} MIN", num2);
 					OptionalMinFPSLabel.color = color2;
 					maxFrame = 0f;

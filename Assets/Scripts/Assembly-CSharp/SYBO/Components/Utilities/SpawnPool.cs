@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 
 namespace SYBO.Components.Utilities
@@ -44,93 +43,6 @@ namespace SYBO.Components.Utilities
 		public delegate GameObject InstantiateDelegate(GameObject prefab, Vector3 pos, Quaternion rot);
 
 		public delegate void DestroyDelegate(GameObject instance);
-
-		private sealed class GetEnumerator_003Ec__IteratorA : IDisposable, IEnumerator, IEnumerator<object>
-		{
-			internal int _003Cj_003E__0;
-
-			internal PrefabPool _003CprefabPool_003E__1;
-
-			internal LinkedListNode<PooledInstanceData> _003Cnode_003E__2;
-
-			internal int _0024PC;
-
-			internal object _0024current;
-
-			internal SpawnPool _003C_003Ef__this;
-
-			object IEnumerator<object>.Current
-			{
-				[DebuggerHidden]
-				get
-				{
-					return System_002ECollections_002EGeneric_002EIEnumerator_003Cobject_003E_002Eget_Current();
-				}
-			}
-
-			object IEnumerator.Current
-			{
-				[DebuggerHidden]
-				get
-				{
-					return _0024current;
-				}
-			}
-
-			[DebuggerHidden]
-			private object System_002ECollections_002EGeneric_002EIEnumerator_003Cobject_003E_002Eget_Current()
-			{
-				return _0024current;
-			}
-
-			public bool MoveNext()
-			{
-				uint num = (uint)_0024PC;
-				_0024PC = -1;
-				switch (num)
-				{
-				case 0u:
-					_003Cj_003E__0 = 0;
-					goto IL_00ab;
-				case 1u:
-					{
-						_003Cnode_003E__2 = _003Cnode_003E__2.Next;
-						goto IL_0092;
-					}
-					IL_00ab:
-					if (_003Cj_003E__0 < _003C_003Ef__this._prefabPools.Count)
-					{
-						_003CprefabPool_003E__1 = _003C_003Ef__this._prefabPools[_003Cj_003E__0];
-						_003Cnode_003E__2 = _003CprefabPool_003E__1.spawned.First;
-						goto IL_0092;
-					}
-					_0024PC = -1;
-					break;
-					IL_0092:
-					if (_003Cnode_003E__2 != null)
-					{
-						_0024current = _003Cnode_003E__2.Value;
-						_0024PC = 1;
-						return true;
-					}
-					_003Cj_003E__0++;
-					goto IL_00ab;
-				}
-				return false;
-			}
-
-			[DebuggerHidden]
-			public void Dispose()
-			{
-				_0024PC = -1;
-			}
-
-			[DebuggerHidden]
-			public void Reset()
-			{
-				throw new NotSupportedException();
-			}
-		}
 
 		public int spawnPriority;
 
@@ -236,12 +148,16 @@ namespace SYBO.Components.Utilities
 			}
 		}
 
-		[DebuggerHidden]
 		IEnumerator IEnumerable.GetEnumerator()
 		{
-			GetEnumerator_003Ec__IteratorA obj = new GetEnumerator_003Ec__IteratorA();
-			obj._003C_003Ef__this = this;
-			return obj;
+			for (int i = 0; i < _prefabPools.Count; i++)
+			{
+				PrefabPool prefabPool = _prefabPools[i];
+				for (LinkedListNode<PooledInstanceData> node = prefabPool.spawned.First; node != null; node = node.Next)
+				{
+					yield return node.Value;
+				}
+			}
 		}
 
 		bool ICollection<Transform>.Remove(Transform item)
@@ -253,9 +169,9 @@ namespace SYBO.Components.Utilities
 		{
 			if (_dontDestroyOnLoad)
 			{
-				UnityEngine.Object.DontDestroyOnLoad(gameObject);
+				UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
 			}
-			group = transform;
+			group = base.transform;
 			if (poolName == string.Empty)
 			{
 				poolName = group.name.Replace("Pool", string.Empty);
@@ -735,9 +651,9 @@ namespace SYBO.Components.Utilities
 
 		public IEnumerator<Transform> GetEnumerator()
 		{
-			for (int j = 0; j < _prefabPools.Count; j++)
+			for (int i = 0; i < _prefabPools.Count; i++)
 			{
-				PrefabPool prefabPool = _prefabPools[j];
+				PrefabPool prefabPool = _prefabPools[i];
 				for (LinkedListNode<PooledInstanceData> node = prefabPool.spawned.First; node != null; node = node.Next)
 				{
 					yield return node.Value.transform;

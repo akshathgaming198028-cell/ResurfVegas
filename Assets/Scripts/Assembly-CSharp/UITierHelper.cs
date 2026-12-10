@@ -25,7 +25,7 @@ public class UITierHelper : MonoBehaviour
 		_type = type;
 		int numberOfTiers = Upgrades.upgrades[type].numberOfTiers;
 		int currentTier = PlayerInfo.Instance.GetCurrentTier(type);
-		UISprite uISprite = NGUITools.AddSprite(gameObject, usedAtlas, "progressbar_background");
+		UISprite uISprite = NGUITools.AddSprite(base.gameObject, usedAtlas, "progressbar_background");
 		uISprite.name = "0background";
 		uISprite.width = numberOfTiers * 20 - 10;
 		uISprite.height = 16;
@@ -34,7 +34,7 @@ public class UITierHelper : MonoBehaviour
 		uISprite.depth = 11;
 		for (int i = 0; i < numberOfTiers - 1; i++)
 		{
-			UISprite uISprite2 = NGUITools.AddSprite(gameObject, usedAtlas, "progressbar_bar_off");
+			UISprite uISprite2 = NGUITools.AddSprite(base.gameObject, usedAtlas, "progressbar_bar_off");
 			uISprite2.name = "slot" + (i + 1);
 			uISprite2.pivot = UIWidget.Pivot.BottomLeft;
 			uISprite2.cachedTransform.localPosition = new Vector3(5f + (float)(20 * i), 3f, 0f);
@@ -45,7 +45,7 @@ public class UITierHelper : MonoBehaviour
 		}
 		for (int j = 0; j < currentTier; j++)
 		{
-			UISprite uISprite3 = NGUITools.AddSprite(gameObject, usedAtlas, "progressbar_bar_on");
+			UISprite uISprite3 = NGUITools.AddSprite(base.gameObject, usedAtlas, "progressbar_bar_on");
 			uISprite3.name = "ActiveSlot" + (j + 1);
 			uISprite3.pivot = UIWidget.Pivot.BottomLeft;
 			uISprite3.transform.localPosition = new Vector3(4f + (float)(20 * j), 3f, 0f);

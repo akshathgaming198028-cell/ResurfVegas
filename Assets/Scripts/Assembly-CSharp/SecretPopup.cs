@@ -42,7 +42,7 @@ public class SecretPopup : UIScreen
 
 		public void setNewDataList(List<SecretCell> leaderboardListT)
 		{
-			dataList = leaderboardListT;
+			base.dataList = leaderboardListT;
 			NotifyDataSetChanged();
 		}
 
@@ -433,12 +433,12 @@ public class SecretPopup : UIScreen
 		float duration = 0.7f;
 		float fromAlpha = 1f;
 		float toAlpha = 0f;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += RealTimeTracker.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			_copiedTextLabel.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
+			factor2 += RealTimeTracker.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			_copiedTextLabel.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
 			yield return null;
 		}
 		yield return new WaitForSeconds(0.05f);

@@ -22,19 +22,7 @@ namespace Kiloo.Common
 			set
 			{
 				JsonObject jsonObject = value as JsonObject;
-				object value2;
-				if (jsonObject != null)
-				{
-					value2 = jsonObject._json;
-				}
-				else if (value is DateTime)
-				{
-					value2 = ((DateTime)value).ToJSON();
-				}
-				else
-				{
-					value2 = ((!CanSerialize(value)) ? value.ToString() : value);
-				}
+				object value2 = ((jsonObject != null) ? jsonObject._json : ((value is DateTime) ? ((DateTime)value).ToJSON() : ((!CanSerialize(value)) ? value.ToString() : value)));
 				_json[key] = value2;
 			}
 		}
@@ -47,7 +35,7 @@ namespace Kiloo.Common
 				_json = jsonObject._json;
 				return;
 			}
-			IDictionary json2;
+			object json2;
 			if (json == null)
 			{
 				IDictionary dictionary = new Dictionary<string, object>();
@@ -57,7 +45,7 @@ namespace Kiloo.Common
 			{
 				json2 = (IDictionary)json;
 			}
-			_json = json2;
+			_json = (IDictionary)json2;
 		}
 
 		public static JsonObject Deserialize(string json)

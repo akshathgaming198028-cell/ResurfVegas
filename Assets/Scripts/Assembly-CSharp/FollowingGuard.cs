@@ -164,13 +164,13 @@ public class FollowingGuard : MonoBehaviour
 
 	public void Initialize()
 	{
-		this.game = Game.Instance;
-		this.game.OnCharacterModelRecreated += Game_OnCharacterModelRecreated;
+		game = Game.Instance;
+		game.OnCharacterModelRecreated += Game_OnCharacterModelRecreated;
 		characterController = Game.Charactercontroller;
 		character = Character.Instance;
 		characterRendering = CharacterRendering.Instance;
 		characterTransform = character.transform;
-		enemyRenderers = gameObject.GetComponentsInChildren<Renderer>();
+		enemyRenderers = base.gameObject.GetComponentsInChildren<Renderer>();
 		enemiesStartPos = new Vector3[enemies.Length];
 		for (int i = 0; i < enemies.Length; i++)
 		{
@@ -178,8 +178,8 @@ public class FollowingGuard : MonoBehaviour
 		}
 		x = new SmoothDampFloat(0f, xSmoothTime);
 		GetComponent<AudioSource>().volume = guardProximityLoopVolume;
-		Game game = this.game;
-		game.OnPauseChange = (Game.OnPauseChangeDelegate)Delegate.Combine(game.OnPauseChange, new Game.OnPauseChangeDelegate(HandleOnPauseChange));
+		Game obj = game;
+		obj.OnPauseChange = (Game.OnPauseChangeDelegate)Delegate.Combine(obj.OnPauseChange, new Game.OnPauseChangeDelegate(HandleOnPauseChange));
 		CatchAnimationSet[] array = caughtLeft;
 		foreach (CatchAnimationSet catchAnimationSet in array)
 		{
@@ -340,11 +340,11 @@ public class FollowingGuard : MonoBehaviour
 			GetComponent<AudioSource>().timeSamples = UnityEngine.Random.Range(0, GetComponent<AudioSource>().timeSamples);
 			GetComponent<AudioSource>().Play();
 			GetComponent<AudioSource>().pitch = UnityEngine.Random.Range(0.9f, 1.05f);
-			StartCoroutine(pTween.To(duration, (float t) =>
+			StartCoroutine(pTween.To(duration, delegate(float t)
 			{
 				distanceToCharacter = Mathf.SmoothStep(distanceFrom, distanceToCharacterMin, t);
 			}));
-			StartCoroutine(pTween.To(duration, (float t) =>
+			StartCoroutine(pTween.To(duration, delegate(float t)
 			{
 				GetComponent<AudioSource>().volume = Mathf.SmoothStep(0f, guardProximityLoopVolume, t);
 			}));
@@ -359,7 +359,7 @@ public class FollowingGuard : MonoBehaviour
 
 	public void ResetCatchUp(float duration)
 	{
-		if (gameObject.activeInHierarchy)
+		if (base.gameObject.activeInHierarchy)
 		{
 			StartCoroutine(ResetCatchUpCoroutine(duration));
 		}
@@ -371,11 +371,11 @@ public class FollowingGuard : MonoBehaviour
 		{
 			float distanceFrom = distanceToCharacter;
 			closeToCharacter = false;
-			StartCoroutine(pTween.To(duration, (float t) =>
+			StartCoroutine(pTween.To(duration, delegate(float t)
 			{
 				distanceToCharacter = Mathf.SmoothStep(distanceFrom, distanceToCharacterMax, t);
 			}));
-			yield return StartCoroutine(pTween.To(duration * 2f, (float t) =>
+			yield return StartCoroutine(pTween.To(duration * 2f, delegate(float t)
 			{
 				GetComponent<AudioSource>().volume = Mathf.SmoothStep(guardProximityLoopVolume, 0f, t);
 			}));
@@ -394,7 +394,7 @@ public class FollowingGuard : MonoBehaviour
 
 	public void PlayIntro()
 	{
-		gameObject.transform.position = new Vector3(0f, 0f, -10f);
+		base.gameObject.transform.position = new Vector3(0f, 0f, -10f);
 		for (int i = 0; i < enemies.Length; i++)
 		{
 			enemies[i].position = enemiesStartPos[i];
@@ -440,7 +440,7 @@ public class FollowingGuard : MonoBehaviour
 		{
 			if (characterController.isGrounded)
 			{
-				string[] array = ((direction != Character.OnChangeTrackDirection.Left) ? ReturnRandomAnimations(defaultAnimations.dodgeRigthGuard, defaultAnimations.dodgeRightDog) : ReturnRandomAnimations(defaultAnimations.dodgeLeftGuard, defaultAnimations.dodgeLeftDog));
+				string[] array = ((direction != 0) ? ReturnRandomAnimations(defaultAnimations.dodgeRigthGuard, defaultAnimations.dodgeRightDog) : ReturnRandomAnimations(defaultAnimations.dodgeLeftGuard, defaultAnimations.dodgeLeftDog));
 				guardAnimation[array[0]].speed = game.CurrentSpeedNormalized;
 				dogAnimation[array[1]].speed = game.CurrentSpeedNormalized;
 				guardAnimation.CrossFade(array[0], 0.1f);
@@ -567,7 +567,7 @@ public class FollowingGuard : MonoBehaviour
 				OnCatchPlayer(caughtRight[num2].avatar.name, num3, caughtRight[num2].waitTimeBeforeScreen);
 			}
 		}
-		StartCoroutine(pTween.To(num3, (float t) =>
+		StartCoroutine(pTween.To(num3, delegate(float t)
 		{
 			for (int i = 0; i < enemies.Length; i++)
 			{
@@ -586,7 +586,7 @@ public class FollowingGuard : MonoBehaviour
 	{
 		GameStats.Instance.guardHitScreen++;
 		float catchUpTime = 0.2f;
-		yield return StartCoroutine(pTween.To(catchUpTime, (float t) =>
+		yield return StartCoroutine(pTween.To(catchUpTime, delegate(float t)
 		{
 			for (int i = 0; i < enemies.Length; i++)
 			{
@@ -597,7 +597,7 @@ public class FollowingGuard : MonoBehaviour
 		dogAnimation.Play(deathByTrainAnimations[1]);
 		yield return new WaitForSeconds(0.4f);
 		Vector3 charPos = characterTransform.position;
-		StartCoroutine(pTween.To(1f, (float t) =>
+		StartCoroutine(pTween.To(1f, delegate(float t)
 		{
 			characterTransform.position = Vector3.Lerp(charPos, new Vector3(charPos.x, -5f, charPos.z), t);
 		}));
@@ -630,6 +630,6 @@ public class FollowingGuard : MonoBehaviour
 		Vector3 position = characterTransform.position - Vector3.forward * distanceToCharacter;
 		position.y = y;
 		position.x = x.Value;
-		transform.position = position;
+		base.transform.position = position;
 	}
 }

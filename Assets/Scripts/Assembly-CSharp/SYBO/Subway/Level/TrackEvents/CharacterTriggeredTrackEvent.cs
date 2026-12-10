@@ -20,7 +20,7 @@ namespace SYBO.Subway.Level.TrackEvents
 		protected override void Initialize()
 		{
 			base.Initialize();
-			_transform = transform;
+			_transform = base.transform;
 			_trigger.Triggered += CharacterPassTrigger_Triggered;
 		}
 

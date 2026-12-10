@@ -375,16 +375,7 @@ public class UILabel : UIWidget
 	{
 		get
 		{
-			int result;
-			if (trueTypeFont != null)
-			{
-				result = mFontSize;
-			}
-			else
-			{
-				result = ((!(mFont != null)) ? 16 : mFont.defaultSize);
-			}
-			return result;
+			return (trueTypeFont != null) ? mFontSize : ((!(mFont != null)) ? 16 : mFont.defaultSize);
 		}
 	}
 
@@ -594,7 +585,7 @@ public class UILabel : UIWidget
 	{
 		get
 		{
-			if (trueTypeFont != null && keepCrispWhenShrunk != Crispness.Never)
+			if (trueTypeFont != null && keepCrispWhenShrunk != 0)
 			{
 				return keepCrispWhenShrunk == Crispness.Always;
 			}
@@ -655,11 +646,11 @@ public class UILabel : UIWidget
 	{
 		get
 		{
-			return width;
+			return base.width;
 		}
 		set
 		{
-			width = value;
+			base.width = value;
 		}
 	}
 
@@ -668,11 +659,11 @@ public class UILabel : UIWidget
 	{
 		get
 		{
-			return height;
+			return base.height;
 		}
 		set
 		{
-			height = value;
+			base.height = value;
 		}
 	}
 
@@ -775,7 +766,7 @@ public class UILabel : UIWidget
 			if (mEffectColor != value)
 			{
 				mEffectColor = value;
-				if (mEffectStyle != Effect.None)
+				if (mEffectStyle != 0)
 				{
 					shouldBeProcessed = true;
 				}
@@ -954,7 +945,7 @@ public class UILabel : UIWidget
 		}
 		if (mMaxLineWidth != 0)
 		{
-			width = mMaxLineWidth;
+			base.width = mMaxLineWidth;
 			overflowMethod = ((mMaxLineCount > 0) ? Overflow.ResizeHeight : Overflow.ShrinkContent);
 		}
 		else
@@ -963,28 +954,28 @@ public class UILabel : UIWidget
 		}
 		if (mMaxLineHeight != 0)
 		{
-			height = mMaxLineHeight;
+			base.height = mMaxLineHeight;
 		}
 		if (mFont != null)
 		{
 			int defaultSize = mFont.defaultSize;
-			if (height < defaultSize)
+			if (base.height < defaultSize)
 			{
-				height = defaultSize;
+				base.height = defaultSize;
 			}
 			fontSize = defaultSize;
 		}
 		mMaxLineWidth = 0;
 		mMaxLineHeight = 0;
 		mShrinkToFit = false;
-		NGUITools.UpdateWidgetCollider(gameObject, true);
+		NGUITools.UpdateWidgetCollider(base.gameObject, true);
 	}
 
 	protected override void OnAnchor()
 	{
 		if (mOverflow == Overflow.ResizeFreely)
 		{
-			if (isFullyAnchored)
+			if (base.isFullyAnchored)
 			{
 				mOverflow = Overflow.ShrinkContent;
 			}
@@ -1052,29 +1043,11 @@ public class UILabel : UIWidget
 		shouldBeProcessed = false;
 		float num = mDrawRegion.z - mDrawRegion.x;
 		float num2 = mDrawRegion.w - mDrawRegion.y;
-		int rectWidth;
-		if (legacyMode)
-		{
-			rectWidth = ((mMaxLineWidth == 0) ? 1000000 : mMaxLineWidth);
-		}
-		else
-		{
-			rectWidth = width;
-		}
-		NGUIText.rectWidth = rectWidth;
-		int rectHeight;
-		if (legacyMode)
-		{
-			rectHeight = ((mMaxLineHeight == 0) ? 1000000 : mMaxLineHeight);
-		}
-		else
-		{
-			rectHeight = height;
-		}
-		NGUIText.rectHeight = rectHeight;
+		NGUIText.rectWidth = ((!legacyMode) ? base.width : ((mMaxLineWidth == 0) ? 1000000 : mMaxLineWidth));
+		NGUIText.rectHeight = ((!legacyMode) ? base.height : ((mMaxLineHeight == 0) ? 1000000 : mMaxLineHeight));
 		NGUIText.regionWidth = ((num == 1f) ? NGUIText.rectWidth : Mathf.RoundToInt((float)NGUIText.rectWidth * num));
 		NGUIText.regionHeight = ((num2 == 1f) ? NGUIText.rectHeight : Mathf.RoundToInt((float)NGUIText.rectHeight * num2));
-		mFinalFontSize = Mathf.Abs((!legacyMode) ? defaultFontSize : Mathf.RoundToInt(cachedTransform.localScale.x));
+		mFinalFontSize = Mathf.Abs((!legacyMode) ? defaultFontSize : Mathf.RoundToInt(base.cachedTransform.localScale.x));
 		mScale = 1f;
 		if (NGUIText.regionWidth < 1 || NGUIText.regionHeight < 0)
 		{
@@ -1084,7 +1057,7 @@ public class UILabel : UIWidget
 		bool flag = trueTypeFont != null;
 		if (flag && keepCrisp)
 		{
-			UIRoot uIRoot = root;
+			UIRoot uIRoot = base.root;
 			if (uIRoot != null)
 			{
 				mDensity = ((!(uIRoot != null)) ? 1f : uIRoot.pixelSizeAdjustment);
@@ -1176,16 +1149,16 @@ public class UILabel : UIWidget
 				}
 				if (legacyMode)
 				{
-					width = Mathf.RoundToInt(mCalculatedSize.x);
-					height = Mathf.RoundToInt(mCalculatedSize.y);
-					cachedTransform.localScale = Vector3.one;
+					base.width = Mathf.RoundToInt(mCalculatedSize.x);
+					base.height = Mathf.RoundToInt(mCalculatedSize.y);
+					base.cachedTransform.localScale = Vector3.one;
 				}
 				break;
 			}
 		}
 		else
 		{
-			cachedTransform.localScale = Vector3.one;
+			base.cachedTransform.localScale = Vector3.one;
 			mProcessedText = string.Empty;
 			mScale = 1f;
 		}
@@ -1200,19 +1173,19 @@ public class UILabel : UIWidget
 	{
 		if (ambigiousFont != null)
 		{
-			Vector3 localPosition = cachedTransform.localPosition;
+			Vector3 localPosition = base.cachedTransform.localPosition;
 			localPosition.x = Mathf.RoundToInt(localPosition.x);
 			localPosition.y = Mathf.RoundToInt(localPosition.y);
 			localPosition.z = Mathf.RoundToInt(localPosition.z);
-			cachedTransform.localPosition = localPosition;
-			cachedTransform.localScale = Vector3.one;
+			base.cachedTransform.localPosition = localPosition;
+			base.cachedTransform.localScale = Vector3.one;
 			if (mOverflow == Overflow.ResizeFreely)
 			{
 				AssumeNaturalSize();
 				return;
 			}
-			int a = width;
-			int a2 = height;
+			int a = base.width;
+			int a2 = base.height;
 			Overflow overflow = mOverflow;
 			if (overflow != Overflow.ResizeHeight)
 			{
@@ -1279,7 +1252,7 @@ public class UILabel : UIWidget
 
 	public int GetCharacterIndexAtPosition(Vector3 worldPos, bool precise)
 	{
-		Vector2 localPos = cachedTransform.InverseTransformPoint(worldPos);
+		Vector2 localPos = base.cachedTransform.InverseTransformPoint(worldPos);
 		return GetCharacterIndexAtPosition(localPos, precise);
 	}
 
@@ -1529,7 +1502,7 @@ public class UILabel : UIWidget
 		{
 			return;
 		}
-		if (effectStyle != Effect.None)
+		if (effectStyle != 0)
 		{
 			int size2 = verts.size;
 			vector.x = mEffectDistance.x;
@@ -1571,7 +1544,7 @@ public class UILabel : UIWidget
 
 	public Vector2 ApplyOffset(BetterList<Vector3> verts, int start)
 	{
-		Vector2 vector = pivotOffset;
+		Vector2 vector = base.pivotOffset;
 		float f = Mathf.Lerp(0f, -mWidth, vector.x);
 		float f2 = Mathf.Lerp(mHeight, 0f, vector.y) + Mathf.Lerp(mCalculatedSize.y - (float)mHeight, 0f, vector.y);
 		f = Mathf.Round(f);
@@ -1710,7 +1683,7 @@ public class UILabel : UIWidget
 		}
 		if (flag && keepCrisp)
 		{
-			UIRoot uIRoot = root;
+			UIRoot uIRoot = base.root;
 			if (uIRoot != null)
 			{
 				NGUIText.pixelDensity = ((!(uIRoot != null)) ? 1f : uIRoot.pixelSizeAdjustment);
@@ -1730,7 +1703,7 @@ public class UILabel : UIWidget
 		}
 		if (alignment == NGUIText.Alignment.Automatic)
 		{
-			switch (pivot)
+			switch (base.pivot)
 			{
 			case Pivot.TopLeft:
 			case Pivot.Left:

@@ -36,18 +36,18 @@ public class CurvePoint : MonoBehaviour
 	public void OnDrawGizmosSelected()
 	{
 		Gizmos.color = Color.red;
-		Gizmos.DrawSphere(transform.position, 0.5f);
-		if (gameObject.name != GetName())
+		Gizmos.DrawSphere(base.transform.position, 0.5f);
+		if (base.gameObject.name != GetName())
 		{
-			gameObject.name = GetName();
+			base.gameObject.name = GetName();
 		}
 		if (!smoothTangents)
 		{
-			Vector3 vector = transform.TransformPoint(TangentInPoint);
-			Vector3 vector2 = transform.TransformPoint(TangentOutPoint);
+			Vector3 vector = base.transform.TransformPoint(TangentInPoint);
+			Vector3 vector2 = base.transform.TransformPoint(TangentOutPoint);
 			Gizmos.color = Color.yellow;
-			Gizmos.DrawLine(transform.position, vector);
-			Gizmos.DrawLine(transform.position, vector2);
+			Gizmos.DrawLine(base.transform.position, vector);
+			Gizmos.DrawLine(base.transform.position, vector2);
 			Gizmos.color = Color.yellow * 0.8f;
 			Gizmos.DrawSphere(vector, 0.3f);
 			Gizmos.color = Color.yellow;

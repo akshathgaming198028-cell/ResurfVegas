@@ -4,9 +4,9 @@ public class CurvePointTangent : MonoBehaviour
 {
 	public void OnDrawGizmosSelected()
 	{
-		if (transform.parent != null)
+		if (base.transform.parent != null)
 		{
-			CurvePoint component = transform.parent.GetComponent<CurvePoint>();
+			CurvePoint component = base.transform.parent.GetComponent<CurvePoint>();
 			component.OnDrawGizmosSelected();
 		}
 	}

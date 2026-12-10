@@ -24,7 +24,7 @@ public class UISlideInFacebook : UISlideIn
 
 	public void SetupSlideFacebook(FacebookSlideInState state, Action onDidShowCallback)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		switch (state)
 		{
 		case FacebookSlideInState.ConnectSucceeded:

@@ -75,7 +75,7 @@ public class MovingTrain : MonoBehaviour
 	{
 		if (!_initalized && Game.IsInstantiated)
 		{
-			_transform = transform;
+			_transform = base.transform;
 			_game = Game.Instance;
 			if (_transform.childCount == 0)
 			{
@@ -84,13 +84,13 @@ public class MovingTrain : MonoBehaviour
 			_train.localPosition = -Vector3.up * 200f;
 			_trainCollider = GetComponent<BoxCollider>();
 			_trainColliderInitialSize = _trainCollider.size;
-			enabled = false;
+			base.enabled = false;
 			_trackObject = GetComponent<TrackObject>();
 			_trackObject.OnActivate += OnActivate;
 			_trackObject.OnDeactivate += OnDeactivate;
 			Game game = _game;
 			game.OnPauseChange = (Game.OnPauseChangeDelegate)Delegate.Combine(game.OnPauseChange, new Game.OnPauseChangeDelegate(HandleOnPauseChange));
-			_trainPassSource = gameObject.AddComponent<AudioSource>();
+			_trainPassSource = base.gameObject.AddComponent<AudioSource>();
 			_trainPassSource.minDistance = 20f;
 			_trainPassSource.maxDistance = 50f;
 			_trainPassSource.playOnAwake = false;
@@ -113,7 +113,7 @@ public class MovingTrain : MonoBehaviour
 
 	private void HandleOnPauseChange(bool pause)
 	{
-		if (!enabled)
+		if (!base.enabled)
 		{
 			return;
 		}
@@ -144,7 +144,7 @@ public class MovingTrain : MonoBehaviour
 	private void OnActivate()
 	{
 		_activeTrains.Add(this);
-		enabled = true;
+		base.enabled = true;
 		_autoPilot = false;
 		_train.localPosition = new Vector3(0f, 0f, (_transform.position.z - Character.Instance.CharacterController.transform.position.z) * speed);
 		_startSound = true;
@@ -166,7 +166,7 @@ public class MovingTrain : MonoBehaviour
 			return;
 		}
 		Vector3 position = new Vector3(0f, 0f, (_transform.position.z - Character.Instance.CharacterController.transform.position.z) * speed);
-		Vector3 position2 = transform.TransformPoint(position);
+		Vector3 position2 = base.transform.TransformPoint(position);
 		_train.position = position2;
 	}
 
@@ -174,7 +174,7 @@ public class MovingTrain : MonoBehaviour
 	{
 		_trainPassSource.Stop();
 		_activeTrains.Remove(this);
-		enabled = false;
+		base.enabled = false;
 		_train.localPosition = -100f * Vector3.up;
 	}
 

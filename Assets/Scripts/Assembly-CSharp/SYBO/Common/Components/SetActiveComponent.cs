@@ -24,7 +24,7 @@ namespace SYBO.Common.Components
 		{
 			if (currentUnityTiming == _toggleActiveTiming)
 			{
-				gameObject.SetActive(_toggleActiveValue);
+				base.gameObject.SetActive(_toggleActiveValue);
 			}
 		}
 	}

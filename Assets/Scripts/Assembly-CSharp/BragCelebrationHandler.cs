@@ -254,12 +254,12 @@ public class BragCelebrationHandler : MonoBehaviour
 	private IEnumerator AnimateWidgetAlpha(UIWidget label, float duration, float toAlpha)
 	{
 		float fromAlpha = label.alpha;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			label.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			label.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
 			yield return null;
 		}
 	}

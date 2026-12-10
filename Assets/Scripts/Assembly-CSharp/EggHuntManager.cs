@@ -1,9 +1,11 @@
 using System;
+using System.Runtime.CompilerServices;
 
 public static class EggHuntManager
 {
 	private static readonly Hoverboards.BoardType HOVERBOARDTYPE = Hoverboards.BoardType.chick;
 
+	[method: MethodImpl(32)]
 	public static event Action EggCountUpdated;
 
 	public static bool ShouldSpawnEggs()
@@ -21,9 +23,9 @@ public static class EggHuntManager
 			instance.UnlockHoverboard(HOVERBOARDTYPE);
 			Flurry.LogEventWithAParameter("Hoverboard bought", "Id", char.ToUpper(Strings.Get(board.name)[0]) + Strings.Get(board.name).Substring(1));
 		}
-		if (EggCountUpdated != null)
+		if (EggHuntManager.EggCountUpdated != null)
 		{
-			EggCountUpdated();
+			EggHuntManager.EggCountUpdated();
 		}
 	}
 

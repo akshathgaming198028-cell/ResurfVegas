@@ -62,7 +62,7 @@ public class UIPopupList : UIWidgetContainer
 
 	public Color backgroundColor = Color.white;
 
-	public Color highlightColor = new Color(225f / 255f, 200f / 255f, 150f / 255f, 1f);
+	public Color highlightColor = new Color(0.88235295f, 40f / 51f, 0.5882353f, 1f);
 
 	public bool isAnimated = true;
 
@@ -522,7 +522,7 @@ public class UIPopupList : UIWidgetContainer
 
 	private void OnNavigate(KeyCode key)
 	{
-		if (!enabled || !(current == this))
+		if (!base.enabled || !(current == this))
 		{
 			return;
 		}
@@ -550,7 +550,7 @@ public class UIPopupList : UIWidgetContainer
 
 	private void OnKey(KeyCode key)
 	{
-		if (enabled && current == this && (key == UICamera.current.cancelKey0 || key == UICamera.current.cancelKey1))
+		if (base.enabled && current == this && (key == UICamera.current.cancelKey0 || key == UICamera.current.cancelKey1))
 		{
 			OnSelect(false);
 		}
@@ -697,11 +697,11 @@ public class UIPopupList : UIWidgetContainer
 
 	public void Show()
 	{
-		if (enabled && NGUITools.GetActive(gameObject) && mChild == null && atlas != null && isValid && items.Count > 0)
+		if (base.enabled && NGUITools.GetActive(base.gameObject) && mChild == null && atlas != null && isValid && items.Count > 0)
 		{
 			mLabelList.Clear();
 			StopCoroutine("CloseIfUnselected");
-			UICamera.selectedObject = UICamera.hoveredObject ?? gameObject;
+			UICamera.selectedObject = UICamera.hoveredObject ?? base.gameObject;
 			mSelection = UICamera.selectedObject;
 			source = UICamera.selectedObject;
 			if (source == null)
@@ -719,14 +719,14 @@ public class UIPopupList : UIWidgetContainer
 				}
 			}
 			mChild = new GameObject("Drop-down List");
-			mChild.layer = gameObject.layer;
+			mChild.layer = base.gameObject.layer;
 			current = this;
 			Transform transform = mChild.transform;
 			transform.parent = mPanel.cachedTransform;
 			Vector3 vector;
 			Vector3 vector2;
 			Vector3 vector3;
-			if (openOn == OpenOn.Manual && mSelection != gameObject)
+			if (openOn == OpenOn.Manual && mSelection != base.gameObject)
 			{
 				vector = UICamera.lastEventPosition;
 				vector2 = mPanel.cachedTransform.InverseTransformPoint(mPanel.anchorCamera.ScreenToWorldPoint(vector));

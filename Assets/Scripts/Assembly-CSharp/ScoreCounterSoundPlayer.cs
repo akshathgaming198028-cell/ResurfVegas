@@ -17,7 +17,7 @@ public class ScoreCounterSoundPlayer : MonoBehaviour
 
 	private void Awake()
 	{
-		scoreSource = gameObject.AddComponent<AudioSource>();
+		scoreSource = base.gameObject.AddComponent<AudioSource>();
 		scoreSource.volume = volume;
 		scoreSource.clip = scoreSound;
 		scoreSource.playOnAwake = false;

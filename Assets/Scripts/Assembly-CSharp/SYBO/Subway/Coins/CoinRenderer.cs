@@ -22,7 +22,7 @@ namespace SYBO.Subway.Coins
 
 		private void Update()
 		{
-			if (RenderersEnabled && !ActualRendering && (DeviceInfo.Instance.performanceLevel > DeviceInfo.PerformanceLevel.Low || transform.position.z <= Character.Instance.z + 750f))
+			if (RenderersEnabled && !ActualRendering && (DeviceInfo.Instance.performanceLevel > DeviceInfo.PerformanceLevel.Low || base.transform.position.z <= Character.Instance.z + 750f))
 			{
 				ActualRendering = true;
 				_renderer.enabled = true;

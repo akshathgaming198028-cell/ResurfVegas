@@ -34,17 +34,17 @@ public class CelebrationCircularCloner : MonoBehaviour
 		{
 			return;
 		}
-		Vector3 position = transform.position;
+		Vector3 position = base.transform.position;
 		Quaternion rotation = _targetObject.transform.rotation;
 		for (int i = 0; i < _copyCount; i++)
 		{
 			Vector3 vector = position + CalcCenterOffset(i);
 			if (_alignToCloner)
 			{
-				rotation = Quaternion.LookRotation(transform.up, position - vector);
+				rotation = Quaternion.LookRotation(base.transform.up, position - vector);
 			}
 			GameObject gameObject = (GameObject)UnityEngine.Object.Instantiate(_targetObject, vector, rotation);
-			gameObject.transform.parent = transform;
+			gameObject.transform.parent = base.transform;
 			gameObject.transform.localScale = _targetObject.transform.localScale;
 		}
 		if (_destroyOriginal)
@@ -76,13 +76,13 @@ public class CelebrationCircularCloner : MonoBehaviour
 	private void OnDrawGizmos()
 	{
 		Gizmos.color = Color.blue;
-		Vector3 position = transform.position;
+		Vector3 position = base.transform.position;
 		for (int i = 0; i < _copyCount; i++)
 		{
 			Vector3 vector = position + CalcCenterOffset(i);
 			if (_alignToCloner)
 			{
-				Gizmos.DrawRay(vector, transform.up * _radius * 0.5f);
+				Gizmos.DrawRay(vector, base.transform.up * _radius * 0.5f);
 			}
 			Gizmos.DrawSphere(vector, _radius * 0.05f);
 		}

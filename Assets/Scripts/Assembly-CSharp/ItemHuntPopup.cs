@@ -148,7 +148,7 @@ public class ItemHuntPopup : UIScreen
 	{
 		if (!cell)
 		{
-			SDebug.LogError("Attempted to reset a null cell", gameObject);
+			SDebug.LogError("Attempted to reset a null cell", base.gameObject);
 			return;
 		}
 		cell.activeLabels.SetActive(false);
@@ -183,9 +183,9 @@ public class ItemHuntPopup : UIScreen
 	{
 		yield return new WaitForEndOfFrame();
 		Vector3 trackerPos = bubbleSprite.transform.position;
-		Vector3 pixelPos = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
-		pixelPos = new Vector3(pixelPos.x, pixelPos.y, 3f);
-		ResetTransform(newPosition: UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos), trans: huntIcon.transform, positionOffset: WeeklyHuntManager.HUNT_ITEM_POSITION_OFFSET, newRotation: WeeklyHuntManager.HUNT_ITEM_ROTATION, newScale: WeeklyHuntManager.HUNT_ITEM_SCALE);
+		Vector3 pixelPos2 = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
+		pixelPos2 = new Vector3(pixelPos2.x, pixelPos2.y, 3f);
+		ResetTransform(newPosition: UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos2), trans: huntIcon.transform, positionOffset: WeeklyHuntManager.HUNT_ITEM_POSITION_OFFSET, newRotation: WeeklyHuntManager.HUNT_ITEM_ROTATION, newScale: WeeklyHuntManager.HUNT_ITEM_SCALE);
 	}
 
 	private void ResetTransform(Transform trans, Vector3 newPosition, Vector3 positionOffset, Vector3 newRotation, Vector3 newScale)

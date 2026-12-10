@@ -6,7 +6,7 @@ namespace com.kiloo.awards
 
 		public AwardStatGoal()
 		{
-			hasIcon = false;
+			base.hasIcon = false;
 		}
 	}
 }

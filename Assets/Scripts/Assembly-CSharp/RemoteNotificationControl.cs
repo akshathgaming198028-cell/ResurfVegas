@@ -31,19 +31,19 @@ public class RemoteNotificationControl
 			{
 				return;
 			}
-			string deviceToken = GCMPlugin.deviceToken;
-			if (string.IsNullOrEmpty(deviceToken))
+			string deviceToken2 = GCMPlugin.deviceToken;
+			if (string.IsNullOrEmpty(deviceToken2))
 			{
-				GCMPlugin.RequestDeviceToken((string token) =>
+				GCMPlugin.RequestDeviceToken(delegate(string deviceToken)
 				{
-					string oldToken2 = CacheTokenAndGetOldIfChanged(token);
-					completionHandler(token, oldToken2);
+					string oldToken2 = CacheTokenAndGetOldIfChanged(deviceToken);
+					completionHandler(deviceToken, oldToken2);
 				}, soundToPlay);
 			}
 			else if (completionHandler != null)
 			{
-				string oldToken = CacheTokenAndGetOldIfChanged(deviceToken);
-				completionHandler(deviceToken, oldToken);
+				string oldToken = CacheTokenAndGetOldIfChanged(deviceToken2);
+				completionHandler(deviceToken2, oldToken);
 			}
 		}
 	}
@@ -88,7 +88,7 @@ public class RemoteNotificationControl
 		{
 			byte b = (byte)(barray[i] >> 4);
 			array[i * 2] = (char)((b <= 9) ? (b + 48) : (b + 55));
-			b = (byte)(barray[i] & 0xF);
+			b = (byte)(barray[i] & 0xFu);
 			array[i * 2 + 1] = (char)((b <= 9) ? (b + 48) : (b + 55));
 		}
 		return new string(array);

@@ -321,9 +321,9 @@ namespace SYBO.Common.Utilities
 				}
 			}
 			list.Sort((HierarchyDepthContainer x, HierarchyDepthContainer y) => (x.HierarchyCount == y.HierarchyCount) ? x.Index.CompareTo(y.Index) : x.HierarchyCount.CompareTo(y.HierarchyCount));
-			for (int num = 0; num < list.Count; num++)
+			for (int j = 0; j < list.Count; j++)
 			{
-				result.Add(list[num].Component);
+				result.Add(list[j].Component);
 			}
 		}
 	}

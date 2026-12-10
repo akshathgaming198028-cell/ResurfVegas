@@ -15,7 +15,7 @@ public class UISavedOption : MonoBehaviour
 	{
 		get
 		{
-			return (!string.IsNullOrEmpty(keyName)) ? keyName : ("NGUI State: " + name);
+			return (!string.IsNullOrEmpty(keyName)) ? keyName : ("NGUI State: " + base.name);
 		}
 	}
 
@@ -31,10 +31,10 @@ public class UISavedOption : MonoBehaviour
 		if (mList != null)
 		{
 			EventDelegate.Add(mList.onChange, SaveSelection);
-			string value = PlayerPrefs.GetString(key);
-			if (!string.IsNullOrEmpty(value))
+			string @string = PlayerPrefs.GetString(key);
+			if (!string.IsNullOrEmpty(@string))
 			{
-				mList.value = value;
+				mList.value = @string;
 			}
 			return;
 		}
@@ -50,13 +50,13 @@ public class UISavedOption : MonoBehaviour
 			mSlider.value = PlayerPrefs.GetFloat(key, mSlider.value);
 			return;
 		}
-		string text = PlayerPrefs.GetString(key);
+		string string2 = PlayerPrefs.GetString(key);
 		UIToggle[] componentsInChildren = GetComponentsInChildren<UIToggle>(true);
 		int i = 0;
 		for (int num = componentsInChildren.Length; i < num; i++)
 		{
 			UIToggle uIToggle = componentsInChildren[i];
-			uIToggle.value = uIToggle.name == text;
+			uIToggle.value = uIToggle.name == string2;
 		}
 	}
 

@@ -28,10 +28,10 @@ public class FriendCrewPokeHelper : MonoBehaviour
 		DeactivatePoke();
 		Statistics stats;
 		Statistics statistics = (stats = PlayerInfo.Instance.stats);
-		Stat stat2;
-		Stat stat = (stat2 = Stat.PokeFriend);
-		int num = stats[stat2];
-		statistics[stat] = num + 1;
+		Stat stat;
+		Stat stat2 = (stat = Stat.PokeFriend);
+		int num = stats[stat];
+		statistics[stat2] = num + 1;
 		if (!Application.isEditor)
 		{
 			SocialManager.instance.Poke(_friend, SocialManager.PokeType.Poke);

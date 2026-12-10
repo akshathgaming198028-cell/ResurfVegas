@@ -87,17 +87,17 @@ public class ItemHuntPopupCell : MonoBehaviour
 	{
 		yield return new WaitForEndOfFrame();
 		Vector3 trackerPos = spriteCircleBg.transform.position;
-		Vector3 pixelPos = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
-		pixelPos = new Vector3(pixelPos.x, pixelPos.y, 3f);
-		Vector3 worldPos = Vector3.zero;
-		worldPos = (_hidePrize ? UIScreenController.Instance.Camera3DClip.ScreenToWorldPoint(pixelPos) : UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos));
+		Vector3 pixelPos2 = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
+		pixelPos2 = new Vector3(pixelPos2.x, pixelPos2.y, 3f);
+		Vector3 worldPos2 = Vector3.zero;
+		worldPos2 = (_hidePrize ? UIScreenController.Instance.Camera3DClip.ScreenToWorldPoint(pixelPos2) : UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos2));
 		if (_hidePrize)
 		{
-			ResetTransform(presentIcon.transform, worldPos, _prizePositionOffset, _prizeRotation, _prizeScale);
+			ResetTransform(presentIcon.transform, worldPos2, _prizePositionOffset, _prizeRotation, _prizeScale);
 		}
 		else
 		{
-			ResetTransform(prizeIcon.transform, worldPos, _prizePositionOffset, _prizeRotation, _prizeScale);
+			ResetTransform(prizeIcon.transform, worldPos2, _prizePositionOffset, _prizeRotation, _prizeScale);
 		}
 	}
 

@@ -44,8 +44,8 @@ namespace SYBO.Components.Json.Internal
 			{
 				return null;
 			}
-			Type type2;
-			if ((type2 = ReflectionWrapper.GetInterface(type, typeof(IList<>))) != null)
+			Type @interface;
+			if ((@interface = ReflectionWrapper.GetInterface(type, typeof(IList<>))) != null)
 			{
 				JsonList jsonList = value as JsonList;
 				if (jsonList == null)
@@ -57,12 +57,12 @@ namespace SYBO.Components.Json.Internal
 						jsonList.Add(array[i].Trim());
 					}
 				}
-				Type type3 = ReflectionWrapper.GetGenericArguments(type2)[0];
+				Type type2 = ReflectionWrapper.GetGenericArguments(@interface)[0];
 				ConstructorInfo constructor = ReflectionWrapper.GetConstructor(type, new Type[1] { typeof(int) });
 				IList list = ((constructor == null) ? (ReflectionWrapper.GetConstructor(type).Invoke(null) as IList) : (constructor.Invoke(new object[1] { jsonList.Count }) as IList));
 				for (int j = 0; j < jsonList.Count; j++)
 				{
-					object value2 = ReadReference(type3, jsonList[j], context);
+					object value2 = ReadReference(type2, jsonList[j], context);
 					if (list.Count > j)
 					{
 						list[j] = value2;
@@ -83,12 +83,12 @@ namespace SYBO.Components.Json.Internal
 				}
 				ConstructorInfo constructor2 = ReflectionWrapper.GetConstructor(type);
 				IDictionary dictionary = constructor2.Invoke(null) as IDictionary;
-				Type type4 = ReflectionWrapper.GetGenericArguments(type)[0];
-				Type type5 = ReflectionWrapper.GetGenericArguments(type)[1];
+				Type type3 = ReflectionWrapper.GetGenericArguments(type)[0];
+				Type type4 = ReflectionWrapper.GetGenericArguments(type)[1];
 				{
 					foreach (KeyValuePair<string, object> item in jsonDict)
 					{
-						dictionary[DictionaryResolveKey(item.Key, type4, context)] = ReadReference(type5, item.Value, context);
+						dictionary[DictionaryResolveKey(item.Key, type3, context)] = ReadReference(type4, item.Value, context);
 					}
 					return dictionary;
 				}
@@ -166,10 +166,10 @@ namespace SYBO.Components.Json.Internal
 			{
 				return field.ToLimitedString((Guid)value);
 			}
-			Type type;
-			if ((type = ReflectionWrapper.GetInterface(ft, typeof(IList<>))) != null)
+			Type @interface;
+			if ((@interface = ReflectionWrapper.GetInterface(ft, typeof(IList<>))) != null)
 			{
-				Type ft2 = ReflectionWrapper.GetGenericArguments(type)[0];
+				Type ft2 = ReflectionWrapper.GetGenericArguments(@interface)[0];
 				IList list = value as IList;
 				JsonList jsonList = new JsonList(list.Count);
 				for (int i = 0; i < list.Count; i++)
@@ -178,16 +178,16 @@ namespace SYBO.Components.Json.Internal
 				}
 				return jsonList;
 			}
-			if ((type = ReflectionWrapper.GetInterface(ft, typeof(IDictionary<, >))) != null)
+			if ((@interface = ReflectionWrapper.GetInterface(ft, typeof(IDictionary<, >))) != null)
 			{
-				Type type2 = ReflectionWrapper.GetGenericArguments(type)[0];
-				Type ft3 = ReflectionWrapper.GetGenericArguments(type)[1];
+				Type type = ReflectionWrapper.GetGenericArguments(@interface)[0];
+				Type ft3 = ReflectionWrapper.GetGenericArguments(@interface)[1];
 				IDictionary dictionary = value as IDictionary;
 				JsonDict jsonDict = new JsonDict();
 				{
 					foreach (DictionaryEntry item in dictionary)
 					{
-						jsonDict[GetKey(item.Key, type2)] = RecursiveWriteValue(item.Value, ft3, field, context);
+						jsonDict[GetKey(item.Key, type)] = RecursiveWriteValue(item.Value, ft3, field, context);
 					}
 					return jsonDict;
 				}
@@ -299,8 +299,8 @@ namespace SYBO.Components.Json.Internal
 				}
 				throw new FormatException(string.Format("Cannot translate value {0} to a JsonDict", value));
 			}
-			Type type2;
-			if ((type2 = ReflectionWrapper.GetInterface(type, typeof(IList<>))) != null)
+			Type @interface;
+			if ((@interface = ReflectionWrapper.GetInterface(type, typeof(IList<>))) != null)
 			{
 				JsonList jsonList = value as JsonList;
 				if (jsonList == null)
@@ -312,12 +312,12 @@ namespace SYBO.Components.Json.Internal
 						jsonList.Add(array[i].Trim());
 					}
 				}
-				Type type3 = ReflectionWrapper.GetGenericArguments(type2)[0];
+				Type type2 = ReflectionWrapper.GetGenericArguments(@interface)[0];
 				ConstructorInfo constructor = ReflectionWrapper.GetConstructor(type, new Type[1] { typeof(int) });
 				IList list = ((constructor == null) ? (ReflectionWrapper.GetConstructor(type).Invoke(null) as IList) : (constructor.Invoke(new object[1] { jsonList.Count }) as IList));
 				for (int j = 0; j < jsonList.Count; j++)
 				{
-					object value2 = RecursiveReadValue(type3, jsonList[j], context);
+					object value2 = RecursiveReadValue(type2, jsonList[j], context);
 					if (list.Count > j)
 					{
 						list[j] = value2;
@@ -338,12 +338,12 @@ namespace SYBO.Components.Json.Internal
 				}
 				ConstructorInfo constructor2 = ReflectionWrapper.GetConstructor(type);
 				IDictionary dictionary = constructor2.Invoke(null) as IDictionary;
-				Type type4 = ReflectionWrapper.GetGenericArguments(type)[0];
-				Type type5 = ReflectionWrapper.GetGenericArguments(type)[1];
+				Type type3 = ReflectionWrapper.GetGenericArguments(type)[0];
+				Type type4 = ReflectionWrapper.GetGenericArguments(type)[1];
 				{
 					foreach (KeyValuePair<string, object> item in jsonDict)
 					{
-						dictionary[DictionaryResolveKey(item.Key, type4, context)] = RecursiveReadValue(type5, item.Value, context);
+						dictionary[DictionaryResolveKey(item.Key, type3, context)] = RecursiveReadValue(type4, item.Value, context);
 					}
 					return dictionary;
 				}

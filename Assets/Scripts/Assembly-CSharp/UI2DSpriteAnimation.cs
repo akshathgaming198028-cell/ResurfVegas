@@ -23,7 +23,7 @@ public class UI2DSpriteAnimation : MonoBehaviour
 	{
 		get
 		{
-			return enabled;
+			return base.enabled;
 		}
 	}
 
@@ -45,7 +45,7 @@ public class UI2DSpriteAnimation : MonoBehaviour
 		{
 			return;
 		}
-		if (!enabled && !loop)
+		if (!base.enabled && !loop)
 		{
 			int num = ((framerate <= 0) ? (mIndex - 1) : (mIndex + 1));
 			if (num < 0 || num >= frames.Length)
@@ -53,13 +53,13 @@ public class UI2DSpriteAnimation : MonoBehaviour
 				mIndex = ((framerate < 0) ? (frames.Length - 1) : 0);
 			}
 		}
-		enabled = true;
+		base.enabled = true;
 		UpdateSprite();
 	}
 
 	public void Pause()
 	{
-		enabled = false;
+		base.enabled = false;
 	}
 
 	public void ResetToBeginning()
@@ -77,7 +77,7 @@ public class UI2DSpriteAnimation : MonoBehaviour
 	{
 		if (frames == null || frames.Length == 0)
 		{
-			enabled = false;
+			base.enabled = false;
 		}
 		else
 		{
@@ -92,7 +92,7 @@ public class UI2DSpriteAnimation : MonoBehaviour
 				int num2 = ((framerate <= 0) ? (mIndex - 1) : (mIndex + 1));
 				if (!loop && (num2 < 0 || num2 >= frames.Length))
 				{
-					enabled = false;
+					base.enabled = false;
 					return;
 				}
 				mIndex = NGUIMath.RepeatIndex(num2, frames.Length);
@@ -109,7 +109,7 @@ public class UI2DSpriteAnimation : MonoBehaviour
 			mNguiSprite = GetComponent<UI2DSprite>();
 			if (mUnitySprite == null && mNguiSprite == null)
 			{
-				enabled = false;
+				base.enabled = false;
 				return;
 			}
 		}

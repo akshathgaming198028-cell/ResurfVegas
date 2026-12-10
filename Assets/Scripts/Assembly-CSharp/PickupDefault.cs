@@ -34,10 +34,10 @@ public class PickupDefault : MonoBehaviour
 
 	private void Awake()
 	{
-		TrackObject trackObject = GetComponent<TrackObject>() ?? gameObject.AddComponent<TrackObject>();
+		TrackObject trackObject = GetComponent<TrackObject>() ?? base.gameObject.AddComponent<TrackObject>();
 		trackObject.OnActivate += OnActivate;
 		trackObject.OnDeactivate += OnDeactivate;
-		parentCollider = FindParentCollider(transform);
+		parentCollider = FindParentCollider(base.transform);
 		if (!(parentCollider == null) || Game.IsInstantiated)
 		{
 		}
@@ -130,7 +130,7 @@ public class PickupDefault : MonoBehaviour
 
 	public void Activate()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		if (ActivatePickup != null)
 		{
 			ActivatePickup();
@@ -144,7 +144,7 @@ public class PickupDefault : MonoBehaviour
 
 	public void Deactivate()
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 		SetVisible(false);
 	}
 }

@@ -106,7 +106,7 @@ namespace SYBO.Subway.Utilities
 
 		protected override void Initialize()
 		{
-			HierarchyUtility.ReparentByHierarchyPathType(transform, HierarchyPathType.Manual);
+			HierarchyUtility.ReparentByHierarchyPathType(base.transform, HierarchyPathType.Manual);
 		}
 
 		private static void CheckIsAllowed()

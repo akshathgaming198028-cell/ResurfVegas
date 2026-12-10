@@ -62,7 +62,7 @@ public class FriendHelperCrew : MonoBehaviour
 		{
 			progress.SetActive(false);
 			collectButton.SetActive(true);
-			collectButton.GetComponent<UIButtonMessage>().target = gameObject;
+			collectButton.GetComponent<UIButtonMessage>().target = base.gameObject;
 			collectButton.transform.localPosition = COLLECT_POSITION;
 			pokeHelper.DeactivatePoke();
 		}
@@ -105,7 +105,7 @@ public class FriendHelperCrew : MonoBehaviour
 		{
 			progress.SetActive(false);
 			collectButton.SetActive(true);
-			collectButton.GetComponent<UIButtonMessage>().target = gameObject;
+			collectButton.GetComponent<UIButtonMessage>().target = base.gameObject;
 			collectButton.transform.localPosition = COLLECT_POSITION;
 			pokeHelper.DeactivatePoke();
 			return;
@@ -168,10 +168,10 @@ public class FriendHelperCrew : MonoBehaviour
 		PlayerInfo.Instance.amountOfCoins += num;
 		Statistics stats;
 		Statistics statistics = (stats = PlayerInfo.Instance.stats);
-		Stat stat2;
-		Stat stat = (stat2 = Stat.CoinsFriends);
-		int num2 = stats[stat2];
-		statistics[stat] = num2 + num;
+		Stat stat;
+		Stat stat2 = (stat = Stat.CoinsFriends);
+		int num2 = stats[stat];
+		statistics[stat2] = num2 + num;
 		return num;
 	}
 

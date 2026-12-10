@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 using Kiloo.Plugins.DeviceUtility;
 using TopRun;
@@ -113,6 +114,7 @@ public class FrontScreen : RunStartScreen
 
 	public static bool canEnableSound { get; private set; }
 
+	[method: MethodImpl(32)]
 	public static event Action tweensHaveFinishedAnimating;
 
 	private void Awake()
@@ -532,10 +534,10 @@ public class FrontScreen : RunStartScreen
 	private void TweensHaveFinishedAnimating()
 	{
 		buttonsHaveTweened = true;
-		Action action = tweensHaveFinishedAnimating;
+		Action action = FrontScreen.tweensHaveFinishedAnimating;
 		if (action != null)
 		{
-			tweensHaveFinishedAnimating();
+			FrontScreen.tweensHaveFinishedAnimating();
 		}
 		CheckTheVideoButtonState();
 		CheckLimitedCharacterButtonState();
@@ -580,7 +582,7 @@ public class FrontScreen : RunStartScreen
 
 	private void OnApplicationFocus(bool focus)
 	{
-		if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != RuntimePlatform.OSXEditor)
+		if (Application.platform != RuntimePlatform.WindowsEditor && Application.platform != 0)
 		{
 			_PauseApplication(!focus);
 		}

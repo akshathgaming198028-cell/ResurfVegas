@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Kiloo.Monetization.Inmobi.Internal
@@ -7,14 +8,19 @@ namespace Kiloo.Monetization.Inmobi.Internal
 	{
 		private const string CALLBACK_RECEIVER_NAME = "InmobiBridgeReceiver";
 
+		[method: MethodImpl(32)]
 		public event InmobiCallback didCacheAd;
 
+		[method: MethodImpl(32)]
 		public event InmobiCallback didFailToLoadAd;
 
+		[method: MethodImpl(32)]
 		public event InmobiCallback didDismissAd;
 
+		[method: MethodImpl(32)]
 		public event InmobiCallback willShowAd;
 
+		[method: MethodImpl(32)]
 		public event InmobiCallback didCompleteIncentive;
 
 		private static void LogError(string msg, Object context = null)
@@ -74,27 +80,27 @@ namespace Kiloo.Monetization.Inmobi.Internal
 
 		private void callback_didCacheAd(string msg)
 		{
-			TriggerEvent(didCacheAd, msg);
+			TriggerEvent(this.didCacheAd, msg);
 		}
 
 		private void callback_didFailToLoadAd(string msg)
 		{
-			TriggerEvent(didFailToLoadAd, msg);
+			TriggerEvent(this.didFailToLoadAd, msg);
 		}
 
 		private void callback_didDismissAd(string msg)
 		{
-			TriggerEvent(didDismissAd, msg);
+			TriggerEvent(this.didDismissAd, msg);
 		}
 
 		private void callback_willShowAd(string msg)
 		{
-			TriggerEvent(willShowAd, msg);
+			TriggerEvent(this.willShowAd, msg);
 		}
 
 		private void callback_didCompleteIncentive(string msg)
 		{
-			TriggerEvent(didCompleteIncentive, msg);
+			TriggerEvent(this.didCompleteIncentive, msg);
 		}
 
 		public static InmobiIOS CreatePlugin()

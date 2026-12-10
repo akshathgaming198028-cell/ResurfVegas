@@ -38,7 +38,7 @@ public class GameOverLeaderboardHandler : MonoBehaviour
 
 		public void setNewDataList(List<LeaderboardGameoverCell> leaderboardListT)
 		{
-			dataList = leaderboardListT;
+			base.dataList = leaderboardListT;
 			NotifyDataSetChanged();
 		}
 
@@ -165,7 +165,7 @@ public class GameOverLeaderboardHandler : MonoBehaviour
 			_adapter = new LeaderboardListAdapter(_contentList, FriendPrefab, FacebookLoginPrefab, FriendPrefab, SpacePrefab, this);
 		}
 		SocialManager.instance.AddFriendsChangedHandler(ReloadFriends);
-		SocialManager.instance.UpdateFriendScores((bool didLoadFriends) =>
+		SocialManager.instance.UpdateFriendScores(delegate
 		{
 			ReloadFriends();
 		});

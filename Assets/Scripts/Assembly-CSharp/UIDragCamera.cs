@@ -10,13 +10,13 @@ public class UIDragCamera : MonoBehaviour
 	{
 		if (draggableCamera == null)
 		{
-			draggableCamera = NGUITools.FindInParents<UIDraggableCamera>(gameObject);
+			draggableCamera = NGUITools.FindInParents<UIDraggableCamera>(base.gameObject);
 		}
 	}
 
 	private void OnPress(bool isPressed)
 	{
-		if (enabled && NGUITools.GetActive(gameObject) && draggableCamera != null)
+		if (base.enabled && NGUITools.GetActive(base.gameObject) && draggableCamera != null)
 		{
 			draggableCamera.Press(isPressed);
 		}
@@ -24,7 +24,7 @@ public class UIDragCamera : MonoBehaviour
 
 	private void OnDrag(Vector2 delta)
 	{
-		if (enabled && NGUITools.GetActive(gameObject) && draggableCamera != null)
+		if (base.enabled && NGUITools.GetActive(base.gameObject) && draggableCamera != null)
 		{
 			draggableCamera.Drag(delta);
 		}
@@ -32,7 +32,7 @@ public class UIDragCamera : MonoBehaviour
 
 	private void OnScroll(float delta)
 	{
-		if (enabled && NGUITools.GetActive(gameObject) && draggableCamera != null)
+		if (base.enabled && NGUITools.GetActive(base.gameObject) && draggableCamera != null)
 		{
 			draggableCamera.Scroll(delta);
 		}

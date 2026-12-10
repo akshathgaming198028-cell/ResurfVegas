@@ -15,7 +15,7 @@ public class UISlideInOfferPayoutHelper : UISlideIn
 
 	public void SetupSlideInOffer(string sum)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		_price.text = sum.ToString();
 		SlideIn();
 	}

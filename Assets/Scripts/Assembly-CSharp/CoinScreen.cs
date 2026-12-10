@@ -101,7 +101,7 @@ public class CoinScreen : UIScreen
 		GameObject gameObject = NGUITools.AddChild(_table.gameObject, listTitleComponent);
 		ListTitleComponentHelper component = gameObject.GetComponent<ListTitleComponentHelper>();
 		gameObject.name = string.Format("{0:000}", num);
-		component.Setup(Strings.Get(StringID.COIN_SCREEN_STORE), new Color(0f, 74f / 255f, 128f / 255f, 1f), -142f);
+		component.Setup(Strings.Get(StringID.COIN_SCREEN_STORE), new Color(0f, 0.2901961f, 0.5019608f, 1f), -142f);
 		gameObject.GetComponent<UIDragScrollView>().scrollView = _parentDragPanel;
 		num++;
 		Dictionary<string, InAppItemModel> activeInAppOffers = InAppManager.GetActiveInAppOffers();
@@ -125,7 +125,7 @@ public class CoinScreen : UIScreen
 			GameObject gameObject2 = NGUITools.AddChild(_table.gameObject, listTitleComponent);
 			ListTitleComponentHelper component2 = gameObject2.GetComponent<ListTitleComponentHelper>();
 			gameObject2.name = string.Format("{0:000}", num);
-			component2.Setup(Strings.Get(StringID.COIN_SCREEN_EARN_COINS), new Color(0f, 74f / 255f, 128f / 255f, 1f), -150f);
+			component2.Setup(Strings.Get(StringID.COIN_SCREEN_EARN_COINS), new Color(0f, 0.2901961f, 0.5019608f, 1f), -150f);
 			gameObject2.GetComponent<UIDragScrollView>().scrollView = _parentDragPanel;
 			num++;
 			for (int i = 0; i < EarnCoinsData.profiles.Length; i++)

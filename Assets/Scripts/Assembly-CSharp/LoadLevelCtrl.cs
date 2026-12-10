@@ -72,7 +72,7 @@ public class LoadLevelCtrl : MonoBehaviour
 
 	private void Awake()
 	{
-		Object.DontDestroyOnLoad(transform.gameObject);
+		Object.DontDestroyOnLoad(base.transform.gameObject);
 	}
 
 	private void Update()
@@ -179,7 +179,7 @@ public class LoadLevelCtrl : MonoBehaviour
 		PoolManager.BalancingBudgetMS = 5;
 		continueTime = 0f;
 		yield return null;
-		Object.Destroy(gameObject);
+		Object.Destroy(base.gameObject);
 		UnloadAssets();
 	}
 

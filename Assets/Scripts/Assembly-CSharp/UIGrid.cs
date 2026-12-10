@@ -62,7 +62,7 @@ public class UIGrid : UIWidgetContainer
 			if (value)
 			{
 				mReposition = true;
-				enabled = true;
+				base.enabled = true;
 			}
 		}
 	}
@@ -79,7 +79,7 @@ public class UIGrid : UIWidgetContainer
 				list.Add(child);
 			}
 		}
-		if (sorting != Sorting.None && arrangement != Arrangement.CellSnap)
+		if (sorting != 0 && arrangement != Arrangement.CellSnap)
 		{
 			if (sorting == Sorting.Alphabetic)
 			{
@@ -125,7 +125,7 @@ public class UIGrid : UIWidgetContainer
 	{
 		if (trans != null)
 		{
-			trans.parent = transform;
+			trans.parent = base.transform;
 			ResetPosition(GetChildList());
 		}
 	}
@@ -144,7 +144,7 @@ public class UIGrid : UIWidgetContainer
 	protected virtual void Init()
 	{
 		mInitDone = true;
-		mPanel = NGUITools.FindInParents<UIPanel>(gameObject);
+		mPanel = NGUITools.FindInParents<UIPanel>(base.gameObject);
 	}
 
 	protected virtual void Start()
@@ -157,13 +157,13 @@ public class UIGrid : UIWidgetContainer
 		animateSmoothly = false;
 		Reposition();
 		animateSmoothly = flag;
-		enabled = false;
+		base.enabled = false;
 	}
 
 	protected virtual void Update()
 	{
 		Reposition();
-		enabled = false;
+		base.enabled = false;
 	}
 
 	private void OnValidate()
@@ -196,7 +196,7 @@ public class UIGrid : UIWidgetContainer
 	[ContextMenu("Execute")]
 	public virtual void Reposition()
 	{
-		if (Application.isPlaying && !mInitDone && NGUITools.GetActive(gameObject))
+		if (Application.isPlaying && !mInitDone && NGUITools.GetActive(base.gameObject))
 		{
 			Init();
 		}
@@ -225,7 +225,7 @@ public class UIGrid : UIWidgetContainer
 	{
 		if (mPanel != null)
 		{
-			mPanel.ConstrainTargetToBounds(transform, true);
+			mPanel.ConstrainTargetToBounds(base.transform, true);
 			UIScrollView component = mPanel.GetComponent<UIScrollView>();
 			if (component != null)
 			{
@@ -261,7 +261,7 @@ public class UIGrid : UIWidgetContainer
 			}
 			else
 			{
-				vector = ((arrangement != Arrangement.Horizontal) ? new Vector3(cellWidth * (float)num2, (0f - cellHeight) * (float)num, z) : new Vector3(cellWidth * (float)num, (0f - cellHeight) * (float)num2, z));
+				vector = ((arrangement != 0) ? new Vector3(cellWidth * (float)num2, (0f - cellHeight) * (float)num, z) : new Vector3(cellWidth * (float)num, (0f - cellHeight) * (float)num2, z));
 			}
 			if (animateSmoothly && Application.isPlaying && Vector3.SqrMagnitude(transform2.localPosition - vector) >= 0.0001f)
 			{

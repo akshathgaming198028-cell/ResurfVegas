@@ -316,7 +316,7 @@ public class UpgradeScreen : UIScreen
 		GameObject gameObject2 = NGUITools.AddChild(_table.gameObject, listTitleComponent);
 		ListTitleComponentHelper component = gameObject2.GetComponent<ListTitleComponentHelper>();
 		gameObject2.name = string.Format("{0:000}", numberOfObjects);
-		component.Setup(Strings.Get(StringID.UPGRADE_SCREEN_SINGLE_USE), new Color(0f, 74f / 255f, 128f / 255f, 1f), -145f);
+		component.Setup(Strings.Get(StringID.UPGRADE_SCREEN_SINGLE_USE), new Color(0f, 0.2901961f, 0.5019608f, 1f), -145f);
 		numberOfObjects++;
 		PowerupType[] array = powerupSingleUse;
 		foreach (PowerupType powerupType in array)
@@ -337,7 +337,7 @@ public class UpgradeScreen : UIScreen
 		GameObject gameObject3 = NGUITools.AddChild(_table.gameObject, listTitleComponent);
 		ListTitleComponentHelper component2 = gameObject3.GetComponent<ListTitleComponentHelper>();
 		gameObject3.name = string.Format("{0:000}", numberOfObjects);
-		component2.Setup(Strings.Get(StringID.UPGRADES_TITLE), new Color(0f, 74f / 255f, 128f / 255f, 1f), -142f);
+		component2.Setup(Strings.Get(StringID.UPGRADES_TITLE), new Color(0f, 0.2901961f, 0.5019608f, 1f), -142f);
 		numberOfObjects++;
 		PowerupType[] array2 = powerupPermanent;
 		foreach (PowerupType powerupType2 in array2)

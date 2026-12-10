@@ -906,7 +906,7 @@ namespace SYBO.Subway.Characters
 		private void InitializeCharacterModel()
 		{
 			GameObject gameObject = UnityEngine.Object.Instantiate(characterModelPrefab);
-			gameObject.transform.parent = transform;
+			gameObject.transform.parent = base.transform;
 			gameObject.transform.localPosition = Vector3.zero;
 			_killParticleSystem = gameObject.GetComponentsInChildren<ParticleSystem>();
 			_characterModel = gameObject.GetComponent<CharacterModel>();
@@ -1046,7 +1046,7 @@ namespace SYBO.Subway.Characters
 		{
 			if ((_character.IsGrounded.Value || JetpackState.Instance.isActive) && !PogoStickState.Instance.isActive && !_isDeath)
 			{
-				string text = ((direction != Character.OnChangeTrackDirection.Left) ? animations.DodgeRight : animations.DodgeLeft);
+				string text = ((direction != 0) ? animations.DodgeRight : animations.DodgeLeft);
 				if (!_hoverboard.isActive && !_jetpackState.isActive)
 				{
 					_characterSafeAnimation.SetSpeed(text, _game.CurrentSpeedNormalized);
@@ -1241,7 +1241,7 @@ namespace SYBO.Subway.Characters
 			_characterSafeAnimation.Play(animations.HitMoving);
 			Vector3 currentPos = _character.CurrentTransformPosition;
 			Vector3 camPos = _character.CharacterCamera.transform.position;
-			StartCoroutine(pTween.To(0.5f, (float t) =>
+			StartCoroutine(pTween.To(0.5f, delegate(float t)
 			{
 				_character.CurrentTransformPosition = Vector3.Lerp(currentPos, new Vector3(camPos.x, camPos.y - 33f, currentPos.z), t);
 			}));
@@ -1426,15 +1426,7 @@ namespace SYBO.Subway.Characters
 			}
 			else if (_character.verticalSpeed < -20f)
 			{
-				string animationName;
-				if (_character.verticalSpeed < -150f)
-				{
-					animationName = animations.BigLand;
-				}
-				else
-				{
-					animationName = ((!(_character.verticalSpeed < -40f)) ? animations.SmallLand : animations.Land);
-				}
+				string animationName = ((_character.verticalSpeed < -150f) ? animations.BigLand : ((!(_character.verticalSpeed < -40f)) ? animations.SmallLand : animations.Land));
 				_characterSafeAnimation.CrossFade(animationName, 0.05f);
 				_characterSafeAnimation.CrossFadeQueued(text, 0.1f);
 			}
@@ -1559,7 +1551,7 @@ namespace SYBO.Subway.Characters
 			caught.enabled = true;
 			yield return new WaitForSeconds(delay);
 			AnimationState caught2 = default(AnimationState);
-			StartCoroutine(pTween.To(0.2f, (float t) =>
+			StartCoroutine(pTween.To(0.2f, delegate(float t)
 			{
 				caught2.weight = Mathf.Lerp(0f, 1f, t);
 			}));
@@ -1793,7 +1785,7 @@ namespace SYBO.Subway.Characters
 				transform.GetComponent<Renderer>().enabled = true;
 			}
 			StopAllCoroutines();
-			StartCoroutine(pTween.To(_characterSafeAnimation.GetAnimationState(text).length, (float t) =>
+			StartCoroutine(pTween.To(_characterSafeAnimation.GetAnimationState(text).length, delegate(float t)
 			{
 				JetpackOnFlyAheadUpdate(t);
 				_characterCamera.Shake(20f);
@@ -2062,28 +2054,28 @@ namespace SYBO.Subway.Characters
 		private IEnumerator TeleboardStartScale(float duration, float gameSpeed)
 		{
 			float time = 0f;
-			float t = 0f;
-			float z = 0f;
+			float t2 = 0f;
+			float z2 = 0f;
 			Vector3 model1position = _character.CurrentTransformPosition;
 			HierarchyUtility.ReparentByHierarchyPathType(_characterModel.transform, HierarchyPathType.Null);
 			_characterSafeAnimation.Stop();
 			while (time < duration)
 			{
 				time += Time.deltaTime;
-				t = Mathf.Clamp01(time / duration);
+				t2 = Mathf.Clamp01(time / duration);
 				if (!_isTeleportFxActive)
 				{
 					ResetTeleportFx();
 					break;
 				}
-				z = _character.CurrentTransformPosition.z;
-				model1position.z = z;
+				z2 = _character.CurrentTransformPosition.z;
+				model1position.z = z2;
 				_characterModel.transform.position = model1position;
-				_characterModel.transform.localScale = new Vector3(1f - 0.5f * t, 1f + 0.5f * t, 1f - t);
-				teleboardFXMaterial.SetFloat("Offset", t * 0.2f);
-				if (t == 1f)
+				_characterModel.transform.localScale = new Vector3(1f - 0.5f * t2, 1f + 0.5f * t2, 1f - t2);
+				teleboardFXMaterial.SetFloat("Offset", t2 * 0.2f);
+				if (t2 == 1f)
 				{
-					_characterModel.transform.parent = transform;
+					_characterModel.transform.parent = base.transform;
 					_characterModel.transform.localPosition = Vector3.zero;
 					_characterModel.transform.localScale = Vector3.zero;
 					if (_character.IsGrounded.Value)
@@ -2118,13 +2110,13 @@ namespace SYBO.Subway.Characters
 		private IEnumerator TeleboardEndScale(float duration)
 		{
 			float time = 0f;
-			float t = 0f;
+			float t2 = 0f;
 			while (time < duration)
 			{
 				time += Time.deltaTime;
-				t = Mathf.Clamp01(time / duration);
-				teleboardFXMaterial.SetFloat("Offset", t * 0.2f);
-				if (t == 1f)
+				t2 = Mathf.Clamp01(time / duration);
+				teleboardFXMaterial.SetFloat("Offset", t2 * 0.2f);
+				if (t2 == 1f)
 				{
 					ResetCharacterTeleportFX();
 				}
@@ -2134,7 +2126,7 @@ namespace SYBO.Subway.Characters
 
 		private void ResetCharacterTeleportFX()
 		{
-			_characterModel.transform.parent = transform;
+			_characterModel.transform.parent = base.transform;
 			_characterModel.transform.localPosition = Vector3.zero;
 			_characterModel.transform.localScale = Vector3.one;
 			_characterModel.Model.enabled = true;

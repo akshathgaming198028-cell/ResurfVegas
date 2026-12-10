@@ -156,13 +156,13 @@ public class ActiveAnimation : MonoBehaviour
 				return;
 			}
 			mAnimator.enabled = false;
-			enabled = false;
+			base.enabled = false;
 		}
 		else
 		{
 			if (!(mAnim != null))
 			{
-				enabled = false;
+				base.enabled = false;
 				return;
 			}
 			bool flag = false;
@@ -199,7 +199,7 @@ public class ActiveAnimation : MonoBehaviour
 			{
 				return;
 			}
-			enabled = false;
+			base.enabled = false;
 		}
 		if (!mNotify)
 		{
@@ -216,9 +216,9 @@ public class ActiveAnimation : MonoBehaviour
 			}
 			current = null;
 		}
-		if (mDisableDirection != Direction.Toggle && mLastDirection == mDisableDirection)
+		if (mDisableDirection != 0 && mLastDirection == mDisableDirection)
 		{
-			NGUITools.SetActive(gameObject, false);
+			NGUITools.SetActive(base.gameObject, false);
 		}
 	}
 
@@ -230,7 +230,7 @@ public class ActiveAnimation : MonoBehaviour
 		}
 		if (mAnim != null)
 		{
-			enabled = true;
+			base.enabled = true;
 			mAnim.enabled = false;
 			if (string.IsNullOrEmpty(clipName))
 			{
@@ -265,12 +265,12 @@ public class ActiveAnimation : MonoBehaviour
 		}
 		else if (mAnimator != null)
 		{
-			if (enabled && isPlaying && mClip == clipName)
+			if (base.enabled && isPlaying && mClip == clipName)
 			{
 				mLastDirection = playDirection;
 				return;
 			}
-			enabled = true;
+			base.enabled = true;
 			mNotify = true;
 			mLastDirection = playDirection;
 			mClip = clipName;

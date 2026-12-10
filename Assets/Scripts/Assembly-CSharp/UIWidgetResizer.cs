@@ -21,7 +21,7 @@ public class UIWidgetResizer : MonoBehaviour
 		}
 		if (uIRoot == null)
 		{
-			uIRoot = NGUITools.FindInParents<UIRoot>(gameObject);
+			uIRoot = NGUITools.FindInParents<UIRoot>(base.gameObject);
 		}
 		Vector2 vector = new Vector2(_anchorBackground.width, _anchorBackground.height);
 		vector.y = uIRoot.manualHeight - 84;

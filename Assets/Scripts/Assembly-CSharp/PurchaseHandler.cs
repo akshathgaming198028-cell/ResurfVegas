@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Subway.Info;
 
 public class PurchaseHandler
@@ -15,22 +16,24 @@ public class PurchaseHandler
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event Action<PowerupType, int> onUpgradePurchase;
 
+	[method: MethodImpl(32)]
 	private event Action _onFailedToPurchaseEventItemWithInapp;
 
 	public void TriggerOnFailedToPurchaseEventItemWithInapp()
 	{
-		if (_onFailedToPurchaseEventItemWithInapp != null)
+		if (this._onFailedToPurchaseEventItemWithInapp != null)
 		{
-			_onFailedToPurchaseEventItemWithInapp();
+			this._onFailedToPurchaseEventItemWithInapp();
 			ResetOnFailedToPurchaseEventItemWithInapp();
 		}
 	}
 
 	public void ResetOnFailedToPurchaseEventItemWithInapp()
 	{
-		_onFailedToPurchaseEventItemWithInapp = null;
+		this._onFailedToPurchaseEventItemWithInapp = null;
 	}
 
 	public void PurchaseCharacter(Characters.CharacterType characterType, int themeVersion)
@@ -67,7 +70,7 @@ public class PurchaseHandler
 			case Characters.UnlockType.coins:
 				MissionsManager.Instance.PlayerDidThis(MissionTarget.SpendCoin, price);
 				PlayerInfo.Instance.amountOfCoins -= price;
-				if (Characters.characterData[characterType].missionTargetKey != MissionTarget.none)
+				if (Characters.characterData[characterType].missionTargetKey != 0)
 				{
 					MissionsManager.Instance.PlayerDidThis(Characters.characterData[characterType].missionTargetKey);
 				}
@@ -96,7 +99,7 @@ public class PurchaseHandler
 
 	public void StartPurchaseCharacterWithInapp(Characters.CharacterType characterType)
 	{
-		_onFailedToPurchaseEventItemWithInapp = OnPurchaseCharacterWithInappFailed;
+		this._onFailedToPurchaseEventItemWithInapp = OnPurchaseCharacterWithInappFailed;
 		Characters.Model model = Characters.characterData[characterType];
 		string inappId = InAppData.ConvertCharacterTypeToDynamicPurchaseId(characterType);
 		string characterName = Strings.Get(model.name);
@@ -158,7 +161,7 @@ public class PurchaseHandler
 
 	public void StartPurchaseBoardWithInapp(Hoverboards.BoardType boardType, HoverboardSelectButton sender)
 	{
-		_onFailedToPurchaseEventItemWithInapp = OnPurchaseBoardWithInappFailed;
+		this._onFailedToPurchaseEventItemWithInapp = OnPurchaseBoardWithInappFailed;
 		btnBuyItemWithInapp = sender;
 		string inappId = InAppData.ConvertBoardTypeToDynamicPurchaseId(boardType);
 		string boardName = Strings.Get(Hoverboards.boardData[boardType].name);
@@ -178,7 +181,7 @@ public class PurchaseHandler
 			MissionsManager.Instance.PlayerDidThis(MissionTarget.SpendCoin, price);
 			PlayerInfo.Instance.amountOfCoins -= price;
 			sender.PurchaseSuccessful();
-			Action<PowerupType, int> action = onUpgradePurchase;
+			Action<PowerupType, int> action = this.onUpgradePurchase;
 			if (action != null)
 			{
 				action(PowerupType.hoverboard, PlayerInfo.Instance.GetUpgradeAmount(PowerupType.hoverboard));
@@ -326,7 +329,7 @@ public class PurchaseHandler
 			}
 			PlayerInfo.Instance.amountOfCoins -= num;
 			sender.PurchaseSuccessful();
-			Action<PowerupType, int> action = onUpgradePurchase;
+			Action<PowerupType, int> action = this.onUpgradePurchase;
 			if (action != null)
 			{
 				if (PlayerInfo.Instance.IsUpgradeStackable(type))

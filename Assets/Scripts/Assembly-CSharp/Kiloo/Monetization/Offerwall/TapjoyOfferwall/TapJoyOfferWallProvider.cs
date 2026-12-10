@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 using Kiloo.HTTP;
 using Kiloo.Monetization.Offerwall.Internal;
@@ -93,14 +94,19 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event Action<List<IDisplayableOffer>, bool> onOffersReceived;
 
+		[method: MethodImpl(32)]
 		public event Action onOffersRequestFailed;
 
+		[method: MethodImpl(32)]
 		public event Action<int> onPendingRewardsReceived;
 
+		[method: MethodImpl(32)]
 		public event Action onPendingRewardsRequestFailed;
 
+		[method: MethodImpl(32)]
 		public event Action<OffersResponseData> notifyOffersReceivedVSOffersRequested;
 
 		public bool IsSupportedOnPlatform()
@@ -125,7 +131,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				}
 				else if (_downloadedOffers != null && _downloadedOffers.Count > 0)
 				{
-					Action<List<IDisplayableOffer>, bool> action = onOffersReceived;
+					Action<List<IDisplayableOffer>, bool> action = this.onOffersReceived;
 					if (action != null)
 					{
 						action(_downloadedOffers, true);
@@ -133,7 +139,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				}
 				else
 				{
-					Action action2 = onOffersRequestFailed;
+					Action action2 = this.onOffersRequestFailed;
 					if (action2 != null)
 					{
 						action2();
@@ -144,7 +150,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 			{
 				LogError("RefreshOffers should not be called before setting up the Offerwall");
 				_downloadedOffers.Clear();
-				Action action3 = onOffersRequestFailed;
+				Action action3 = this.onOffersRequestFailed;
 				if (action3 != null)
 				{
 					action3();
@@ -164,7 +170,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				}
 				else if (_amountApprovedToBeRewarded >= 0)
 				{
-					Action<int> action = onPendingRewardsReceived;
+					Action<int> action = this.onPendingRewardsReceived;
 					if (action != null)
 					{
 						action(_amountApprovedToBeRewarded);
@@ -174,7 +180,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				else
 				{
 					LogError("The amount approved to be rewarded to the user is: " + _amountApprovedToBeRewarded + ". It should never be below 0!");
-					Action action2 = onPendingRewardsRequestFailed;
+					Action action2 = this.onPendingRewardsRequestFailed;
 					if (action2 != null)
 					{
 						action2();
@@ -184,7 +190,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 			else
 			{
 				LogError("GetPendingRewards should not be called before setting up the Offerwall");
-				Action action3 = onPendingRewardsRequestFailed;
+				Action action3 = this.onPendingRewardsRequestFailed;
 				if (action3 != null)
 				{
 					action3();
@@ -282,10 +288,10 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				if (_offerWallConnectionState == TapJoyOfferwallConnectionState.Disconnected)
 				{
 					_downloadedOffers.Clear();
-					Action handler = onOffersRequestFailed;
-					if (handler != null)
+					Action handler4 = this.onOffersRequestFailed;
+					if (handler4 != null)
 					{
-						handler();
+						handler4();
 					}
 					_requestOffersState = RequestStates.Failed;
 					yield break;
@@ -298,10 +304,10 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				if (_requestExternalIpState == RequestStates.Failed || (_requestExternalIpState == RequestStates.Succeeded && string.IsNullOrEmpty(_deviceExternalIP)))
 				{
 					_downloadedOffers.Clear();
-					Action handler2 = onOffersRequestFailed;
-					if (handler2 != null)
+					Action handler3 = this.onOffersRequestFailed;
+					if (handler3 != null)
 					{
-						handler2();
+						handler3();
 					}
 					_requestOffersState = RequestStates.Failed;
 					yield break;
@@ -314,10 +320,10 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				if (_requestOffersState == RequestStates.Failed)
 				{
 					_downloadedOffers.Clear();
-					Action handler3 = onOffersRequestFailed;
-					if (handler3 != null)
+					Action handler2 = this.onOffersRequestFailed;
+					if (handler2 != null)
 					{
-						handler3();
+						handler2();
 					}
 					_requestOffersState = RequestStates.Failed;
 					yield break;
@@ -326,7 +332,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 			if (_downloadedOffers != null && _downloadedOffers.Count > 0)
 			{
 				OfferWallImagesDownloader<IDisplayableOffer>.DownloadImagesForOffers(_downloadedOffers);
-				Action<List<IDisplayableOffer>, bool> offersReceivedHandler = onOffersReceived;
+				Action<List<IDisplayableOffer>, bool> offersReceivedHandler = this.onOffersReceived;
 				if (offersReceivedHandler != null)
 				{
 					offersReceivedHandler(_downloadedOffers, false);
@@ -334,10 +340,10 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 			}
 			else
 			{
-				Action handler4 = onOffersRequestFailed;
-				if (handler4 != null)
+				Action handler = this.onOffersRequestFailed;
+				if (handler != null)
 				{
-					handler4();
+					handler();
 				}
 				_requestOffersState = RequestStates.Failed;
 			}
@@ -356,10 +362,10 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				yield return null;
 				if (_offerWallConnectionState == TapJoyOfferwallConnectionState.Disconnected)
 				{
-					Action handler = onPendingRewardsRequestFailed;
-					if (handler != null)
+					Action handler7 = this.onPendingRewardsRequestFailed;
+					if (handler7 != null)
 					{
-						handler();
+						handler7();
 					}
 					_requestRewardState = RequestStates.Failed;
 					yield break;
@@ -372,10 +378,10 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				yield return null;
 				if (_requestRewardState == RequestStates.Failed)
 				{
-					Action handler2 = onPendingRewardsRequestFailed;
-					if (handler2 != null)
+					Action handler6 = this.onPendingRewardsRequestFailed;
+					if (handler6 != null)
 					{
-						handler2();
+						handler6();
 					}
 					yield break;
 				}
@@ -389,7 +395,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 					yield return null;
 					if (_spendRewardState == RequestStates.Failed)
 					{
-						Action handler3 = onPendingRewardsRequestFailed;
+						Action handler3 = this.onPendingRewardsRequestFailed;
 						if (handler3 != null)
 						{
 							handler3();
@@ -400,36 +406,36 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				}
 				if (_amountApprovedToBeRewarded >= 0)
 				{
-					Action<int> handler4 = onPendingRewardsReceived;
-					if (handler4 != null)
+					Action<int> handler = this.onPendingRewardsReceived;
+					if (handler != null)
 					{
-						handler4(_amountApprovedToBeRewarded);
+						handler(_amountApprovedToBeRewarded);
 					}
 					_amountApprovedToBeRewarded = 0;
 					yield break;
 				}
-				Action handler5 = onPendingRewardsRequestFailed;
-				if (handler5 != null)
+				Action handler2 = this.onPendingRewardsRequestFailed;
+				if (handler2 != null)
 				{
-					handler5();
+					handler2();
 				}
 				_requestRewardState = RequestStates.Failed;
 				LogError("The amount approved to be rewarded to the user is: " + _amountApprovedToBeRewarded + ". It should never be below 0!");
 			}
 			else if (_amountPendingApprovalToBeRewarded == 0)
 			{
-				Action<int> handler6 = onPendingRewardsReceived;
-				if (handler6 != null)
+				Action<int> handler4 = this.onPendingRewardsReceived;
+				if (handler4 != null)
 				{
-					handler6(0);
+					handler4(0);
 				}
 			}
 			else
 			{
-				Action handler7 = onPendingRewardsRequestFailed;
-				if (handler7 != null)
+				Action handler5 = this.onPendingRewardsRequestFailed;
+				if (handler5 != null)
 				{
-					handler7();
+					handler5();
 				}
 				_requestRewardState = RequestStates.Failed;
 				LogError("The amount offered to be rewarded to the user is: " + _amountPendingApprovalToBeRewarded + ". It should never be below 0!");
@@ -501,19 +507,19 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 		private void PostOfferwallRequest(OfferwallRequest requestData)
 		{
 			_lastTimeOffersWereRequested = DateTime.Now;
-			IRequest request = WebClient.CreateGet(new Uri(requestData.FormatToString())).WithIgnoreCertificateErrors(true).WithTimeout(_dataManager.requestTimeout);
-			request.acceptGzip = false;
-			WebClient.SendRequestAsync(request, (IRequest request2, bool isFromCache) =>
+			IRequest request2 = WebClient.CreateGet(new Uri(requestData.FormatToString())).WithIgnoreCertificateErrors(true).WithTimeout(_dataManager.requestTimeout);
+			request2.acceptGzip = false;
+			WebClient.SendRequestAsync(request2, delegate(IRequest request, bool isFromCache)
 			{
-				IResponse response = request2.response;
+				IResponse response = request.response;
 				string jsonstring = ((response != null) ? response.ToString() : null);
-				if (request2.isSuccessful && response != null)
+				if (request.isSuccessful && response != null)
 				{
 					List<TapjoyOffer> list = DeserializeJsonOffers(jsonstring);
 					List<TapjoyOffer> list2 = FilterOffers(list);
-					if (notifyOffersReceivedVSOffersRequested != null)
+					if (this.notifyOffersReceivedVSOffersRequested != null)
 					{
-						notifyOffersReceivedVSOffersRequested(new OffersResponseData
+						this.notifyOffersReceivedVSOffersRequested(new OffersResponseData
 						{
 							offersRequested = requestData.max,
 							offersReceived = list.Count,
@@ -540,7 +546,7 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 				}
 				else
 				{
-					LogError("OfferWall request failed: " + request2.statusMessage);
+					LogError("OfferWall request failed: " + request.statusMessage);
 					_requestOffersState = RequestStates.Failed;
 				}
 			});
@@ -548,21 +554,21 @@ namespace Kiloo.Monetization.Offerwall.TapjoyOfferwall
 
 		private void PostExternalIpRequest()
 		{
-			IRequest request = KilooWebClient.CreateGet(new Uri(_dataManager.externalIpUrl)).WithIgnoreCertificateErrors(true).WithTimeout(_dataManager.requestTimeout);
-			request.acceptGzip = false;
+			IRequest request2 = KilooWebClient.CreateGet(new Uri(_dataManager.externalIpUrl)).WithIgnoreCertificateErrors(true).WithTimeout(_dataManager.requestTimeout);
+			request2.acceptGzip = false;
 			_requestExternalIpState = RequestStates.InProgress;
-			WebClient.SendRequestAsync(request, (IRequest request2, bool isFromCache) =>
+			WebClient.SendRequestAsync(request2, delegate(IRequest request, bool isFromCache)
 			{
-				IResponse response = request2.response;
+				IResponse response = request.response;
 				string text = ((response != null) ? response.ToString() : null);
-				if (request2.isSuccessful && response != null && !string.IsNullOrEmpty(text))
+				if (request.isSuccessful && response != null && !string.IsNullOrEmpty(text))
 				{
 					_deviceExternalIP = text;
 					_requestExternalIpState = RequestStates.Succeeded;
 				}
 				else
 				{
-					LogError("Request external IP failed: " + request2.statusMessage);
+					LogError("Request external IP failed: " + request.statusMessage);
 					_requestExternalIpState = RequestStates.Failed;
 				}
 			});

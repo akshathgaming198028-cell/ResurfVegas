@@ -15,7 +15,7 @@ public class UISlideInTopRunTimer : UISlideIn
 
 	public void SetupSlideTopRunTimer(int TimeLeftInTopRunWeekInMinutes)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		if (TimeLeftInTopRunWeekInMinutes > 1)
 		{
 			_timerLabel.text = TimeLeftInTopRunWeekInMinutes + " minutes left!";

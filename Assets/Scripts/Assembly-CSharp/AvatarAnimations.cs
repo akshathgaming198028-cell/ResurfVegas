@@ -177,7 +177,7 @@ public class AvatarAnimations : MonoBehaviour
 	public void StartIdleAnimations()
 	{
 		ClearBundleAnimation();
-		SingletonMonobehavior<Factories>.Instance.CharacterIdlesBundle.RequestItemInstance(currentCharacterBundle.name + "_idles", (CharacterIdlesBundle idlesBundle) =>
+		SingletonMonobehavior<Factories>.Instance.CharacterIdlesBundle.RequestItemInstance(currentCharacterBundle.name + "_idles", delegate(CharacterIdlesBundle idlesBundle)
 		{
 			if (idlesBundle != null)
 			{
@@ -291,15 +291,7 @@ public class AvatarAnimations : MonoBehaviour
 		}
 		while (PlayIdleAnimations)
 		{
-			List<AnimationClip> possibleClips;
-			if (usePopupIdles)
-			{
-				possibleClips = IdlesPopup.FindAll((AnimationClip a) => a != selectedClip);
-			}
-			else
-			{
-				possibleClips = ((Idles == null) ? new List<AnimationClip>() : Idles.FindAll((AnimationClip a) => a != selectedClip));
-			}
+			List<AnimationClip> possibleClips = (usePopupIdles ? IdlesPopup.FindAll((AnimationClip a) => a != selectedClip) : ((Idles == null) ? new List<AnimationClip>() : Idles.FindAll((AnimationClip a) => a != selectedClip)));
 			if (possibleClips.Count > 0)
 			{
 				selectedClip = possibleClips[Random.Range(0, possibleClips.Count)];

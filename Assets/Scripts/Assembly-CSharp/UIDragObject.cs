@@ -126,7 +126,7 @@ public class UIDragObject : MonoBehaviour
 			return;
 		}
 		float timeScale = SingletonMonobehavior<TimeScaleManager>.Instance.TimeScale;
-		if ((timeScale < 0.01f && timeScale != 0f) || !enabled || !NGUITools.GetActive(gameObject) || !(target != null))
+		if ((timeScale < 0.01f && timeScale != 0f) || !base.enabled || !NGUITools.GetActive(base.gameObject) || !(target != null))
 		{
 			return;
 		}
@@ -163,7 +163,7 @@ public class UIDragObject : MonoBehaviour
 
 	private void OnDrag(Vector2 delta)
 	{
-		if (!mPressed || mTouchID != UICamera.currentTouchID || !enabled || !NGUITools.GetActive(gameObject) || !(target != null))
+		if (!mPressed || mTouchID != UICamera.currentTouchID || !base.enabled || !NGUITools.GetActive(base.gameObject) || !(target != null))
 		{
 			return;
 		}
@@ -188,7 +188,7 @@ public class UIDragObject : MonoBehaviour
 			vector.Scale(scale);
 			vector = target.TransformDirection(vector);
 		}
-		if (dragEffect != DragEffect.None)
+		if (dragEffect != 0)
 		{
 			mMomentum = Vector3.Lerp(mMomentum, mMomentum + vector * (0.01f * momentumAmount), 0.67f);
 		}
@@ -316,7 +316,7 @@ public class UIDragObject : MonoBehaviour
 
 	private void OnScroll(float delta)
 	{
-		if (enabled && NGUITools.GetActive(gameObject))
+		if (base.enabled && NGUITools.GetActive(base.gameObject))
 		{
 			mScroll -= scrollMomentum * (delta * 0.05f);
 		}

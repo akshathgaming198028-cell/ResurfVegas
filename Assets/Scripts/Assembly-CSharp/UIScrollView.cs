@@ -133,7 +133,7 @@ public class UIScrollView : MonoBehaviour
 			if (!mCalculatedBounds)
 			{
 				mCalculatedBounds = true;
-				mTrans = transform;
+				mTrans = base.transform;
 				mBounds = NGUIMath.CalculateRelativeWidgetBounds(mTrans, mTrans);
 			}
 			return mBounds;
@@ -239,7 +239,7 @@ public class UIScrollView : MonoBehaviour
 
 	private void Awake()
 	{
-		mTrans = transform;
+		mTrans = base.transform;
 		mPanel = GetComponent<UIPanel>();
 		if (mPanel.clipping == UIDrawCall.Clipping.None)
 		{
@@ -298,13 +298,13 @@ public class UIScrollView : MonoBehaviour
 		{
 			EventDelegate.Add(horizontalScrollBar.onChange, OnScrollBar);
 			horizontalScrollBar.BroadcastMessage("CacheDefaultColor", SendMessageOptions.DontRequireReceiver);
-			horizontalScrollBar.alpha = ((showScrollBars != ShowCondition.Always) ? 0f : 1f);
+			horizontalScrollBar.alpha = ((showScrollBars != 0) ? 0f : 1f);
 		}
 		if (verticalScrollBar != null)
 		{
 			EventDelegate.Add(verticalScrollBar.onChange, OnScrollBar);
 			verticalScrollBar.BroadcastMessage("CacheDefaultColor", SendMessageOptions.DontRequireReceiver);
-			verticalScrollBar.alpha = ((showScrollBars != ShowCondition.Always) ? 0f : 1f);
+			verticalScrollBar.alpha = ((showScrollBars != 0) ? 0f : 1f);
 		}
 	}
 
@@ -399,7 +399,7 @@ public class UIScrollView : MonoBehaviour
 			{
 				Vector4 finalClipRegion = mPanel.finalClipRegion;
 				int num = Mathf.RoundToInt(finalClipRegion.z);
-				if ((num & 1) != 0)
+				if (((uint)num & (true ? 1u : 0u)) != 0)
 				{
 					num--;
 				}
@@ -423,7 +423,7 @@ public class UIScrollView : MonoBehaviour
 			{
 				Vector4 finalClipRegion2 = mPanel.finalClipRegion;
 				int num4 = Mathf.RoundToInt(finalClipRegion2.w);
-				if ((num4 & 1) != 0)
+				if (((uint)num4 & (true ? 1u : 0u)) != 0)
 				{
 					num4--;
 				}
@@ -463,34 +463,14 @@ public class UIScrollView : MonoBehaviour
 			contentMin = Mathf.Clamp01(contentMin / contentSize);
 			contentMax = Mathf.Clamp01(contentMax / contentSize);
 			num = contentMin + contentMax;
-			UIProgressBar uIProgressBar = slider;
-			float value;
-			if (inverted)
-			{
-				value = ((!(num > 0.001f)) ? 0f : (1f - contentMin / num));
-			}
-			else
-			{
-				value = ((!(num > 0.001f)) ? 1f : (contentMin / num));
-			}
-			uIProgressBar.value = value;
+			slider.value = (inverted ? ((!(num > 0.001f)) ? 0f : (1f - contentMin / num)) : ((!(num > 0.001f)) ? 1f : (contentMin / num)));
 		}
 		else
 		{
 			contentMin = Mathf.Clamp01((0f - contentMin) / contentSize);
 			contentMax = Mathf.Clamp01((0f - contentMax) / contentSize);
 			num = contentMin + contentMax;
-			UIProgressBar uIProgressBar2 = slider;
-			float value2;
-			if (inverted)
-			{
-				value2 = ((!(num > 0.001f)) ? 0f : (1f - contentMin / num));
-			}
-			else
-			{
-				value2 = ((!(num > 0.001f)) ? 1f : (contentMin / num));
-			}
-			uIProgressBar2.value = value2;
+			slider.value = (inverted ? ((!(num > 0.001f)) ? 0f : (1f - contentMin / num)) : ((!(num > 0.001f)) ? 1f : (contentMin / num)));
 			if (contentSize > 0f)
 			{
 				contentMin = Mathf.Clamp01(contentMin / contentSize);
@@ -635,7 +615,7 @@ public class UIScrollView : MonoBehaviour
 			mDragStarted = false;
 			mDragStartOffset = Vector2.zero;
 		}
-		if (!enabled || !NGUITools.GetActive(gameObject))
+		if (!base.enabled || !NGUITools.GetActive(base.gameObject))
 		{
 			return;
 		}
@@ -681,7 +661,7 @@ public class UIScrollView : MonoBehaviour
 		}
 		else
 		{
-			if (restrictWithinPanel && mPanel.clipping != UIDrawCall.Clipping.None)
+			if (restrictWithinPanel && mPanel.clipping != 0)
 			{
 				RestrictWithinBounds(dragEffect == DragEffect.None, canMoveHorizontally, canMoveVertically);
 			}
@@ -698,7 +678,7 @@ public class UIScrollView : MonoBehaviour
 
 	public void Drag()
 	{
-		if (UICamera.currentScheme == UICamera.ControlScheme.Controller || !enabled || !NGUITools.GetActive(gameObject) || !mShouldMove)
+		if (UICamera.currentScheme == UICamera.ControlScheme.Controller || !base.enabled || !NGUITools.GetActive(base.gameObject) || !mShouldMove)
 		{
 			return;
 		}
@@ -769,7 +749,7 @@ public class UIScrollView : MonoBehaviour
 		{
 			MoveAbsolute(vector);
 		}
-		if (restrictWithinPanel && mPanel.clipping != UIDrawCall.Clipping.None && dragEffect != DragEffect.MomentumAndSpring)
+		if (restrictWithinPanel && mPanel.clipping != 0 && dragEffect != DragEffect.MomentumAndSpring)
 		{
 			RestrictWithinBounds(true, canMoveHorizontally, canMoveVertically);
 		}
@@ -777,7 +757,7 @@ public class UIScrollView : MonoBehaviour
 
 	public void Scroll(float delta)
 	{
-		if (enabled && NGUITools.GetActive(gameObject) && scrollWheelFactor != 0f)
+		if (base.enabled && NGUITools.GetActive(base.gameObject) && scrollWheelFactor != 0f)
 		{
 			DisableSpring();
 			mShouldMove |= shouldMove;
@@ -796,7 +776,7 @@ public class UIScrollView : MonoBehaviour
 			return;
 		}
 		float deltaTime = RealTime.deltaTime;
-		if (showScrollBars != ShowCondition.Always && ((bool)verticalScrollBar || (bool)horizontalScrollBar))
+		if (showScrollBars != 0 && ((bool)verticalScrollBar || (bool)horizontalScrollBar))
 		{
 			bool flag = false;
 			bool flag2 = false;
@@ -853,7 +833,7 @@ public class UIScrollView : MonoBehaviour
 				mScroll = NGUIMath.SpringLerp(mScroll, 0f, 20f, deltaTime);
 				Vector3 absolute = NGUIMath.SpringDampen(ref mMomentum, dampenStrength, deltaTime);
 				MoveAbsolute(absolute);
-				if (restrictWithinPanel && mPanel.clipping != UIDrawCall.Clipping.None)
+				if (restrictWithinPanel && mPanel.clipping != 0)
 				{
 					if (NGUITools.GetActive(centerOnChild))
 					{

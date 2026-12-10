@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class AnimationEventBroadcaster : MonoBehaviour
@@ -8,33 +9,36 @@ public class AnimationEventBroadcaster : MonoBehaviour
 
 	public delegate void SendSetAnimationSpeedEventDelegate(AnimationEvent animEvent);
 
+	[method: MethodImpl(32)]
 	public event SendDoKeyframeAnimationDelegate SendDoKeyframeAnimation;
 
+	[method: MethodImpl(32)]
 	public event SendPlayKeyframeAnimationDelegate SendPlayKeyframeAnimation;
 
+	[method: MethodImpl(32)]
 	public event SendSetAnimationSpeedEventDelegate SendSetAnimationSpeedEvent;
 
 	private void DoKeyframeAnimation(int soundIndex)
 	{
-		if (SendDoKeyframeAnimation != null)
+		if (this.SendDoKeyframeAnimation != null)
 		{
-			SendDoKeyframeAnimation(soundIndex);
+			this.SendDoKeyframeAnimation(soundIndex);
 		}
 	}
 
 	private void PlayKeyframeAnimation(int soundIndex)
 	{
-		if (SendPlayKeyframeAnimation != null)
+		if (this.SendPlayKeyframeAnimation != null)
 		{
-			SendPlayKeyframeAnimation(soundIndex);
+			this.SendPlayKeyframeAnimation(soundIndex);
 		}
 	}
 
 	private void SetAnimationSpeedEvent(AnimationEvent animEvent)
 	{
-		if (SendSetAnimationSpeedEvent != null)
+		if (this.SendSetAnimationSpeedEvent != null)
 		{
-			SendSetAnimationSpeedEvent(animEvent);
+			this.SendSetAnimationSpeedEvent(animEvent);
 		}
 	}
 }

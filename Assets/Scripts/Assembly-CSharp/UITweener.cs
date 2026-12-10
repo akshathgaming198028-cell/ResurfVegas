@@ -155,7 +155,7 @@ public abstract class UITweener : MonoBehaviour
 		{
 			mFactor = Mathf.Clamp01(mFactor);
 			Sample(mFactor, true);
-			enabled = false;
+			base.enabled = false;
 			if (!(current == null))
 			{
 				return;
@@ -298,7 +298,7 @@ public abstract class UITweener : MonoBehaviour
 		{
 			mAmountPerDelta = 0f - mAmountPerDelta;
 		}
-		enabled = true;
+		base.enabled = true;
 		Update();
 	}
 
@@ -319,7 +319,7 @@ public abstract class UITweener : MonoBehaviour
 		{
 			mAmountPerDelta = Mathf.Abs(amountPerDelta);
 		}
-		enabled = true;
+		base.enabled = true;
 	}
 
 	protected abstract void OnUpdate(float factor, bool isFinished);

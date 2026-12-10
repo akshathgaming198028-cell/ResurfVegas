@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class TrackObject : MonoBehaviour
@@ -52,10 +53,13 @@ public class TrackObject : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event Action OnActivate;
 
+	[method: MethodImpl(32)]
 	public event Action OnDeactivate;
 
+	[method: MethodImpl(32)]
 	public event Action<TrackObject> OnDestroying;
 
 	public void Hack_PropagateActivationStateToChildrenImmediately()
@@ -74,7 +78,7 @@ public class TrackObject : MonoBehaviour
 		if ((Debug.isDebugBuild || Application.isEditor) && _debugActivateOnStart)
 		{
 			_propagateActivationStateToChildren = true;
-			if (gameObject.activeInHierarchy && !_active)
+			if (base.gameObject.activeInHierarchy && !_active)
 			{
 				Activate();
 			}
@@ -85,16 +89,16 @@ public class TrackObject : MonoBehaviour
 	{
 		if (!_initialized)
 		{
-			_transform = transform;
+			_transform = base.transform;
 			_initialized = true;
 		}
 	}
 
 	private void OnDestroy()
 	{
-		if (OnDestroying != null)
+		if (this.OnDestroying != null)
 		{
-			OnDestroying(this);
+			this.OnDestroying(this);
 		}
 	}
 
@@ -126,9 +130,9 @@ public class TrackObject : MonoBehaviour
 	{
 		if (!_active)
 		{
-			if (OnActivate != null)
+			if (this.OnActivate != null)
 			{
-				OnActivate();
+				this.OnActivate();
 			}
 			if (_propagateActivationStateToChildren)
 			{
@@ -143,9 +147,9 @@ public class TrackObject : MonoBehaviour
 		if (_active)
 		{
 			_active = false;
-			if (OnDeactivate != null)
+			if (this.OnDeactivate != null)
 			{
-				OnDeactivate();
+				this.OnDeactivate();
 			}
 			if (_propagateActivationStateToChildren)
 			{

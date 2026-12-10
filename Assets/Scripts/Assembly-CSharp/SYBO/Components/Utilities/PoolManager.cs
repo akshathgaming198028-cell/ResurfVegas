@@ -169,7 +169,7 @@ namespace SYBO.Components.Utilities
 							{
 								Transform inst = prefabPool.SpawnNew();
 								prefabPool.DespawnInstance(inst, false);
-								balanceOperation++;
+								balanceOperation += 1f;
 								if (_sw.ElapsedMilliseconds >= BalancingBudgetMS)
 								{
 									priority.Pool.logLevelAdjust--;
@@ -206,7 +206,7 @@ namespace SYBO.Components.Utilities
 								prefabPool._despawned.Remove(node);
 								UnregisterInstance(node.Value);
 								prefabPool.spawnPool.DestroyInstance(inst.gameObject);
-								balanceOperation++;
+								balanceOperation += 1f;
 								if (_sw.ElapsedMilliseconds >= BalancingBudgetMS)
 								{
 									priority.Pool.logLevelAdjust--;

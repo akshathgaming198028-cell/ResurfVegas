@@ -10,7 +10,7 @@ public class UISlideInBrag : UISlideIn
 
 	public void SetupSlideInBrag()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		firstLine.text = Strings.Get(StringID.SLIDE_IN_BRAG_FIRST_LINE);
 		secondLine.text = Strings.Get(StringID.SLIDE_IN_BRAG_SECOND_LINE);
 		SlideIn();

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using SYBO.Subway.Characters;
 using UnityEngine;
 
@@ -17,25 +18,26 @@ public class CharacterPassTrigger : TrackEventTrigger
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event EventHandler Triggered;
 
 	private void Awake()
 	{
-		_transform = transform;
+		_transform = base.transform;
 		_collider = GetComponent<Collider>() as BoxCollider;
 	}
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (other.CompareTag(Character.CharacterTriggerTag) && Triggered != null)
+		if (other.CompareTag(Character.CharacterTriggerTag) && this.Triggered != null)
 		{
-			Triggered(this, EventArgs.Empty);
+			this.Triggered(this, EventArgs.Empty);
 		}
 	}
 
 	protected void OnDrawGizmosSelected()
 	{
 		BoxCollider boxCollider = GetComponent<Collider>() as BoxCollider;
-		Gizmos.DrawWireCube(transform.position + boxCollider.center, boxCollider.size);
+		Gizmos.DrawWireCube(base.transform.position + boxCollider.center, boxCollider.size);
 	}
 }

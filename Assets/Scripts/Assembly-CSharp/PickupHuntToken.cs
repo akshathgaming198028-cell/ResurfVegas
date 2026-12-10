@@ -16,7 +16,7 @@ public class PickupHuntToken : MonoBehaviour
 
 	private void Awake()
 	{
-		PickupController component = gameObject.GetComponent<PickupController>();
+		PickupController component = base.gameObject.GetComponent<PickupController>();
 		component.OnActivate = (PickupController.OnActivateDelegate)Delegate.Combine(component.OnActivate, new PickupController.OnActivateDelegate(OnActivate));
 		PickupEvent component2 = GetComponent<PickupEvent>();
 		component2.OnPickup = (PickupEvent.OnPickupDelegate)Delegate.Combine(component2.OnPickup, new PickupEvent.OnPickupDelegate(PickupEvent_OnPickup));

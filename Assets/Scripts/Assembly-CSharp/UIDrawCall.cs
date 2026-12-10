@@ -185,7 +185,7 @@ public class UIDrawCall : MonoBehaviour
 		{
 			if (mTrans == null)
 			{
-				mTrans = transform;
+				mTrans = base.transform;
 			}
 			return mTrans;
 		}
@@ -268,15 +268,7 @@ public class UIDrawCall : MonoBehaviour
 		mTextureClip = false;
 		mLegacyShader = false;
 		mClipCount = panel.clipCount;
-		string text;
-		if (mShader != null)
-		{
-			text = mShader.name;
-		}
-		else
-		{
-			text = ((!(mMaterial != null)) ? "Unlit/Transparent Colored" : mMaterial.shader.name);
-		}
+		string text = ((mShader != null) ? mShader.name : ((!(mMaterial != null)) ? "Unlit/Transparent Colored" : mMaterial.shader.name));
 		text = text.Replace("GUI/Text Shader", "Unlit/Text");
 		if (text.Length > 2 && text[text.Length - 2] == ' ')
 		{
@@ -383,11 +375,11 @@ public class UIDrawCall : MonoBehaviour
 		{
 			if (mFilter == null)
 			{
-				mFilter = gameObject.GetComponent<MeshFilter>();
+				mFilter = base.gameObject.GetComponent<MeshFilter>();
 			}
 			if (mFilter == null)
 			{
-				mFilter = gameObject.AddComponent<MeshFilter>();
+				mFilter = base.gameObject.AddComponent<MeshFilter>();
 			}
 			if (verts.size < 65000)
 			{
@@ -402,7 +394,7 @@ public class UIDrawCall : MonoBehaviour
 					flag = true;
 				}
 				bool flag2 = uvs.buffer.Length != verts.buffer.Length || cols.buffer.Length != verts.buffer.Length || (norms.buffer != null && norms.buffer.Length != verts.buffer.Length) || (tans.buffer != null && tans.buffer.Length != verts.buffer.Length);
-				if (!flag2 && panel != null && panel.renderQueue != UIPanel.RenderQueue.Automatic)
+				if (!flag2 && panel != null && panel.renderQueue != 0)
 				{
 					flag2 = mMesh == null || mMesh.vertexCount != verts.buffer.Length;
 				}
@@ -467,11 +459,11 @@ public class UIDrawCall : MonoBehaviour
 			}
 			if (mRenderer == null)
 			{
-				mRenderer = gameObject.GetComponent<MeshRenderer>();
+				mRenderer = base.gameObject.GetComponent<MeshRenderer>();
 			}
 			if (mRenderer == null)
 			{
-				mRenderer = gameObject.AddComponent<MeshRenderer>();
+				mRenderer = base.gameObject.AddComponent<MeshRenderer>();
 			}
 			UpdateMaterials();
 		}

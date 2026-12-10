@@ -1,5 +1,6 @@
 #define ENABLE_ERROR_LOGS
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Kiloo.Monetization.Flurry.Internal
@@ -12,20 +13,28 @@ namespace Kiloo.Monetization.Flurry.Internal
 
 		private static GameObject _callbackReceiver;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onAdClosedEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onApplicationExitEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onRenderFailedEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onSpaceDidFailToReceiveAdEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onSpaceDidReceiveAdEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onAdClickedEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onAdOpenedEvent;
 
+		[method: MethodImpl(32)]
 		public event FlurryAdsCallback onVideoCompletedEvent;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -128,12 +137,12 @@ namespace Kiloo.Monetization.Flurry.Internal
 
 		private void fcbridge_didFetchAd(string adSpace)
 		{
-			InvokeHandlerIfNotNull(onSpaceDidReceiveAdEvent, adSpace);
+			InvokeHandlerIfNotNull(this.onSpaceDidReceiveAdEvent, adSpace);
 		}
 
 		private void fcbridge_willPresent(string adSpace)
 		{
-			InvokeHandlerIfNotNull(onAdOpenedEvent, adSpace);
+			InvokeHandlerIfNotNull(this.onAdOpenedEvent, adSpace);
 		}
 
 		private void fcbridge_didRender(string adSpace)
@@ -142,7 +151,7 @@ namespace Kiloo.Monetization.Flurry.Internal
 
 		private void fcbridge_willDismiss(string adSpace)
 		{
-			InvokeHandlerIfNotNull(onAdClosedEvent, adSpace);
+			InvokeHandlerIfNotNull(this.onAdClosedEvent, adSpace);
 		}
 
 		private void fcbridge_didDismiss(string adSpace)
@@ -159,7 +168,7 @@ namespace Kiloo.Monetization.Flurry.Internal
 
 		private void fcbridge_videoDidFinish(string adSpace)
 		{
-			InvokeHandlerIfNotNull(onVideoCompletedEvent, adSpace);
+			InvokeHandlerIfNotNull(this.onVideoCompletedEvent, adSpace);
 		}
 
 		private void fcbridge_adError(string error)
@@ -167,11 +176,11 @@ namespace Kiloo.Monetization.Flurry.Internal
 			error = error.ToLower();
 			if (error.Contains("render"))
 			{
-				InvokeHandlerIfNotNull(onRenderFailedEvent, error);
+				InvokeHandlerIfNotNull(this.onRenderFailedEvent, error);
 			}
 			else if (error.Contains("fetch"))
 			{
-				InvokeHandlerIfNotNull(onSpaceDidFailToReceiveAdEvent, error);
+				InvokeHandlerIfNotNull(this.onSpaceDidFailToReceiveAdEvent, error);
 			}
 		}
 

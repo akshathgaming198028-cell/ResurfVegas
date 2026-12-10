@@ -14,7 +14,7 @@ public class UISlideInLettersHelper : UISlideIn
 
 	public void SetupLetters()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		AdjustSlideInNotificationWidth();
 		SlideIn();
 	}

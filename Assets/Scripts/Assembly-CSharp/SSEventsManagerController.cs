@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using Kiloo.Events;
 using SYBO.Common.Utilities;
 using UnityEngine;
@@ -55,10 +56,13 @@ public class SSEventsManagerController
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnSSEventStartedHandler;
 
+	[method: MethodImpl(32)]
 	public static event Action OnSSEventFinishedHandler;
 
+	[method: MethodImpl(32)]
 	public static event Action OnSSEventChangedHandler;
 
 	private SSEventsManagerController()
@@ -89,7 +93,7 @@ public class SSEventsManagerController
 		IEventManager result = null;
 		if (_currentEventManager != null && _currentEventManager.IsEventActive())
 		{
-			if (desiredEventType != SSEventType.None)
+			if (desiredEventType != 0)
 			{
 				if (_currentEventManager.GetEventType() == desiredEventType)
 				{
@@ -220,9 +224,9 @@ public class SSEventsManagerController
 		}
 		PlayerInfo.Instance.lastTimeAnEventWasStarted = (long)GetUnixCurrentTimestamp();
 		SetCurrentEventManager();
-		if (OnSSEventStartedHandler != null)
+		if (SSEventsManagerController.OnSSEventStartedHandler != null)
 		{
-			OnSSEventStartedHandler();
+			SSEventsManagerController.OnSSEventStartedHandler();
 		}
 	}
 
@@ -235,9 +239,9 @@ public class SSEventsManagerController
 			yield return null;
 		}
 		SetCurrentEventManager();
-		if (OnSSEventFinishedHandler != null)
+		if (SSEventsManagerController.OnSSEventFinishedHandler != null)
 		{
-			OnSSEventFinishedHandler();
+			SSEventsManagerController.OnSSEventFinishedHandler();
 		}
 	}
 
@@ -396,9 +400,9 @@ public class SSEventsManagerController
 				break;
 			}
 		}
-		if (OnSSEventChangedHandler != null)
+		if (SSEventsManagerController.OnSSEventChangedHandler != null)
 		{
-			OnSSEventChangedHandler();
+			SSEventsManagerController.OnSSEventChangedHandler();
 		}
 	}
 }

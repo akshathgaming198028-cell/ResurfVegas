@@ -32,7 +32,7 @@ public class UISlideInAwards : UISlideIn
 
 	public void SetupSlideInAward(string payload, AwardTierType awardTierType)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		_textLine1.text = payload;
 		float num = (float)Mathf.Max(_textLine1.width, _textLine2.width) - INITIAL_LINE1_SIZE;
 		_elements.transform.localPosition = new Vector3(INITIAL_ELEM_POS.x - num / 2f, INITIAL_ELEM_POS.y, INITIAL_ELEM_POS.z);

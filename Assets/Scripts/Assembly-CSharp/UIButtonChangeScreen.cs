@@ -86,11 +86,11 @@ public class UIButtonChangeScreen : UIBasicButton
 		{
 			SingletonMonobehavior<InputManager>.Instance.WasButtonClicked = true;
 		}
-		if (enabled && gameObject.activeInHierarchy)
+		if (base.enabled && base.gameObject.activeInHierarchy)
 		{
 			if (string.IsNullOrEmpty(ScreenNameToOpen) && (screenChangeType == ScreenChangeType.PushScreen || screenChangeType == ScreenChangeType.SwitchScreen || screenChangeType == ScreenChangeType.QueuePopup))
 			{
-				SDebug.LogError(name + " tried to send an empty Change Screen message");
+				SDebug.LogError(base.name + " tried to send an empty Change Screen message");
 			}
 			if (target == null)
 			{
@@ -100,7 +100,7 @@ public class UIButtonChangeScreen : UIBasicButton
 			Transform[] array = componentsInChildren;
 			foreach (Transform transform in array)
 			{
-				transform.gameObject.SendMessage(functionName, gameObject, SendMessageOptions.DontRequireReceiver);
+				transform.gameObject.SendMessage(functionName, base.gameObject, SendMessageOptions.DontRequireReceiver);
 			}
 		}
 	}

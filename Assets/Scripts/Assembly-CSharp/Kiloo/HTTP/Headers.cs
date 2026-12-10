@@ -1,168 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace Kiloo.HTTP
 {
 	public class Headers : IEnumerable, IEnumerable<KeyValuePair<string, string>>
 	{
-		[CompilerGenerated]
-		private sealed class _003CGetEnumerator_003Ec__Iterator10B : IDisposable, IEnumerator, IEnumerator<KeyValuePair<string, string>>
-		{
-			internal Dictionary<string, List<string>>.Enumerator _003C_0024s_772_003E__0;
-
-			internal KeyValuePair<string, List<string>> _003Cheader_003E__1;
-
-			internal List<string>.Enumerator _003C_0024s_773_003E__2;
-
-			internal string _003Cvalue_003E__3;
-
-			internal int _0024PC;
-
-			internal KeyValuePair<string, string> _0024current;
-
-			internal Headers _003C_003Ef__this;
-
-			KeyValuePair<string, string> IEnumerator<KeyValuePair<string, string>>.Current
-			{
-				[DebuggerHidden]
-				get
-				{
-					return System_002ECollections_002EGeneric_002EIEnumerator_003CSystem_002ECollections_002EGeneric_002EKeyValuePair_003Cstring_002Cstring_003E_003E_002Eget_Current();
-				}
-			}
-
-			object IEnumerator.Current
-			{
-				[DebuggerHidden]
-				get
-				{
-					return _0024current;
-				}
-			}
-
-			[DebuggerHidden]
-			private KeyValuePair<string, string> System_002ECollections_002EGeneric_002EIEnumerator_003CSystem_002ECollections_002EGeneric_002EKeyValuePair_003Cstring_002Cstring_003E_003E_002Eget_Current()
-			{
-				return _0024current;
-			}
-
-			public bool MoveNext()
-			{
-				uint num = (uint)_0024PC;
-				_0024PC = -1;
-				bool flag = false;
-				switch (num)
-				{
-				case 0u:
-					_003C_0024s_772_003E__0 = _003C_003Ef__this._headers.GetEnumerator();
-					num = 4294967293u;
-					goto case 1u;
-				case 1u:
-					try
-					{
-						switch (num)
-						{
-						case 1u:
-							try
-							{
-								switch (num)
-								{
-								default:
-									if (_003C_0024s_773_003E__2.MoveNext())
-									{
-										_003Cvalue_003E__3 = _003C_0024s_773_003E__2.Current;
-										_0024current = new KeyValuePair<string, string>(_003Cheader_003E__1.Key, _003Cvalue_003E__3);
-										_0024PC = 1;
-										flag = true;
-										goto end_IL_003f;
-									}
-									break;
-								}
-							}
-							finally
-							{
-								if (!flag)
-								{
-									((IDisposable)_003C_0024s_773_003E__2).Dispose();
-								}
-							}
-							goto default;
-						default:
-							{
-								if (_003C_0024s_772_003E__0.MoveNext())
-								{
-									_003Cheader_003E__1 = _003C_0024s_772_003E__0.Current;
-									_003C_0024s_773_003E__2 = _003Cheader_003E__1.Value.GetEnumerator();
-									num = 4294967293u;
-									goto case 1u;
-								}
-								goto end_IL_003c;
-							}
-							end_IL_003f:
-							break;
-						}
-						goto IL_0120;
-						end_IL_003c:;
-					}
-					finally
-					{
-						if (!flag)
-						{
-							((IDisposable)_003C_0024s_772_003E__0).Dispose();
-						}
-					}
-					_0024PC = -1;
-					goto default;
-				default:
-					{
-						return false;
-					}
-					IL_0120:
-					return true;
-				}
-			}
-
-			[DebuggerHidden]
-			public void Dispose()
-			{
-				uint num = (uint)_0024PC;
-				_0024PC = -1;
-				switch (num)
-				{
-				case 1u:
-					try
-					{
-						try
-						{
-							break;
-						}
-						finally
-						{
-							((IDisposable)_003C_0024s_773_003E__2).Dispose();
-						}
-					}
-					finally
-					{
-						((IDisposable)_003C_0024s_772_003E__0).Dispose();
-					}
-				case 0u:
-					break;
-				}
-			}
-
-			[DebuggerHidden]
-			public void Reset()
-			{
-				throw new NotSupportedException();
-			}
-		}
-
 		private readonly Dictionary<string, List<string>> _headers = new Dictionary<string, List<string>>(Utils.stringComparerIgnoreCase);
 
 		private string _contentType;
@@ -383,13 +229,18 @@ namespace Kiloo.HTTP
 			}
 		}
 
-		[DebuggerHidden]
 		public IEnumerator<KeyValuePair<string, string>> GetEnumerator()
 		{
-			//yield-return decompiler failed: Could not find currentField
-			_003CGetEnumerator_003Ec__Iterator10B obj = new _003CGetEnumerator_003Ec__Iterator10B();
-			obj._003C_003Ef__this = this;
-			return obj;
+			foreach (KeyValuePair<string, List<string>> header in _headers)
+			{
+				using (List<string>.Enumerator enumerator2 = header.Value.GetEnumerator())
+				{
+					while (enumerator2.MoveNext())
+					{
+						yield return new KeyValuePair<string, string>(value: enumerator2.Current, key: header.Key);
+					}
+				}
+			}
 		}
 
 		private static bool IsNameNice(string name)

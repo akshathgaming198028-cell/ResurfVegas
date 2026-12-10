@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Subway;
 using UnityEngine;
 
@@ -858,10 +859,10 @@ public class GameStats
 			{
 				Statistics stats;
 				Statistics statistics = (stats = PlayerInfo.Instance.stats);
-				Stat stat2;
-				Stat stat = (stat2 = Stat.PickupPowerup);
-				int num = stats[stat2];
-				statistics[stat] = num + 1;
+				Stat stat;
+				Stat stat2 = (stat = Stat.PickupPowerup);
+				int num = stats[stat];
+				statistics[stat2] = num + 1;
 				MissionsManager.Instance.PlayerDidThis(MissionTarget.Powerups);
 				MissionsManager.Instance.RemoveProgressForThis(MissionTarget.NoPowerUpsWithoutScore);
 			}
@@ -957,6 +958,7 @@ public class GameStats
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event Action<PowerupType> PowerupTriggered;
 
 	public static int CoinToScoreConversion(int coins)
@@ -1139,7 +1141,7 @@ public class GameStats
 			}
 		}
 		MissionsManager.Instance.PlayerDidThis(MissionTarget.ActivePowerups, num2);
-		Action<PowerupType> powerupTriggered = PowerupTriggered;
+		Action<PowerupType> powerupTriggered = this.PowerupTriggered;
 		if (powerupTriggered != null)
 		{
 			powerupTriggered(activePowerup.type);

@@ -16,7 +16,7 @@ namespace SYBO.Subway.Level
 
 		private void RelinkMaterialWithThemeAssets()
 		{
-			_renderers = gameObject.GetComponentsInChildren<Renderer>(true);
+			_renderers = base.gameObject.GetComponentsInChildren<Renderer>(true);
 			Theme theme = _themeManager.Theme;
 			for (int i = 0; i < _renderers.Length; i++)
 			{

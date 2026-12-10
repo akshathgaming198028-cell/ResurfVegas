@@ -18,11 +18,11 @@ public class SnapObject : MonoBehaviour
 
 	public void Snap()
 	{
-		Vector3 localPosition = transform.localPosition;
+		Vector3 localPosition = base.transform.localPosition;
 		localPosition = new Vector3((float)Mathf.RoundToInt((localPosition.x - offset.x) / spacing.x) * spacing.x + offset.x, (float)Mathf.RoundToInt((localPosition.y - offset.y) / spacing.y) * spacing.y + offset.y, (float)Mathf.RoundToInt((localPosition.z - offset.z) / spacing.z) * spacing.z + offset.z);
-		if (transform.localPosition != localPosition)
+		if (base.transform.localPosition != localPosition)
 		{
 		}
-		transform.localPosition = localPosition;
+		base.transform.localPosition = localPosition;
 	}
 }

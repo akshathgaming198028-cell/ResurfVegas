@@ -22,7 +22,7 @@ public class UIButtonRotation : MonoBehaviour
 			mStarted = true;
 			if (tweenTarget == null)
 			{
-				tweenTarget = transform;
+				tweenTarget = base.transform;
 			}
 			mRot = tweenTarget.localRotation;
 		}
@@ -32,7 +32,7 @@ public class UIButtonRotation : MonoBehaviour
 	{
 		if (mStarted)
 		{
-			OnHover(UICamera.IsHighlighted(gameObject));
+			OnHover(UICamera.IsHighlighted(base.gameObject));
 		}
 	}
 
@@ -51,30 +51,19 @@ public class UIButtonRotation : MonoBehaviour
 
 	private void OnPress(bool isPressed)
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			if (!mStarted)
 			{
 				Start();
 			}
-			GameObject go = tweenTarget.gameObject;
-			float num = duration;
-			Quaternion rot;
-			if (isPressed)
-			{
-				rot = mRot * Quaternion.Euler(pressed);
-			}
-			else
-			{
-				rot = ((!UICamera.IsHighlighted(gameObject)) ? mRot : (mRot * Quaternion.Euler(hover)));
-			}
-			TweenRotation.Begin(go, num, rot).method = UITweener.Method.EaseInOut;
+			TweenRotation.Begin(tweenTarget.gameObject, duration, isPressed ? (mRot * Quaternion.Euler(pressed)) : ((!UICamera.IsHighlighted(base.gameObject)) ? mRot : (mRot * Quaternion.Euler(hover)))).method = UITweener.Method.EaseInOut;
 		}
 	}
 
 	private void OnHover(bool isOver)
 	{
-		if (enabled)
+		if (base.enabled)
 		{
 			if (!mStarted)
 			{
@@ -86,7 +75,7 @@ public class UIButtonRotation : MonoBehaviour
 
 	private void OnSelect(bool isSelected)
 	{
-		if (enabled && (!isSelected || UICamera.currentScheme == UICamera.ControlScheme.Controller))
+		if (base.enabled && (!isSelected || UICamera.currentScheme == UICamera.ControlScheme.Controller))
 		{
 			OnHover(isSelected);
 		}

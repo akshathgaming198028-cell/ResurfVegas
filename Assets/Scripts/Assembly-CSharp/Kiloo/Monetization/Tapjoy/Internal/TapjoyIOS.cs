@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Kiloo.Monetization.Tapjoy.Internal
@@ -7,32 +8,46 @@ namespace Kiloo.Monetization.Tapjoy.Internal
 	{
 		private const string CALLBACK_RECEIVER_NAME = "TapJoyIOSReceiver";
 
+		[method: MethodImpl(32)]
 		public event TapjoyConnectEvent onConnect;
 
+		[method: MethodImpl(32)]
 		public event TapjoyGetFullScreenAdResponseEvent onGetFullScreenAdResponse;
 
+		[method: MethodImpl(32)]
 		public event TapjoySpendPointsEvent onSpendPoints;
 
+		[method: MethodImpl(32)]
 		public event TapjoySpendPointsErrorEvent onSpendPointsError;
 
+		[method: MethodImpl(32)]
 		public event TapjoyViewWillAppearEvent onViewWillAppear;
 
+		[method: MethodImpl(32)]
 		public event TapjoyViewDidAppearEvent onViewDidAppear;
 
+		[method: MethodImpl(32)]
 		public event TapjoyViewWillDisappearEvent onViewWillDisappear;
 
+		[method: MethodImpl(32)]
 		public event TapjoyViewDidDisappearEvent onViewDidDisappear;
 
+		[method: MethodImpl(32)]
 		public event TapjoyVideoCompleteEvent onVideoComplete;
 
+		[method: MethodImpl(32)]
 		public event TapjoyVideoStartEvent onVideoStart;
 
+		[method: MethodImpl(32)]
 		public event TapjoyVideoErrorEvent onVideoError;
 
+		[method: MethodImpl(32)]
 		public event TapjoyEarnedPointsEvent onEarnedPoints;
 
+		[method: MethodImpl(32)]
 		public event TapjoyGetPointsEvent onGetPoints;
 
+		[method: MethodImpl(32)]
 		public event TapjoyGetPointsErrorEvent onGetPointsError;
 
 		private static void _tapjoyplugin_Initialize(string appID, string key, string eventName)
@@ -76,81 +91,81 @@ namespace Kiloo.Monetization.Tapjoy.Internal
 
 		private void _callback_onConnect(string result)
 		{
-			if (onConnect != null)
+			if (this.onConnect != null)
 			{
-				onConnect(result);
+				this.onConnect(result);
 			}
 		}
 
 		private void _callback_onGetFullScreenAdResponse(string result)
 		{
-			if (onGetFullScreenAdResponse != null)
+			if (this.onGetFullScreenAdResponse != null)
 			{
-				onGetFullScreenAdResponse(result);
+				this.onGetFullScreenAdResponse(result);
 			}
 		}
 
 		private void _callback_onSpendPoints(string amount)
 		{
-			if (onSpendPoints != null)
+			if (this.onSpendPoints != null)
 			{
-				onSpendPoints(amount);
+				this.onSpendPoints(amount);
 			}
 		}
 
 		private void _callback_onSpendPointsError()
 		{
-			if (onSpendPointsError != null)
+			if (this.onSpendPointsError != null)
 			{
-				onSpendPointsError();
+				this.onSpendPointsError();
 			}
 		}
 
 		private void _callback_onViewWillAppear(string viewType)
 		{
-			if (onViewWillAppear != null)
+			if (this.onViewWillAppear != null)
 			{
-				onViewWillAppear(viewType);
+				this.onViewWillAppear(viewType);
 			}
 		}
 
 		private void _callback_onViewDidAppear(string viewType)
 		{
-			if (onViewDidAppear != null)
+			if (this.onViewDidAppear != null)
 			{
-				onViewDidAppear(viewType);
+				this.onViewDidAppear(viewType);
 			}
 		}
 
 		private void _callback_onViewWillDisappear(string viewType)
 		{
-			if (onViewWillDisappear != null)
+			if (this.onViewWillDisappear != null)
 			{
-				onViewWillDisappear(viewType);
+				this.onViewWillDisappear(viewType);
 			}
 		}
 
 		private void _callback_onViewDidDisappear(string viewType)
 		{
-			if (onViewDidDisappear != null)
+			if (this.onViewDidDisappear != null)
 			{
-				onViewDidDisappear(viewType);
+				this.onViewDidDisappear(viewType);
 			}
 		}
 
 		private void _callback_onVideoAdCompleted()
 		{
-			if (onVideoComplete != null)
+			if (this.onVideoComplete != null)
 			{
-				onVideoComplete();
+				this.onVideoComplete();
 			}
 		}
 
 		private void _callback_onVideoAdError(string error)
 		{
-			if (onVideoError != null)
+			if (this.onVideoError != null)
 			{
-				onVideoError(error);
+				this.onVideoError(error);
 			}
 		}
 

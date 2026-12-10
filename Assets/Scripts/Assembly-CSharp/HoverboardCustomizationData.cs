@@ -120,7 +120,7 @@ public class HoverboardCustomizationData
 		{
 			return true;
 		}
-		if (themeId != HoverboardThemes.ThemeIdentifier.none && _customizationData.ContainsKey(boardType))
+		if (themeId != 0 && _customizationData.ContainsKey(boardType))
 		{
 			Dictionary<HoverboardThemes.ThemeIdentifier, CustomizationData> dictionary = _customizationData[boardType];
 			if (dictionary != null && dictionary.ContainsKey(themeId))
@@ -134,7 +134,7 @@ public class HoverboardCustomizationData
 
 	public bool IsThemeActive(Hoverboards.BoardType boardType, HoverboardThemes.ThemeIdentifier themeId)
 	{
-		if (themeId != HoverboardThemes.ThemeIdentifier.none && _customizationData.ContainsKey(boardType))
+		if (themeId != 0 && _customizationData.ContainsKey(boardType))
 		{
 			Dictionary<HoverboardThemes.ThemeIdentifier, CustomizationData> dictionary = _customizationData[boardType];
 			if (dictionary != null && dictionary.ContainsKey(themeId))
@@ -148,7 +148,7 @@ public class HoverboardCustomizationData
 
 	public bool HasThemeBeenSeen(Hoverboards.BoardType boardType, HoverboardThemes.ThemeIdentifier themeId)
 	{
-		if (themeId != HoverboardThemes.ThemeIdentifier.none && _customizationData.ContainsKey(boardType))
+		if (themeId != 0 && _customizationData.ContainsKey(boardType))
 		{
 			Dictionary<HoverboardThemes.ThemeIdentifier, CustomizationData> dictionary = _customizationData[boardType];
 			if (dictionary != null && dictionary.ContainsKey(themeId))
@@ -162,7 +162,7 @@ public class HoverboardCustomizationData
 
 	public void SetThemeAcquired(Hoverboards.BoardType boardType, HoverboardThemes.ThemeIdentifier themeId)
 	{
-		if (themeId != HoverboardThemes.ThemeIdentifier.none)
+		if (themeId != 0)
 		{
 			_dirty = true;
 			if (_customizationData.ContainsKey(boardType))
@@ -205,7 +205,7 @@ public class HoverboardCustomizationData
 
 	public void SetThemeActive(Hoverboards.BoardType boardType, HoverboardThemes.ThemeIdentifier themeId, bool active)
 	{
-		if (themeId != HoverboardThemes.ThemeIdentifier.none)
+		if (themeId != 0)
 		{
 			_dirty = true;
 			if (_customizationData.ContainsKey(boardType))
@@ -245,7 +245,7 @@ public class HoverboardCustomizationData
 
 	public void SetThemeSeen(Hoverboards.BoardType boardType, HoverboardThemes.ThemeIdentifier themeId)
 	{
-		if (themeId != HoverboardThemes.ThemeIdentifier.none)
+		if (themeId != 0)
 		{
 			_dirty = true;
 			if (_customizationData.ContainsKey(boardType))
@@ -292,7 +292,7 @@ public class HoverboardCustomizationData
 		int num = 0;
 		foreach (KeyValuePair<Hoverboards.BoardType, Dictionary<HoverboardThemes.ThemeIdentifier, CustomizationData>> customizationDatum in _customizationData)
 		{
-			string[] array2 = new string[Enumerable.Count(customizationDatum.Value)];
+			string[] array2 = new string[customizationDatum.Value.Count()];
 			int num2 = 0;
 			foreach (KeyValuePair<HoverboardThemes.ThemeIdentifier, CustomizationData> item in customizationDatum.Value)
 			{

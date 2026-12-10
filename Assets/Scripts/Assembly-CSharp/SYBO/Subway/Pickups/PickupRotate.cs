@@ -25,13 +25,13 @@ namespace SYBO.Subway.Pickups
 
 		public void Awake()
 		{
-			TrackObject component = gameObject.GetComponent<TrackObject>();
+			TrackObject component = base.gameObject.GetComponent<TrackObject>();
 			if (component != null)
 			{
 				component.OnActivate += TrackObject_OnActivate;
 				component.OnDeactivate += TrackObject_OnDeactivate;
 			}
-			PickupController component2 = gameObject.GetComponent<PickupController>();
+			PickupController component2 = base.gameObject.GetComponent<PickupController>();
 			if (component2 != null)
 			{
 				component2.OnActivate = (PickupController.OnActivateDelegate)Delegate.Combine(component2.OnActivate, new PickupController.OnActivateDelegate(PickupController_OnActivate));
@@ -56,7 +56,7 @@ namespace SYBO.Subway.Pickups
 
 		private void Activate()
 		{
-			z = transform.position.z;
+			z = base.transform.position.z;
 			_willRotate = true;
 		}
 

@@ -143,7 +143,7 @@ public class SocialManagerIOS : MonoBehaviour
 		{
 			int context = ++_loadFriendsContext;
 			gameCenterState = GCState.LoadingFriends;
-			GameCenter.LoadLeaderboard("com.kiloo.subwaysurfers.ScoreLeaderboard", GameCenter.LeaderboardPlayerScope.FriendsOnly, GameCenter.LeaderboardTimeScope.AllTime, 1, 100, (GameCenter.Leaderboard leaderboard, string leaderboardError) =>
+			GameCenter.LoadLeaderboard("com.kiloo.subwaysurfers.ScoreLeaderboard", GameCenter.LeaderboardPlayerScope.FriendsOnly, GameCenter.LeaderboardTimeScope.AllTime, 1, 100, delegate(GameCenter.Leaderboard leaderboard, string leaderboardError)
 			{
 				if (context == _loadFriendsContext)
 				{
@@ -182,7 +182,7 @@ public class SocialManagerIOS : MonoBehaviour
 						{
 							array[num2++] = item;
 						}
-						GameCenter.LoadPlayers(array, (GameCenter.Player[] players, string playersError) =>
+						GameCenter.LoadPlayers(array, delegate(GameCenter.Player[] players, string playersError)
 						{
 							if (context == _loadFriendsContext)
 							{
@@ -228,18 +228,18 @@ public class SocialManagerIOS : MonoBehaviour
 	{
 		int photoDownloadContext = ++_photoDownloadContext;
 		List<GameCenterProfile> profiles = new List<GameCenterProfile>(gcProfiles.Count);
-		foreach (GameCenterProfile profile in gcProfiles.Values)
+		foreach (GameCenterProfile profile2 in gcProfiles.Values)
 		{
-			if (profile.image == null)
+			if (profile2.image == null)
 			{
-				profiles.Add(profile);
+				profiles.Add(profile2);
 			}
 		}
-		foreach (GameCenterProfile profile2 in profiles)
+		foreach (GameCenterProfile profile in profiles)
 		{
-			yield return StartCoroutine(DownloadPictureForProfile(profile2, SocialManager.SocialPictureSize.Normal, (GameCenterProfile prof, Texture2D picture) =>
+			yield return StartCoroutine(DownloadPictureForProfile(profile, SocialManager.SocialPictureSize.Normal, delegate(GameCenterProfile prof, Texture2D picture)
 			{
-				profile2.image = picture;
+				profile.image = picture;
 			}));
 			while (pausePhotoDownloading && photoDownloadContext == _photoDownloadContext)
 			{
@@ -262,7 +262,7 @@ public class SocialManagerIOS : MonoBehaviour
 		int textureDimension = ((pictureSize != SocialManager.SocialPictureSize.Large) ? 50 : 250);
 		GameCenterProfile profile2 = default(GameCenterProfile);
 		Action<GameCenterProfile, Texture2D> handler2 = default(Action<GameCenterProfile, Texture2D>);
-		GameCenter.LoadPhoto(profile.id, GameCenter.PhotoSize.Small, textureDimension, textureDimension, (string playerID, Texture2D photo, string error) =>
+		GameCenter.LoadPhoto(profile.id, GameCenter.PhotoSize.Small, textureDimension, textureDimension, delegate(string playerID, Texture2D photo, string error)
 		{
 			profile2.refreshedTime = DateTime.Now;
 			if (error == null && handler2 != null)
@@ -316,7 +316,7 @@ public class SocialManagerIOS : MonoBehaviour
 		{
 			return;
 		}
-		GameCenter.ReportScore("com.kiloo.subwaysurfers.ScoreLeaderboard", newScore, 0uL, (string error) =>
+		GameCenter.ReportScore("com.kiloo.subwaysurfers.ScoreLeaderboard", newScore, 0uL, delegate(string error)
 		{
 			if (error != null)
 			{
@@ -328,7 +328,7 @@ public class SocialManagerIOS : MonoBehaviour
 	[Conditional("UNITY_IPHONE")]
 	public void ShowLeaderBoard()
 	{
-		GameCenter.ShowView(_lastViewState, _lastLeaderboardCategory, _lastTimeScope, (GameCenter.ShowViewState viewState, string leaderboardCategory, GameCenter.LeaderboardTimeScope leaderboardTimescope) =>
+		GameCenter.ShowView(_lastViewState, _lastLeaderboardCategory, _lastTimeScope, delegate(GameCenter.ShowViewState viewState, string leaderboardCategory, GameCenter.LeaderboardTimeScope leaderboardTimescope)
 		{
 			_lastViewState = viewState;
 			_lastLeaderboardCategory = leaderboardCategory;

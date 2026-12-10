@@ -71,7 +71,7 @@ public class UIButtonOverlayOff : MonoBehaviour
 		{
 			fillSprite = fillWithPrimeColor.GetComponent<UIWidget>();
 		}
-		buttonColorScheme = GlobalColors.GetButtonColorScheme(buttonType, gameObject);
+		buttonColorScheme = GlobalColors.GetButtonColorScheme(buttonType, base.gameObject);
 		Color32? original = buttonColorScheme.original;
 		if (original.HasValue)
 		{
@@ -166,7 +166,7 @@ public class UIButtonOverlayOff : MonoBehaviour
 
 	public void ButtonPressed(bool isPressed)
 	{
-		if (!enabled)
+		if (!base.enabled)
 		{
 			return;
 		}
@@ -203,7 +203,7 @@ public class UIButtonOverlayOff : MonoBehaviour
 
 	public void ResetTweens()
 	{
-		if (!enabled)
+		if (!base.enabled)
 		{
 			return;
 		}

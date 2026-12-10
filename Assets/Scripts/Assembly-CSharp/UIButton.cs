@@ -41,11 +41,11 @@ public class UIButton : UIButtonColor
 	{
 		get
 		{
-			if (!enabled)
+			if (!base.enabled)
 			{
 				return false;
 			}
-			Collider component = gameObject.GetComponent<Collider>();
+			Collider component = base.gameObject.GetComponent<Collider>();
 			if ((bool)component && component.enabled)
 			{
 				return true;
@@ -59,7 +59,7 @@ public class UIButton : UIButtonColor
 			{
 				return;
 			}
-			Collider component = gameObject.GetComponent<Collider>();
+			Collider component = base.gameObject.GetComponent<Collider>();
 			if (component != null)
 			{
 				component.enabled = value;
@@ -84,7 +84,7 @@ public class UIButton : UIButtonColor
 			}
 			else
 			{
-				enabled = value;
+				base.enabled = value;
 			}
 		}
 	}
@@ -172,7 +172,7 @@ public class UIButton : UIButtonColor
 		{
 			if (mInitDone)
 			{
-				OnHover(UICamera.hoveredObject == gameObject);
+				OnHover(UICamera.hoveredObject == base.gameObject);
 			}
 		}
 		else
@@ -183,7 +183,7 @@ public class UIButton : UIButtonColor
 
 	protected override void OnDragOver()
 	{
-		if (isEnabled && (dragHighlight || UICamera.currentTouch.pressed == gameObject))
+		if (isEnabled && (dragHighlight || UICamera.currentTouch.pressed == base.gameObject))
 		{
 			base.OnDragOver();
 		}
@@ -191,7 +191,7 @@ public class UIButton : UIButtonColor
 
 	protected override void OnDragOut()
 	{
-		if (isEnabled && (dragHighlight || UICamera.currentTouch.pressed == gameObject))
+		if (isEnabled && (dragHighlight || UICamera.currentTouch.pressed == base.gameObject))
 		{
 			base.OnDragOut();
 		}

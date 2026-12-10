@@ -22,13 +22,13 @@ public class PrivacyPolicyPopUp : UIScreen
 
 	public void ClosePopup()
 	{
-		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogClosePressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 		UIScreenController.Instance.CloseActivePopups(screenName);
 	}
 
 	public void ReadPrivacyPolicy()
 	{
-		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(gameObject.name));
+		Flurry.LogOkPressedOnPopup(UIScreens.GetFlurryPopUpWithOkAndCloseName(base.gameObject.name));
 		CoroutineUtil.StartCoroutine(DelayShowingPolicy());
 		UIScreenController.Instance.CloseActivePopups(screenName);
 	}

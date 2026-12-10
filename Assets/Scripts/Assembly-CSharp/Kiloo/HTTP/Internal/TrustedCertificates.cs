@@ -38,19 +38,21 @@ namespace Kiloo.HTTP.Internal
 				{
 					flag = true;
 				}
-				else if (x509ChainStatus.Status != X509ChainStatusFlags.NoError)
+				else if (x509ChainStatus.Status != 0)
 				{
 					result = false;
 				}
 			}
 			if (flag)
 			{
-				foreach (X509ChainElement chainElement in x509Chain.ChainElements)
+				X509ChainElementEnumerator enumerator = x509Chain.ChainElements.GetEnumerator();
+				while (enumerator.MoveNext())
 				{
-					X509ChainStatus[] chainElementStatus = chainElement.ChainElementStatus;
+					X509ChainElement current = enumerator.Current;
+					X509ChainStatus[] chainElementStatus = current.ChainElementStatus;
 					foreach (X509ChainStatus x509ChainStatus2 in chainElementStatus)
 					{
-						if (x509ChainStatus2.Status == X509ChainStatusFlags.UntrustedRoot && !_trusted.Contains(chainElement.Certificate))
+						if (x509ChainStatus2.Status == X509ChainStatusFlags.UntrustedRoot && !_trusted.Contains(current.Certificate))
 						{
 							result = false;
 						}

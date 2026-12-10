@@ -20,7 +20,7 @@ namespace SYBO.Components.Utilities.Examples
 		{
 			while (true)
 			{
-				PoolManager.Pools[poolName].Spawn(prefab, transform.position, transform.rotation);
+				PoolManager.Pools[poolName].Spawn(prefab, base.transform.position, base.transform.rotation);
 				yield return new WaitForSeconds(spawnInterval);
 			}
 		}

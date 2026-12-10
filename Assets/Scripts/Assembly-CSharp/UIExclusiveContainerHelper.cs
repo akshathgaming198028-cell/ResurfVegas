@@ -10,7 +10,7 @@ public class UIExclusiveContainerHelper : MonoBehaviour
 
 	public void SetupExclusiveMessage(string message, Color backgroundColor, Color textColor)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		messageLabel.text = message;
 		messageBackground.color = backgroundColor;
 		messageLabel.color = textColor;
@@ -18,11 +18,11 @@ public class UIExclusiveContainerHelper : MonoBehaviour
 
 	public void Disable()
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 	}
 
 	public void Enable()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 	}
 }

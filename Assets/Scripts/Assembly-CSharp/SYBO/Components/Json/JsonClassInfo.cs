@@ -96,14 +96,14 @@ namespace SYBO.Components.Json
 		private static Type LookupValueType(FieldInfo field)
 		{
 			Type fieldType = field.FieldType;
-			Type type;
-			if ((type = ReflectionWrapper.GetInterface(fieldType, typeof(IList<>))) != null)
+			Type @interface;
+			if ((@interface = ReflectionWrapper.GetInterface(fieldType, typeof(IList<>))) != null)
 			{
-				return ReflectionWrapper.GetGenericArguments(type)[0];
+				return ReflectionWrapper.GetGenericArguments(@interface)[0];
 			}
-			if ((type = ReflectionWrapper.GetInterface(fieldType, typeof(IDictionary<, >))) != null)
+			if ((@interface = ReflectionWrapper.GetInterface(fieldType, typeof(IDictionary<, >))) != null)
 			{
-				return ReflectionWrapper.GetGenericArguments(type)[1];
+				return ReflectionWrapper.GetGenericArguments(@interface)[1];
 			}
 			return fieldType;
 		}

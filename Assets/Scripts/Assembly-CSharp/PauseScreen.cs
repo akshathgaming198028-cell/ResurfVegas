@@ -391,9 +391,9 @@ public class PauseScreen : UIScreen
 		if (medalGameObject != null)
 		{
 			Vector3 trackerPos = _topRunBubbleSprite.transform.position;
-			Vector3 pixelPos = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
-			pixelPos = new Vector3(pixelPos.x, pixelPos.y, 3f);
-			ResetTransform(newPosition: UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos), trans: medalGameObject.transform, positionOffset: position, newRotation: rotation, newScale: scale);
+			Vector3 pixelPos2 = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
+			pixelPos2 = new Vector3(pixelPos2.x, pixelPos2.y, 3f);
+			ResetTransform(newPosition: UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos2), trans: medalGameObject.transform, positionOffset: position, newRotation: rotation, newScale: scale);
 		}
 	}
 

@@ -251,7 +251,7 @@ public class CharacterScreen : UIScreen
 		{
 			Characters.CharacterType characterType = character.Key;
 			int lastSelectedThemeForCharacterType = _screenManagerInstance.GetLastSelectedThemeForCharacterType(characterType);
-			CharacterModelPreviewFactory.Instance.GetCharacterModelPreview(characterType.ToString(), lastSelectedThemeForCharacterType, (GameObject currentCharacterModel) =>
+			CharacterModelPreviewFactory.Instance.GetCharacterModelPreview(characterType.ToString(), lastSelectedThemeForCharacterType, delegate(GameObject currentCharacterModel)
 			{
 				if (currentCharacterModel == null)
 				{
@@ -561,7 +561,7 @@ public class CharacterScreen : UIScreen
 				break;
 			}
 		}
-		CharacterModelPreviewFactory.Instance.GetCharacterModelPreview(ctype.ToString(), themeIndex, (GameObject newGo) =>
+		CharacterModelPreviewFactory.Instance.GetCharacterModelPreview(ctype.ToString(), themeIndex, delegate(GameObject newGo)
 		{
 			characterModels.Insert(charIndexOnScroll, newGo);
 			newGo.name = go.name;

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 public class HoverboardManager
 {
@@ -22,8 +23,10 @@ public class HoverboardManager
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action OnBoardSelected;
 
+	[method: MethodImpl(32)]
 	public static event Action<Hoverboard.BoardAbility> OnThemeActiveStateChanged;
 
 	public HoverboardManager()
@@ -62,7 +65,7 @@ public class HoverboardManager
 	public void SelectCurrentlyShownBoard(ScreenContext context)
 	{
 		UIModelController.Instance.SelectCurrentlyShownBoard(GetCurrentlyShownHoverboard(context));
-		Action onBoardSelected = OnBoardSelected;
+		Action onBoardSelected = HoverboardManager.OnBoardSelected;
 		if (onBoardSelected != null)
 		{
 			onBoardSelected();
@@ -73,7 +76,7 @@ public class HoverboardManager
 	{
 		Hoverboards.BoardType currentlyShownHoverboard = GetCurrentlyShownHoverboard(context);
 		BoardScreenManager.Instance.ChangedDisplayedHoverboard(currentlyShownHoverboard);
-		Action<Hoverboard.BoardAbility> onThemeActiveStateChanged = OnThemeActiveStateChanged;
+		Action<Hoverboard.BoardAbility> onThemeActiveStateChanged = HoverboardManager.OnThemeActiveStateChanged;
 		if (onThemeActiveStateChanged != null)
 		{
 			onThemeActiveStateChanged(boardAbility);
@@ -153,6 +156,6 @@ public class HoverboardManager
 				boardType = activeEventManager.GetEventValue<Hoverboards.BoardType>(out found);
 			}
 		}
-		return (!found) ? ((Hoverboards.BoardType?)null) : boardType;
+		return (!found) ? null : boardType;
 	}
 }

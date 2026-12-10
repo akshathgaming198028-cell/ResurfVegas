@@ -7,7 +7,7 @@ public class UISlideInErrorMessage : UISlideIn
 
 	public void SetupErrorMessage(string message)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		messageLabel.text = message;
 		SlideIn();
 	}

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class HoverboardThemeButton : MonoBehaviour
@@ -44,6 +45,7 @@ public class HoverboardThemeButton : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnPressEvent OnPress;
 
 	public void InitButton(string iconName, Color32 bgColor, Color32 iconColor, int index)
@@ -95,7 +97,7 @@ public class HoverboardThemeButton : MonoBehaviour
 		{
 			newBuble.SetActive(false);
 		}
-		OnPressEvent onPress = OnPress;
+		OnPressEvent onPress = this.OnPress;
 		if (onPress != null)
 		{
 			onPress(_index);

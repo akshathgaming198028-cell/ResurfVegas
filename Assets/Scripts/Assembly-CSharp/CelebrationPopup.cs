@@ -1056,14 +1056,14 @@ public class CelebrationPopup : UIScreen
 					audioStateLoop.PlayCelebrationOpenSound();
 				}
 			}
-			Animation animation = null;
+			Animation animation2 = null;
 			if (IsTwoStepsCelebration(currentRewardIndex))
 			{
-				animation = _celebrationRewardContainer[currentRewardIndex].GetComponentInChildren<Animation>();
-				if (animation != null && (bool)animation["up"])
+				animation2 = _celebrationRewardContainer[currentRewardIndex].GetComponentInChildren<Animation>();
+				if (animation2 != null && (bool)animation2["up"])
 				{
-					animation.Play("up");
-					while (animation["up"].normalizedTime < 0.5f)
+					animation2.Play("up");
+					while (animation2["up"].normalizedTime < 0.5f)
 					{
 						yield return null;
 					}
@@ -1351,10 +1351,10 @@ public class CelebrationPopup : UIScreen
 			{
 				Statistics stats;
 				Statistics statistics = (stats = PlayerInfo.Instance.stats);
-				Stat stat2;
-				Stat stat = (stat2 = Stat.JackpotsWon);
-				int num = stats[stat2];
-				statistics[stat] = num + 1;
+				Stat stat;
+				Stat stat2 = (stat = Stat.JackpotsWon);
+				int num = stats[stat];
+				statistics[stat2] = num + 1;
 			}
 		}
 		if (allowRemove)
@@ -1442,14 +1442,14 @@ public class CelebrationPopup : UIScreen
 		if (trans != null)
 		{
 			Quaternion fromRotation = trans.localRotation;
-			float factor = 0f;
-			while (factor < 1f && trans != null)
+			float factor2 = 0f;
+			while (factor2 < 1f && trans != null)
 			{
-				factor += Time.deltaTime / duration;
-				factor = Mathf.Clamp01(factor);
-				float angle = 0f;
-				angle = Mathf.Lerp(4.712389f, (float)Math.PI * 2f, factor);
-				float cosFactor = Mathf.Cos(angle) * 0.5f + 0.5f;
+				factor2 += Time.deltaTime / duration;
+				factor2 = Mathf.Clamp01(factor2);
+				float angle2 = 0f;
+				angle2 = Mathf.Lerp(4.712389f, (float)Math.PI * 2f, factor2);
+				float cosFactor = Mathf.Cos(angle2) * 0.5f + 0.5f;
 				trans.localRotation = fromRotation;
 				trans.Rotate(angleToRotate * cosFactor, Space.World);
 				yield return null;
@@ -1483,12 +1483,12 @@ public class CelebrationPopup : UIScreen
 	private IEnumerator AnimateAlpha(UILabel label, float duration, float toAlpha)
 	{
 		float fromAlpha = label.alpha;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			label.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			label.alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
 			yield return null;
 		}
 	}
@@ -1496,12 +1496,12 @@ public class CelebrationPopup : UIScreen
 	private IEnumerator AnimateAlpha(CelebrationPopupLabelTemplate template, float duration, float toAlpha)
 	{
 		float fromAlpha = template.Alpha;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			template.Alpha = Mathf.Lerp(fromAlpha, toAlpha, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			template.Alpha = Mathf.Lerp(fromAlpha, toAlpha, factor2);
 			yield return null;
 		}
 	}
@@ -1509,12 +1509,12 @@ public class CelebrationPopup : UIScreen
 	private IEnumerator AnimateColor(UIWidget widget, float duration, Color toColor)
 	{
 		Color fromColor = widget.color;
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			widget.color = Color.Lerp(fromColor, toColor, factor);
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			widget.color = Color.Lerp(fromColor, toColor, factor2);
 			yield return null;
 		}
 	}
@@ -1522,12 +1522,12 @@ public class CelebrationPopup : UIScreen
 	private IEnumerator AnimateColor(Material material, float duration, Color toColor)
 	{
 		Color fromColor = material.GetColor("_MainColor");
-		float factor = 0f;
-		while (factor < 1f)
+		float factor2 = 0f;
+		while (factor2 < 1f)
 		{
-			factor += Time.deltaTime / duration;
-			factor = Mathf.Clamp01(factor);
-			material.SetColor("_MainColor", Color.Lerp(fromColor, toColor, factor));
+			factor2 += Time.deltaTime / duration;
+			factor2 = Mathf.Clamp01(factor2);
+			material.SetColor("_MainColor", Color.Lerp(fromColor, toColor, factor2));
 			yield return null;
 		}
 	}
@@ -1553,12 +1553,12 @@ public class CelebrationPopup : UIScreen
 		if (trans != null)
 		{
 			Vector3 fromPos = trans.localPosition;
-			float factor = 0f;
-			while (factor < 1f && trans != null)
+			float factor2 = 0f;
+			while (factor2 < 1f && trans != null)
 			{
-				factor += Time.deltaTime / duration;
-				factor = Mathf.Clamp01(factor);
-				trans.localPosition = Vector3.Lerp(fromPos, toPos, 0.5f * (Mathf.Sin((factor - 0.5f) * (float)Math.PI) + 1f));
+				factor2 += Time.deltaTime / duration;
+				factor2 = Mathf.Clamp01(factor2);
+				trans.localPosition = Vector3.Lerp(fromPos, toPos, 0.5f * (Mathf.Sin((factor2 - 0.5f) * (float)Math.PI) + 1f));
 				yield return null;
 			}
 			if (trans != null)
@@ -1572,15 +1572,15 @@ public class CelebrationPopup : UIScreen
 	{
 		if (trans != null)
 		{
-			float factor = 0f;
+			float factor2 = 0f;
 			Vector3 fromScale = trans.localScale;
-			while (factor < 1f && trans != null)
+			while (factor2 < 1f && trans != null)
 			{
-				factor += Time.deltaTime / duration;
-				factor = Mathf.Clamp01(factor);
-				float angle = 0f;
-				angle = Mathf.Lerp((float)Math.PI, (float)Math.PI * 2f, factor);
-				float cosFactor = Mathf.Cos(angle) * 0.5f + 0.5f;
+				factor2 += Time.deltaTime / duration;
+				factor2 = Mathf.Clamp01(factor2);
+				float angle2 = 0f;
+				angle2 = Mathf.Lerp((float)Math.PI, (float)Math.PI * 2f, factor2);
+				float cosFactor = Mathf.Cos(angle2) * 0.5f + 0.5f;
 				trans.localScale = Vector3.Lerp(fromScale, toScale, cosFactor);
 				yield return null;
 			}
@@ -1710,10 +1710,10 @@ public class CelebrationPopup : UIScreen
 		Vector2 maximumThreshold = new Vector2(150f, 700f);
 		if (_stripeTextures != null)
 		{
-			for (int i = 0; i < _stripeTextures.Length; i++)
+			for (int k = 0; k < _stripeTextures.Length; k++)
 			{
-				_stripeTextures[i].gameObject.SetActive(false);
-				UnityEngine.Object.Destroy(_stripeTextures[i].gameObject);
+				_stripeTextures[k].gameObject.SetActive(false);
+				UnityEngine.Object.Destroy(_stripeTextures[k].gameObject);
 			}
 		}
 		_stripeTextures = new UITexture[numberOfStripes];
@@ -1727,8 +1727,8 @@ public class CelebrationPopup : UIScreen
 			_stripeTextures[j].MakePixelPerfect();
 			_stripeTextures[j].color = colorOfStripe;
 			_stripeTextures[j].alpha = Mathf.Lerp(minAlpha, maxAlpha, stripeSpeeds[j] / (float)maxSpeed);
-			Vector3 oldScale = _stripeTextures[j].cachedTransform.localScale;
-			_stripeTextures[j].cachedTransform.localScale = Vector3.Lerp(new Vector3(oldScale.x * minScale, oldScale.y * minScale, oldScale.z), new Vector3(oldScale.x * maxScale, oldScale.y * maxScale, oldScale.z), stripeSpeeds[j] / (float)maxSpeed);
+			Vector3 oldScale2 = _stripeTextures[j].cachedTransform.localScale;
+			_stripeTextures[j].cachedTransform.localScale = Vector3.Lerp(new Vector3(oldScale2.x * minScale, oldScale2.y * minScale, oldScale2.z), new Vector3(oldScale2.x * maxScale, oldScale2.y * maxScale, oldScale2.z), stripeSpeeds[j] / (float)maxSpeed);
 			float xPlacement = UnityEngine.Random.Range(minimumThreshold.x, maximumThreshold.x);
 			float yPlacement = UnityEngine.Random.Range(minimumThreshold.y, maximumThreshold.y);
 			_stripeTextures[j].cachedTransform.localPosition = new Vector3(xPlacement, yPlacement, 0f);
@@ -1736,22 +1736,22 @@ public class CelebrationPopup : UIScreen
 		yield return null;
 		while (true)
 		{
-			for (int k = 0; k < _stripeTextures.Length; k++)
+			for (int i = 0; i < _stripeTextures.Length; i++)
 			{
-				Vector3 oldPos = _stripeTextures[k].cachedTransform.localPosition;
-				float movementUp = stripeSpeeds[k] * Time.deltaTime;
+				Vector3 oldPos = _stripeTextures[i].cachedTransform.localPosition;
+				float movementUp = stripeSpeeds[i] * Time.deltaTime;
 				if (oldPos.y > maximumThreshold.y)
 				{
 					oldPos.x = UnityEngine.Random.Range(minimumThreshold.x, maximumThreshold.x);
-					stripeSpeeds[k] = UnityEngine.Random.Range(minSpeed, maxSpeed);
-					movementUp = stripeSpeeds[k] * Time.deltaTime;
-					_stripeTextures[k].alpha = Mathf.Lerp(minAlpha, maxAlpha, stripeSpeeds[k] / (float)maxSpeed);
-					_stripeTextures[k].MakePixelPerfect();
-					Vector3 oldScale2 = _stripeTextures[k].cachedTransform.localScale;
-					_stripeTextures[k].cachedTransform.localScale = Vector3.Lerp(new Vector3(oldScale2.x * minScale, oldScale2.y * minScale, oldScale2.z), new Vector3(oldScale2.x * maxScale, oldScale2.y * maxScale, oldScale2.z), stripeSpeeds[k] / (float)maxSpeed);
+					stripeSpeeds[i] = UnityEngine.Random.Range(minSpeed, maxSpeed);
+					movementUp = stripeSpeeds[i] * Time.deltaTime;
+					_stripeTextures[i].alpha = Mathf.Lerp(minAlpha, maxAlpha, stripeSpeeds[i] / (float)maxSpeed);
+					_stripeTextures[i].MakePixelPerfect();
+					Vector3 oldScale = _stripeTextures[i].cachedTransform.localScale;
+					_stripeTextures[i].cachedTransform.localScale = Vector3.Lerp(new Vector3(oldScale.x * minScale, oldScale.y * minScale, oldScale.z), new Vector3(oldScale.x * maxScale, oldScale.y * maxScale, oldScale.z), stripeSpeeds[i] / (float)maxSpeed);
 					oldPos.y = minimumThreshold.y - movementUp;
 				}
-				_stripeTextures[k].cachedTransform.localPosition = new Vector3(oldPos.x, oldPos.y + movementUp, oldPos.z);
+				_stripeTextures[i].cachedTransform.localPosition = new Vector3(oldPos.x, oldPos.y + movementUp, oldPos.z);
 			}
 			yield return null;
 		}
@@ -2126,7 +2126,7 @@ public class CelebrationPopup : UIScreen
 		if (tweenScale == null)
 		{
 			tweenScale = go.AddComponent<TweenScale>();
-			tweenScale.AddOnFinished(() =>
+			tweenScale.AddOnFinished(delegate
 			{
 				tweenScale.duration = _scaleUpDuration * _scaleDownDurationFactor;
 				tweenScale.method = _scaleDownMethod;
@@ -2134,7 +2134,7 @@ public class CelebrationPopup : UIScreen
 			});
 		}
 		tweenScale.from = go.transform.localScale;
-		tweenScale.to = Vector3.Scale(transform.localScale, _scaleTargetFactor);
+		tweenScale.to = Vector3.Scale(base.transform.localScale, _scaleTargetFactor);
 		tweenScale.duration = _scaleUpDuration;
 		tweenScale.method = _scaleUpMethod;
 		tweenScale.PlayForward();

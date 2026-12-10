@@ -37,7 +37,7 @@ namespace Kiloo.Common.Utility
 			_running = true;
 			LinkedListNode<Action<Action>> element = null;
 			Action recursiveAction = null;
-			recursiveAction = () =>
+			recursiveAction = delegate
 			{
 				element = actionQueue.First;
 				if (element != null)
@@ -74,7 +74,7 @@ namespace Kiloo.Common.Utility
 				return;
 			}
 			int index = 0;
-			Action obj = () =>
+			Action obj = delegate
 			{
 				index++;
 				if (index >= size)

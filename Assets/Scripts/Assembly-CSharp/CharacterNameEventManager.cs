@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using MiniJSON;
 using SYBO.Subway.Info;
 using UnityEngine;
@@ -566,6 +567,7 @@ public class CharacterNameEventManager : IEventManager
 		Characters.CharacterType.pragueCharacter01
 	};
 
+	[method: MethodImpl(32)]
 	public static event EventHandler<LetterCollectedEventArgs> OnLetterCollected;
 
 	public CharacterNameEventManager(SSEventType eventType, long eventID)
@@ -1028,22 +1030,22 @@ public class CharacterNameEventManager : IEventManager
 					UIScreenController.Instance.QueueSlideIn(new UIScreenController.SlideIn(UIScreenController.SlideInType.CharacterEventWordReward, new string(GetCharacterDisplayName(_eventProgressData.currentCharacter).ToCharArray())));
 					Statistics stats;
 					Statistics statistics = (stats = PlayerInfo.Instance.stats);
-					Stat stat2;
-					Stat stat = (stat2 = Stat.WordyWeekendChallengesCompleted);
-					int num3 = stats[stat2];
-					statistics[stat] = num3 + 1;
+					Stat stat;
+					Stat stat2 = (stat = Stat.WordyWeekendChallengesCompleted);
+					int num3 = stats[stat];
+					statistics[stat2] = num3 + 1;
 					Statistics stats2;
 					Statistics statistics2 = (stats2 = PlayerInfo.Instance.stats);
-					Stat stat3 = (stat2 = Stat.WordyWeekendChallengesCompletedOneWeekend);
-					num3 = stats2[stat2];
+					Stat stat3 = (stat = Stat.WordyWeekendChallengesCompletedOneWeekend);
+					num3 = stats2[stat];
 					statistics2[stat3] = num3 + 1;
 				}
 				SaveProgress();
 			}
 		}
-		if (OnLetterCollected != null)
+		if (CharacterNameEventManager.OnLetterCollected != null)
 		{
-			OnLetterCollected(this, new LetterCollectedEventArgs(collectedLetter));
+			CharacterNameEventManager.OnLetterCollected(this, new LetterCollectedEventArgs(collectedLetter));
 		}
 	}
 

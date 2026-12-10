@@ -44,10 +44,10 @@ public class UITextList : MonoBehaviour
 	{
 		get
 		{
-			if (mParagraphs == null && !mHistory.TryGetValue(name, out mParagraphs))
+			if (mParagraphs == null && !mHistory.TryGetValue(base.name, out mParagraphs))
 			{
 				mParagraphs = new BetterList<Paragraph>();
-				mHistory.Add(name, mParagraphs);
+				mHistory.Add(base.name, mParagraphs);
 			}
 			return mParagraphs;
 		}

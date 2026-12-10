@@ -38,7 +38,7 @@ public class CurveParent : MonoBehaviour
 	{
 		get
 		{
-			if (_cachedCurve == null || transform.localPosition != _localPositionAtCaching)
+			if (_cachedCurve == null || base.transform.localPosition != _localPositionAtCaching)
 			{
 				RecacheCurve();
 			}
@@ -119,18 +119,18 @@ public class CurveParent : MonoBehaviour
 
 	public float GetTimeForWorldZ(float z, bool clampForInvalidTime = false)
 	{
-		float z2 = z - transform.position.z;
+		float z2 = z - base.transform.position.z;
 		return GetTimeForLocalZ(z2, clampForInvalidTime);
 	}
 
 	public bool HasTimeForWorldZ(float z)
 	{
-		return this != null && transform != null && HasTimeForLocalZ(z - transform.position.z);
+		return this != null && base.transform != null && HasTimeForLocalZ(z - base.transform.position.z);
 	}
 
 	public Vector3 GetWorldPositionForTime(float time, bool clampForInvalidTime = false)
 	{
-		return transform.TransformPoint(GetLocalPositionForTime(time));
+		return base.transform.TransformPoint(GetLocalPositionForTime(time));
 	}
 
 	public void ForceLinearZ(bool v)
@@ -141,7 +141,7 @@ public class CurveParent : MonoBehaviour
 
 	public string GetDebugText()
 	{
-		string text = string.Concat("GetDebugText() For Curve at world position: ", transform.position, " , ", transform.localPosition, "...");
+		string text = string.Concat("GetDebugText() For Curve at world position: ", base.transform.position, " , ", base.transform.localPosition, "...");
 		text += "\n";
 		text += "\n";
 		Curve cachedCurve = CachedCurve;
@@ -152,7 +152,7 @@ public class CurveParent : MonoBehaviour
 			vector.y = cachedCurve.curveY[i].value;
 			vector.z = cachedCurve.curveZ[i].value;
 			string text2 = text;
-			text = string.Concat(text2, "i: ", i, " l: ", vector, " w: ", vector + transform.position);
+			text = string.Concat(text2, "i: ", i, " l: ", vector, " w: ", vector + base.transform.position);
 			text += "\n";
 		}
 		return text + "\n";
@@ -160,8 +160,8 @@ public class CurveParent : MonoBehaviour
 
 	public void RecacheCurve()
 	{
-		_cachedCurve = CreateCurve(transform);
-		_localPositionAtCaching = transform.localPosition;
+		_cachedCurve = CreateCurve(base.transform);
+		_localPositionAtCaching = base.transform.localPosition;
 		if (_forceLinearZ)
 		{
 			LinearizeZ();
@@ -207,13 +207,13 @@ public class CurveParent : MonoBehaviour
 		Gizmos.color = color;
 		float num = CachedCurve.MaxTime - CachedCurve.MinTime;
 		int num2 = 13;
-		Vector3 vector = GetWorldPositionForTime(0f);
+		Vector3 from = GetWorldPositionForTime(0f);
 		for (int i = 0; i < num2; i++)
 		{
 			float time = num * (float)i / (float)(num2 - 1);
 			Vector3 worldPositionForTime = GetWorldPositionForTime(time);
-			Gizmos.DrawLine(vector, worldPositionForTime);
-			vector = worldPositionForTime;
+			Gizmos.DrawLine(from, worldPositionForTime);
+			from = worldPositionForTime;
 		}
 	}
 }

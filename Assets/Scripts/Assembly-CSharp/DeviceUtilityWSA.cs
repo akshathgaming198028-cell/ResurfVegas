@@ -122,13 +122,13 @@ public class DeviceUtilityWSA : IDeviceUtilityPlatformBridge
 				UtilWSA.ShowOKMessageBox(title, message);
 				return;
 			}
-			UtilWSA.ShowOKMessageBoxWithCallback(title, message, (string s) =>
+			UtilWSA.ShowOKMessageBoxWithCallback(title, message, delegate
 			{
 				onDismissed(cancelButton);
 			});
 			return;
 		}
-		UtilWSA.ShowOKCancelMessageBoxWithCallback(title, message, (string s) =>
+		UtilWSA.ShowOKCancelMessageBoxWithCallback(title, message, delegate(string s)
 		{
 			if (s == "1")
 			{

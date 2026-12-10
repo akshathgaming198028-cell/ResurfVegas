@@ -181,21 +181,21 @@ namespace SYBO.Subway.Characters.States
 				}
 			}
 			int randomX = UnityEngine.Random.Range(0, 3);
-			float xPosition = 0f;
+			float xPosition2 = 0f;
 			switch (randomX)
 			{
 			case 0:
-				xPosition = -20f;
+				xPosition2 = -20f;
 				break;
 			case 1:
-				xPosition = 0f;
+				xPosition2 = 0f;
 				break;
 			default:
-				xPosition = 20f;
+				xPosition2 = 20f;
 				break;
 			}
 			PickupType nextPickup = Enumerable.ElementAt(index: UnityEngine.Random.Range(0, _pickupWeightedList.Length), source: _pickupWeightedList);
-			Vector3 pickupPosition = new Vector3(xPosition, jumpCurve.curve.Evaluate(1f) * jumpHeight, endPosition.z + 20f) + new Vector3(0f, 10f, 0f);
+			Vector3 pickupPosition = new Vector3(xPosition2, jumpCurve.curve.Evaluate(1f) * jumpHeight, endPosition.z + 20f) + new Vector3(0f, 10f, 0f);
 			if (_pickupSpawnPointPrefabInstance != null && SingletonMonobehavior<PickupManager2>.Instance.IsSpawned(_pickupSpawnPointPrefabInstance.transform))
 			{
 				SingletonMonobehavior<PickupManager2>.Instance.Despawn(_pickupSpawnPointPrefabInstance.transform);

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace SYBO.Subway.Level.TrackEvents
@@ -16,13 +17,15 @@ namespace SYBO.Subway.Level.TrackEvents
 
 		protected bool _launched;
 
+		[method: MethodImpl(32)]
 		public event Action Launching;
 
+		[method: MethodImpl(32)]
 		public event Action Stopped;
 
 		protected virtual void Initialize()
 		{
-			_transform = transform;
+			_transform = base.transform;
 			_trackObject = GetComponent<TrackObject>();
 			_trackObject.OnActivate += TrackObject_OnActivate;
 			_trackObject.OnDeactivate += TrackObject_OnDeactivate;
@@ -48,9 +51,9 @@ namespace SYBO.Subway.Level.TrackEvents
 		{
 			if (!_launched && !(_probability < UnityEngine.Random.value))
 			{
-				if (Launching != null)
+				if (this.Launching != null)
 				{
-					Launching();
+					this.Launching();
 				}
 				_launched = true;
 				Launch();
@@ -65,9 +68,9 @@ namespace SYBO.Subway.Level.TrackEvents
 		protected virtual void TrackObject_OnDeactivate()
 		{
 			_launched = false;
-			if (Stopped != null)
+			if (this.Stopped != null)
 			{
-				Stopped();
+				this.Stopped();
 			}
 		}
 	}

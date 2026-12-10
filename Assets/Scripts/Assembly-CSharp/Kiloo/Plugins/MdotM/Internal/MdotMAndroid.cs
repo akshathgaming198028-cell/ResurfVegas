@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Kiloo.Plugins.MdotM.Internal
@@ -9,16 +10,22 @@ namespace Kiloo.Plugins.MdotM.Internal
 
 		private AndroidJavaObject _androidBridge;
 
+		[method: MethodImpl(32)]
 		public event MdotMLocationCallback didCacheInterstitial;
 
+		[method: MethodImpl(32)]
 		public event MdotMLocationCallback didFailToLoadInterstitial;
 
+		[method: MethodImpl(32)]
 		public event MdotMLocationCallback didDismissInterstitial;
 
+		[method: MethodImpl(32)]
 		public event MdotMLocationCallback didCloseInterstitial;
 
+		[method: MethodImpl(32)]
 		public event MdotMLocationCallback didClickInterstitial;
 
+		[method: MethodImpl(32)]
 		public event MdotMLocationCallback didShowInterstitial;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -39,32 +46,32 @@ namespace Kiloo.Plugins.MdotM.Internal
 
 		private void callback_didCacheInterstitial(string msg)
 		{
-			TriggerEvent(didCacheInterstitial, msg);
+			TriggerEvent(this.didCacheInterstitial, msg);
 		}
 
 		private void callback_didFailToLoadInterstitial(string msg)
 		{
-			TriggerEvent(didFailToLoadInterstitial, msg);
+			TriggerEvent(this.didFailToLoadInterstitial, msg);
 		}
 
 		private void callback_didDismissInterstitial(string msg)
 		{
-			TriggerEvent(didDismissInterstitial, msg);
+			TriggerEvent(this.didDismissInterstitial, msg);
 		}
 
 		private void callback_didCloseInterstitial(string msg)
 		{
-			TriggerEvent(didCloseInterstitial, msg);
+			TriggerEvent(this.didCloseInterstitial, msg);
 		}
 
 		private void callback_didClickInterstitial(string msg)
 		{
-			TriggerEvent(didClickInterstitial, msg);
+			TriggerEvent(this.didClickInterstitial, msg);
 		}
 
 		private void callback_didShowInterstitial(string msg)
 		{
-			TriggerEvent(didShowInterstitial, msg);
+			TriggerEvent(this.didShowInterstitial, msg);
 		}
 
 		public void StartSession(string appId)

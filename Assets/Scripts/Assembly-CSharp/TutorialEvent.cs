@@ -68,7 +68,7 @@ public class TutorialEvent : MonoBehaviour
 		mesh.transform.rotation = Quaternion.AngleAxis(direction, new Vector3(0f, 0f, 1f)) * Quaternion.Euler(0f, 180f, 0f);
 		mesh.SetActive(true);
 		Vector3 pos = new Vector3(0f, 0f, 20f);
-		yield return StartCoroutine(pTween.To(time, (float t) =>
+		yield return StartCoroutine(pTween.To(time, delegate(float t)
 		{
 			mesh.transform.localPosition = Vector3.Lerp(pos - mesh.transform.up * 5f, pos + mesh.transform.up * 5f, t);
 			mesh.GetComponent<Renderer>().material.mainTextureOffset = Vector2.Lerp(Vector2.zero, new Vector2(0f, -0.035f), t);

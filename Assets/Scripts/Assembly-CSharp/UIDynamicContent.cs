@@ -13,7 +13,7 @@ public class UIDynamicContent : MonoBehaviour
 	{
 		for (int i = 0; i < PanelElements.Length; i++)
 		{
-			NGUITools.AddChild(gameObject, PanelElements[i]);
+			NGUITools.AddChild(base.gameObject, PanelElements[i]);
 		}
 	}
 }

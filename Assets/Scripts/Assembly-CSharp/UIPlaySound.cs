@@ -31,7 +31,7 @@ public class UIPlaySound : MonoBehaviour
 	{
 		get
 		{
-			if (!enabled)
+			if (!base.enabled)
 			{
 				return false;
 			}

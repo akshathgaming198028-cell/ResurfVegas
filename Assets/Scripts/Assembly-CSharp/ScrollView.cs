@@ -261,7 +261,7 @@ public class ScrollView : MonoBehaviour
 	{
 		get
 		{
-			return _rootPanel ?? (_rootPanel = gameObject.GetComponent<UIPanel>());
+			return _rootPanel ?? (_rootPanel = base.gameObject.GetComponent<UIPanel>());
 		}
 	}
 
@@ -269,7 +269,7 @@ public class ScrollView : MonoBehaviour
 	{
 		get
 		{
-			return _uiScrollView ?? (_uiScrollView = gameObject.GetComponent<UIScrollView>());
+			return _uiScrollView ?? (_uiScrollView = base.gameObject.GetComponent<UIScrollView>());
 		}
 	}
 
@@ -577,7 +577,7 @@ public class ScrollView : MonoBehaviour
 	{
 		if (_adapter == null)
 		{
-			SDebug.LogError(name + " : Set the adapter first.", gameObject);
+			SDebug.LogError(base.name + " : Set the adapter first.", base.gameObject);
 			return;
 		}
 		if (position < 0)
@@ -624,10 +624,10 @@ public class ScrollView : MonoBehaviour
 			return;
 		}
 		Vector3 localOffset2 = default(Vector3);
-		for (int num2 = _endDataIndexCursor; num2 <= dataIndex; num2++)
+		for (int i = _endDataIndexCursor; i <= dataIndex; i++)
 		{
-			Container container3 = _adapter.GetContainer(_recycleBin.GetScrapContainer(_adapter.GetModelType(num2)), num2);
-			container3.SetModelType(_adapter.GetModelType(num2));
+			Container container3 = _adapter.GetContainer(_recycleBin.GetScrapContainer(_adapter.GetModelType(i)), i);
+			container3.SetModelType(_adapter.GetModelType(i));
 			container3.Measure();
 			container3.SetParent(rootPanel.transform);
 			container3.SetScale(Vector3.one);
@@ -660,10 +660,10 @@ public class ScrollView : MonoBehaviour
 			position = (worldCorners[2] + worldCorners[0]) * 0.5f;
 			break;
 		case ContainerPivot.Top:
-			position = ((_arrangement != Arrangement.Vertical) ? ((worldCorners[0] + worldCorners[1]) * 0.5f) : ((worldCorners[1] + worldCorners[2]) * 0.5f));
+			position = ((_arrangement != 0) ? ((worldCorners[0] + worldCorners[1]) * 0.5f) : ((worldCorners[1] + worldCorners[2]) * 0.5f));
 			break;
 		case ContainerPivot.Bottom:
-			position = ((_arrangement != Arrangement.Vertical) ? ((worldCorners[2] + worldCorners[3]) * 0.5f) : ((worldCorners[0] + worldCorners[3]) * 0.5f));
+			position = ((_arrangement != 0) ? ((worldCorners[2] + worldCorners[3]) * 0.5f) : ((worldCorners[0] + worldCorners[3]) * 0.5f));
 			break;
 		default:
 			position = (worldCorners[2] + worldCorners[0]) * 0.5f;
@@ -702,7 +702,7 @@ public class ScrollView : MonoBehaviour
 		}
 		localOffset.z = 0f;
 		Transform cachedTransform = _uiScrollView.panel.cachedTransform;
-		SpringPanel.Begin(_uiScrollView.panel.cachedGameObject, cachedTransform.localPosition - localOffset, strength).onFinished = () =>
+		SpringPanel.Begin(_uiScrollView.panel.cachedGameObject, cachedTransform.localPosition - localOffset, strength).onFinished = delegate
 		{
 			animating = false;
 			if (onFinished != null)
@@ -715,16 +715,10 @@ public class ScrollView : MonoBehaviour
 	public IEnumerator AnimateSwapPositions(int dataPosition1, int dataPosition2, float time, Action onComplete = null)
 	{
 		animating = true;
-		Container item1 = _recycleBin.activeContainers.Find((Container T) =>
-		{
-			int dataPosition3 = default(int);
-			return T.dataIndex == dataPosition3;
-		});
-		Container item2 = _recycleBin.activeContainers.Find((Container T) =>
-		{
-			int dataPosition4 = default(int);
-			return T.dataIndex == dataPosition4;
-		});
+		int dataPosition3 = default(int);
+		Container item1 = _recycleBin.activeContainers.Find((Container T) => T.dataIndex == dataPosition3);
+		int dataPosition4 = default(int);
+		Container item2 = _recycleBin.activeContainers.Find((Container T) => T.dataIndex == dataPosition4);
 		if (item1 != null && item2 != null)
 		{
 			Vector3 origin1 = item1.modelTransform.localPosition;
@@ -810,7 +804,7 @@ public class ScrollView : MonoBehaviour
 				topOffset = ((_arrangement != Arrangement.Horizontal) ? (rootPanel.baseClipRegion.w - container.height) : (rootPanel.baseClipRegion.z - container.width));
 				break;
 			}
-			container.coordinates = ((_arrangement != Arrangement.Vertical) ? new Vector2(num2, rootPanel.baseClipRegion.y) : new Vector2(rootPanel.baseClipRegion.x, num));
+			container.coordinates = ((_arrangement != 0) ? new Vector2(num2, rootPanel.baseClipRegion.y) : new Vector2(rootPanel.baseClipRegion.x, num));
 			if (_arrangement == Arrangement.Vertical)
 			{
 				container.top = topOffset;
@@ -1044,7 +1038,7 @@ public class ScrollView : MonoBehaviour
 			}
 			else if (_movementDelta > 0f)
 			{
-				_scrollDirection = ((_arrangement != Arrangement.Vertical) ? ScrollDirection.Left : ScrollDirection.Up);
+				_scrollDirection = ((_arrangement != 0) ? ScrollDirection.Left : ScrollDirection.Up);
 			}
 			else if (Math.Abs(_movementDelta) == 0f)
 			{

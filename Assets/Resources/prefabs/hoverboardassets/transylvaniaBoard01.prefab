@@ -1,14 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &147589
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1101414435912838}
+  m_IsPrefabParent: 1
+--- !u!1 &1101414435912838
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 479954}
-  - 114: {fileID: 11409266}
+  - 4: {fileID: 4912865057643253}
+  - 114: {fileID: 114536009161863715}
   m_Layer: 0
   m_Name: transylvaniaBoard01
   m_TagString: Untagged
@@ -16,24 +27,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &479954
+--- !u!4 &4912865057643253
 Transform:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1101414435912838}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
---- !u!114 &11409266
+--- !u!114 &114536009161863715
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1101414435912838}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40a2a5f2f3786419cb30b409e5d95c4b, type: 3}
@@ -56,19 +67,8 @@ MonoBehaviour:
     VanityMenuFxPrefab: {fileID: 0}
     useDefaultmodel: 0
     useSuperSneakers: 0
-    ExtraFXPrefab: {fileID: 147589, guid: aca3a4dd17b2b3748b27354d331757c3, type: 2}
-    ExtraMenuFXPrefab: {fileID: 147589, guid: f233e11212e0a4745977c5ca5d706091, type: 2}
+    ExtraFXPrefab: {fileID: 1474562284260076, guid: 39dddc259a1fad148a6679ffc0568724, type: 2}
+    ExtraMenuFXPrefab: {fileID: 1671838854224823, guid: b074ee3cebb921f489bbe5329fb10f7b, type: 2}
   boardType: 49
-  modelPrefab: {fileID: 147589, guid: 58cce21059bf4824191c0bd308c11330, type: 2}
+  modelPrefab: {fileID: 1353289679581406, guid: bf94b5310d539ec44b6a6b2473b766fe, type: 2}
   previewModelPrefab: {fileID: 0}
---- !u!1001 &100100000
-Prefab:
-  serializedVersion: 2
-  m_ObjectHideFlags: 1
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 147589}
-  m_IsPrefabParent: 1

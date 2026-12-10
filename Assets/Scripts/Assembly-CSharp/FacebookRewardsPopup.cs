@@ -409,7 +409,7 @@ public class FacebookRewardsPopup : UIScreen
 
 	private void SetupCharacterModel(Vector3 positionOffset, Vector3 rotationOffset, Vector3 characterScale)
 	{
-		CharacterModelPreviewFactory.Instance.GetFacebookScreenModel(FacebookRewardsInfo.awardedCharacter.ToString(), (GameObject model) =>
+		CharacterModelPreviewFactory.Instance.GetFacebookScreenModel(FacebookRewardsInfo.awardedCharacter.ToString(), delegate(GameObject model)
 		{
 			container5Model = model;
 			if (!(container5Model == null))
@@ -504,9 +504,9 @@ public class FacebookRewardsPopup : UIScreen
 	{
 		yield return new WaitForEndOfFrame();
 		Vector3 trackerPos = modelHost.transform.position;
-		Vector3 pixelPos = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
-		pixelPos = new Vector3(pixelPos.x, pixelPos.y, 3f);
-		ResetTransform(newPosition: UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos), trans: modelToPosition.transform, positionOffset: offset, newRotation: rotation, newScale: scale);
+		Vector3 pixelPos2 = UIScreenController.Instance.Camera2DNormal.WorldToScreenPoint(trackerPos);
+		pixelPos2 = new Vector3(pixelPos2.x, pixelPos2.y, 3f);
+		ResetTransform(newPosition: UIScreenController.Instance.Camera3D.ScreenToWorldPoint(pixelPos2), trans: modelToPosition.transform, positionOffset: offset, newRotation: rotation, newScale: scale);
 	}
 
 	private void ResetTransform(Transform trans, Vector3 newPosition, Vector3 positionOffset, Vector3 newRotation, Vector3 newScale)

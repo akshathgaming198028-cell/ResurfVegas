@@ -1,14 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &147589
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1021849289883117}
+  m_IsPrefabParent: 1
+--- !u!1 &1021849289883117
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 479954}
-  - 114: {fileID: 11409266}
+  - 4: {fileID: 4884191811307078}
+  - 114: {fileID: 114883039738994138}
   m_Layer: 0
   m_Name: surfboard
   m_TagString: Untagged
@@ -16,24 +27,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &479954
+--- !u!4 &4884191811307078
 Transform:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1021849289883117}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
---- !u!114 &11409266
+--- !u!114 &114883039738994138
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1021849289883117}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40a2a5f2f3786419cb30b409e5d95c4b, type: 3}
@@ -51,7 +62,7 @@ MonoBehaviour:
     ExtraMenuFXPrefab: {fileID: 0}
   - ability: 2
     baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: 40df0e3a64feb1c44b14aa436cee09ba, type: 2}
+    modelPrefab: {fileID: 1138197657343718, guid: 7e53bb11e5e421d419daa416c4fab1b1, type: 2}
     VanityFxPrefab: {fileID: 0}
     VanityMenuFxPrefab: {fileID: 0}
     useDefaultmodel: 0
@@ -60,7 +71,7 @@ MonoBehaviour:
     ExtraMenuFXPrefab: {fileID: 0}
   - ability: 6
     baseModelPrefab: {fileID: 0}
-    modelPrefab: {fileID: 147589, guid: c2cd39868b985784da548dd4130d7021, type: 2}
+    modelPrefab: {fileID: 1430683913833699, guid: fb588bcc8f7344b48b9698d9358e438a, type: 2}
     VanityFxPrefab: {fileID: 0}
     VanityMenuFxPrefab: {fileID: 0}
     useDefaultmodel: 0
@@ -68,16 +79,5 @@ MonoBehaviour:
     ExtraFXPrefab: {fileID: 0}
     ExtraMenuFXPrefab: {fileID: 0}
   boardType: 4
-  modelPrefab: {fileID: 147589, guid: d7e6eef692530554cbd25453311ba13f, type: 2}
+  modelPrefab: {fileID: 1485033978103698, guid: b201845fee3efc74c865ab69cf1c78cd, type: 2}
   previewModelPrefab: {fileID: 0}
---- !u!1001 &100100000
-Prefab:
-  serializedVersion: 2
-  m_ObjectHideFlags: 1
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 147589}
-  m_IsPrefabParent: 1

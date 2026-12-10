@@ -111,7 +111,7 @@ namespace SYBO.Subway.Level.Placeholders.Lifecycles
 			PlaceholderLifecycle[] components = GetComponents<PlaceholderLifecycle>();
 			if (1 < components.Length)
 			{
-				SDebug.LogError("'" + name + "' has two PlaceholderLifecycle components at " + Utils.GetLongName(transform));
+				SDebug.LogError("'" + base.name + "' has two PlaceholderLifecycle components at " + Utils.GetLongName(base.transform));
 			}
 		}
 	}

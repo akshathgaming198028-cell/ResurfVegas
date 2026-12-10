@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using SYBO.Common;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Managers;
@@ -511,10 +512,10 @@ namespace SYBO.Subway.Characters
 		{
 			get
 			{
-				float y = transform.position.y;
+				float y = base.transform.position.y;
 				if (_routeManager.IsCharacterInAnyRoute)
 				{
-					y = _routeManager.CharacterRoute.GetRelativePosition(transform.position).y;
+					y = _routeManager.CharacterRoute.GetRelativePosition(base.transform.position).y;
 				}
 				return y > 20f;
 			}
@@ -692,11 +693,11 @@ namespace SYBO.Subway.Characters
 		{
 			get
 			{
-				return transform.position;
+				return base.transform.position;
 			}
 			set
 			{
-				transform.position = value;
+				base.transform.position = value;
 			}
 		}
 
@@ -776,49 +777,68 @@ namespace SYBO.Subway.Characters
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event OnStumbleDelegate OnStumble;
 
+		[method: MethodImpl(32)]
 		public event OnCriticalHitDelegate OnCriticalHit;
 
+		[method: MethodImpl(32)]
 		public event OnReviveDelegate OnRevive;
 
+		[method: MethodImpl(32)]
 		public event OnJumpDelegate OnJump;
 
+		[method: MethodImpl(32)]
 		public event OnDoubleJumpDelegate OnDoubleJump;
 
+		[method: MethodImpl(32)]
 		public event OnJumpIfHitByTrainDelegate OnJumpIfHitByTrain;
 
+		[method: MethodImpl(32)]
 		public event Action<Character> OnLanding;
 
+		[method: MethodImpl(32)]
 		public event OnHangtimeDelegate OnHangtime;
 
+		[method: MethodImpl(32)]
 		public event OnRollDelegate OnRoll;
 
+		[method: MethodImpl(32)]
 		public event OnRollGuardDelegate OnRollGuard;
 
+		[method: MethodImpl(32)]
 		public event OnHitByTrainDelegate OnHitByTrain;
 
+		[method: MethodImpl(32)]
 		public event OnChangeTrackDelegate OnChangeTrack;
 
+		[method: MethodImpl(32)]
 		public event OnTutorialMoveBackToCheckPointDelegate OnTutorialMoveBackToCheckPoint;
 
+		[method: MethodImpl(32)]
 		public event OnTutorialStartFromCheckPointDelegate OnTutorialStartFromCheckPoint;
 
+		[method: MethodImpl(32)]
 		public event OnPassedObstacleDelegate OnPassedObstacle;
 
+		[method: MethodImpl(32)]
 		public event OnJumpOverTrainDelegate OnJumpOverTrain;
 
+		[method: MethodImpl(32)]
 		public event OnTeleboardStartDelegate OnTeleboardStart;
 
+		[method: MethodImpl(32)]
 		public event OnGliderEndDelegate OnVTolEnd;
 
+		[method: MethodImpl(32)]
 		public event OnResetTeleportFXDelegate OnResetTeleportFX;
 
 		public void Initialize()
 		{
 			_instance = this;
 			_characterRendering = GetComponent<CharacterRendering>();
-			_characterController = gameObject.GetComponent<CharacterController>();
+			_characterController = base.gameObject.GetComponent<CharacterController>();
 			_layers = Layers.Instance;
 			_game = Game.Instance;
 			_characterController = Game.Charactercontroller;
@@ -827,19 +847,19 @@ namespace SYBO.Subway.Characters
 			_runningState = RunningState.Instance;
 			_routeManager = SingletonMonobehavior<RouteManager>.Instance;
 			_routeManager.OnRouteCreated += RouteManager_OnRouteCreated;
-			Variable<bool> isInGame = _game.IsInGame;
-			isInGame.OnChange = (Variable<bool>.OnChangeDelegate)Delegate.Combine(isInGame.OnChange, (Variable<bool>.OnChangeDelegate)((bool flag) =>
+			Variable<bool> isInGame2 = _game.IsInGame;
+			isInGame2.OnChange = (Variable<bool>.OnChangeDelegate)Delegate.Combine(isInGame2.OnChange, (Variable<bool>.OnChangeDelegate)delegate(bool isInGame)
 			{
-				if (!flag)
+				if (!isInGame)
 				{
 					StopAllCoroutines();
 					ImmuneToCriticalHit = false;
 					_characterController.enabled = true;
 					StopColliding = false;
 				}
-			}));
+			});
 			VariableBool squeezeCollider = _squeezeCollider;
-			squeezeCollider.OnChange = (VariableBool.OnChangeDelegate)Delegate.Combine(squeezeCollider.OnChange, (VariableBool.OnChangeDelegate)((bool squeeze) =>
+			squeezeCollider.OnChange = (VariableBool.OnChangeDelegate)Delegate.Combine(squeezeCollider.OnChange, (VariableBool.OnChangeDelegate)delegate(bool squeeze)
 			{
 				if (squeeze)
 				{
@@ -855,7 +875,7 @@ namespace SYBO.Subway.Characters
 					CharacterTrigger.center = _characterColliderCenter;
 					CharacterTrigger.height = _characterColliderHeight;
 				}
-			}));
+			});
 			_characterRendering.Initialize();
 			_characterModel = GetComponentInChildren<CharacterModel>();
 			_characterModel.InitializeCharacter();
@@ -871,7 +891,7 @@ namespace SYBO.Subway.Characters
 			_characterControllerHeight = CharacterController.height;
 			_characterColliderCenter = CharacterTrigger.center;
 			_characterColliderHeight = CharacterTrigger.height;
-			OnLanding = (Action<Character>)Delegate.Combine(OnLanding, new Action<Character>(MissionsManager.Instance.OnChangeIsCharacterOnGround));
+			this.OnLanding = (Action<Character>)Delegate.Combine(this.OnLanding, new Action<Character>(MissionsManager.Instance.OnChangeIsCharacterOnGround));
 			_originaljumpHeightSuperSneakers = jumpHeightSuperSneakers;
 		}
 
@@ -903,20 +923,20 @@ namespace SYBO.Subway.Characters
 			if (_movedSinceLastFixedUpdate)
 			{
 				_posFixedUpdatePrevious = _posFixedUpdateLast;
-				_posFixedUpdateLast = transform.position;
+				_posFixedUpdateLast = base.transform.position;
 				_movedSinceLastFixedUpdate = false;
 			}
-			PreviousFixedUpdateTransformPosition = transform.position;
+			PreviousFixedUpdateTransformPosition = base.transform.position;
 			CharacterTriggerNotifier.ClearFrame();
 		}
 
 		protected void Update()
 		{
-			Vector3 position = transform.position;
+			Vector3 position = base.transform.position;
 			if (position.y < 0f)
 			{
 				position.y = 1f;
-				transform.position = position;
+				base.transform.position = position;
 			}
 			if (_game.IsPaused || SingletonMonobehavior<TimeScaleManager>.Instance.TimeScale == 0f)
 			{
@@ -926,7 +946,7 @@ namespace SYBO.Subway.Characters
 			Quaternion characterModelLocalRotation = GetCharacterModelLocalRotation();
 			Quaternion to = Quaternion.Euler(0f, characterModelLocalRotation.eulerAngles.y, characterModelLocalRotation.eulerAngles.z);
 			SetCharacterModelLocalRotation(Quaternion.RotateTowards(characterModelLocalRotation, to, 90f * Time.deltaTime));
-			bool flag2 = _game.Modifiers.Hoverboard.Stop != CharacterModifier.StopSignal.DONT_STOP && _game.Modifiers.IsActive(_game.Modifiers.Hoverboard);
+			bool flag2 = _game.Modifiers.Hoverboard.Stop != 0 && _game.Modifiers.IsActive(_game.Modifiers.Hoverboard);
 			if (!flag)
 			{
 				if (z == _lastZ && _game.IsInGame.Value)
@@ -1005,9 +1025,9 @@ namespace SYBO.Subway.Characters
 		public void Revive()
 		{
 			_characterRendering.ResetTeleportFx();
-			if (OnRevive != null)
+			if (this.OnRevive != null)
 			{
-				OnRevive();
+				this.OnRevive();
 			}
 			if (_isStumbling)
 			{
@@ -1221,7 +1241,7 @@ namespace SYBO.Subway.Characters
 				IsGrounded.Value = false;
 				if (IsJumpingHigher)
 				{
-					Vector3 position = transform.position;
+					Vector3 position = base.transform.position;
 					jumpHeightSuperSneakers = _originaljumpHeightSuperSneakers;
 					SuperSneakersJump value = default(SuperSneakersJump);
 					value.z_start = position.z;
@@ -1264,7 +1284,7 @@ namespace SYBO.Subway.Characters
 				_isTucked = false;
 				if (IsJumpingHigher)
 				{
-					Vector3 position2 = transform.position;
+					Vector3 position2 = base.transform.position;
 					jumpHeightSuperSneakers = 18f;
 					SuperSneakersJump value2 = default(SuperSneakersJump);
 					value2.z_start = position2.z;
@@ -1303,9 +1323,9 @@ namespace SYBO.Subway.Characters
 		private void Teleboard(Vector3 offset)
 		{
 			float duration = 17f / _game.CurrentSpeed;
-			if (OnTeleboardStart != null)
+			if (this.OnTeleboardStart != null)
 			{
-				OnTeleboardStart(duration, offset, _game.CurrentSpeed);
+				this.OnTeleboardStart(duration, offset, _game.CurrentSpeed);
 			}
 		}
 
@@ -1377,7 +1397,7 @@ namespace SYBO.Subway.Characters
 			else if (_startedJumpFromGround && _trainJumpSampleZ < z)
 			{
 				RaycastHit hitInfo;
-				if (Physics.Raycast(new Ray(transform.position, -Vector3.up), out hitInfo) && (hitInfo.collider.CompareTag("HitMovingTrain") || hitInfo.collider.CompareTag("HitTrain")))
+				if (Physics.Raycast(new Ray(base.transform.position, -Vector3.up), out hitInfo) && (hitInfo.collider.CompareTag("HitMovingTrain") || hitInfo.collider.CompareTag("HitTrain")))
 				{
 					_trainJump = true;
 				}
@@ -1406,9 +1426,9 @@ namespace SYBO.Subway.Characters
 				{
 					if (!_vTolEnded)
 					{
-						if (OnVTolEnd != null)
+						if (this.OnVTolEnd != null)
 						{
-							OnVTolEnd();
+							this.OnVTolEnd();
 						}
 						_vTolEnded = true;
 					}
@@ -1444,7 +1464,7 @@ namespace SYBO.Subway.Characters
 
 		public void MoveForward()
 		{
-			Vector3 position = transform.position;
+			Vector3 position = base.transform.position;
 			float num = z + _game.CurrentSpeed * Time.deltaTime;
 			Vector3 vector = Vector3.zero;
 			bool flag = true;
@@ -1502,7 +1522,7 @@ namespace SYBO.Subway.Characters
 			{
 				CharacterController.transform.position = CharacterController.transform.position + vector3;
 			}
-			z = transform.position.z;
+			z = base.transform.position.z;
 			if (CharacterController.isGrounded)
 			{
 				LastGroundedY = position.y;
@@ -1520,7 +1540,7 @@ namespace SYBO.Subway.Characters
 		{
 			if (jumpHeight < 0f)
 			{
-				SDebug.LogError("JumpHeight cannot be negative!", gameObject);
+				SDebug.LogError("JumpHeight cannot be negative!", base.gameObject);
 			}
 			return Mathf.Sqrt(2f * jumpHeight * gravity);
 		}
@@ -1586,12 +1606,12 @@ namespace SYBO.Subway.Characters
 				}
 				yield break;
 			}
-			if (OnChangeTrack != null)
+			if (this.OnChangeTrack != null)
 			{
-				OnChangeTrack(trackChangeDir);
+				this.OnChangeTrack(trackChangeDir);
 			}
 			_trackIndexTarget = newTrackIndex;
-			yield return StartCoroutine(pTween.To(trackChangeIndexDistance * duration, (float t) =>
+			yield return StartCoroutine(pTween.To(trackChangeIndexDistance * duration, delegate(float t)
 			{
 				_trackIndexPosition = Mathf.Lerp(trackIndexPositionBegin, newTrackIndex, t);
 				x = Mathf.Lerp(startX, endX, t);
@@ -1621,7 +1641,7 @@ namespace SYBO.Subway.Characters
 			NotifyOnTutorialMoveBackToCheckPoint(time);
 			float newX2 = default(float);
 			float newZ2 = default(float);
-			yield return StartCoroutine(pTween.To(time, (float t) =>
+			yield return StartCoroutine(pTween.To(time, delegate(float t)
 			{
 				x = Mathf.SmoothStep(oldX, newX2, t);
 				z = Mathf.SmoothStep(oldZ, newZ2, t);
@@ -1662,19 +1682,19 @@ namespace SYBO.Subway.Characters
 				return;
 			}
 			ObstacleType obstacleType = ObstacleTagToType(collider.tag);
-			if (obstacleType == _lastObstacleTriggerType && _lastObstacleTriggerTrackIndex == TrackIndexCurrent && OnPassedObstacle != null)
+			if (obstacleType == _lastObstacleTriggerType && _lastObstacleTriggerTrackIndex == TrackIndexCurrent && this.OnPassedObstacle != null)
 			{
-				OnPassedObstacle(obstacleType);
+				this.OnPassedObstacle(obstacleType);
 			}
-			if (obstacleType == ObstacleType.RollBarrier && OnRollGuard != null)
+			if (obstacleType == ObstacleType.RollBarrier && this.OnRollGuard != null)
 			{
-				OnRollGuard();
+				this.OnRollGuard();
 			}
 		}
 
 		private void OnCharacterTriggerEnter(Collider collider)
 		{
-			hitPoistionDistance = transform.position.z;
+			hitPoistionDistance = base.transform.position.z;
 			if (!_game.IsInGame.Value)
 			{
 				return;
@@ -1745,7 +1765,7 @@ namespace SYBO.Subway.Characters
 					ImpactY characterImpactY = GetCharacterImpactY(collider);
 					ImpactZ obstacleImpactZ = GetObstacleImpactZ(collider);
 					float num = (collider.bounds.min.x + collider.bounds.max.x) / 2f;
-					float num2 = transform.position.x;
+					float num2 = base.transform.position.x;
 					int num3 = ((num2 < num) ? 1 : ((num2 > num) ? (-1) : 0));
 					bool flag = num3 == 0 || _trackMovement == num3;
 					bool flag2 = CharacterTrigger.bounds.center.z < collider.bounds.min.z;
@@ -1785,7 +1805,7 @@ namespace SYBO.Subway.Characters
 					}
 					if (obstacleImpactX == ImpactX.Middle || _trackMovement == 0)
 					{
-						if (obstacleImpactZ != ImpactZ.Before)
+						if (obstacleImpactZ != 0)
 						{
 							return;
 						}
@@ -1805,7 +1825,7 @@ namespace SYBO.Subway.Characters
 							}
 							else
 							{
-								OnResetTeleportFX();
+								this.OnResetTeleportFX();
 							}
 							return;
 						}
@@ -1823,7 +1843,7 @@ namespace SYBO.Subway.Characters
 							}
 							else
 							{
-								OnResetTeleportFX();
+								this.OnResetTeleportFX();
 							}
 							NotifyCriticalHit();
 							return;
@@ -1838,7 +1858,7 @@ namespace SYBO.Subway.Characters
 							}
 							else
 							{
-								OnResetTeleportFX();
+								this.OnResetTeleportFX();
 							}
 							NotifyCriticalHit();
 						}
@@ -1930,7 +1950,7 @@ namespace SYBO.Subway.Characters
 
 		private ImpactZ GetObstacleImpactZ(Collider collider)
 		{
-			Vector3 position = transform.position;
+			Vector3 position = base.transform.position;
 			Bounds bounds = collider.bounds;
 			if (position.z > bounds.max.z - ((!(bounds.max.z - bounds.min.z > 30f)) ? ((bounds.max.z - bounds.min.z) * 0.5f) : stumbleCornerTolerance))
 			{
@@ -2064,7 +2084,7 @@ namespace SYBO.Subway.Characters
 
 		private void NotifyCriticalHit()
 		{
-			if (OnCriticalHit != null)
+			if (this.OnCriticalHit != null)
 			{
 				CriticalHitType type;
 				switch (_lastHitTag)
@@ -2082,111 +2102,111 @@ namespace SYBO.Subway.Characters
 					type = CriticalHitType.None;
 					break;
 				}
-				OnCriticalHit(type);
+				this.OnCriticalHit(type);
 			}
 		}
 
 		private void NotifyOnStumble(StumbleType stumbleType, StumbleHorizontalHit horizontalHit, StumbleVerticalHit verticalHit, string colliderName, bool safeStumble)
 		{
-			if (OnStumble != null)
+			if (this.OnStumble != null)
 			{
-				OnStumble(stumbleType, horizontalHit, verticalHit, colliderName, safeStumble);
+				this.OnStumble(stumbleType, horizontalHit, verticalHit, colliderName, safeStumble);
 			}
 		}
 
 		private void NotifyOnCriticalHit(CriticalHitType type)
 		{
-			if (OnCriticalHit != null)
+			if (this.OnCriticalHit != null)
 			{
-				OnCriticalHit(type);
+				this.OnCriticalHit(type);
 			}
 		}
 
 		private void NotifyOnJump(float jumpHeight, bool willPlaySound)
 		{
-			if (OnJump != null)
+			if (this.OnJump != null)
 			{
-				OnJump(jumpHeight, willPlaySound);
+				this.OnJump(jumpHeight, willPlaySound);
 			}
 		}
 
 		private void NotifyOnDoubleJump()
 		{
-			if (OnDoubleJump != null)
+			if (this.OnDoubleJump != null)
 			{
-				OnDoubleJump();
+				this.OnDoubleJump();
 			}
 		}
 
 		private void NotifyOnJumpIfHitByTrain()
 		{
-			if (OnJumpIfHitByTrain != null)
+			if (this.OnJumpIfHitByTrain != null)
 			{
-				OnJumpIfHitByTrain();
+				this.OnJumpIfHitByTrain();
 			}
 		}
 
 		public void NotifyOnLanding()
 		{
-			if (OnLanding != null)
+			if (this.OnLanding != null)
 			{
-				OnLanding(this);
+				this.OnLanding(this);
 			}
 		}
 
 		private void NotifyOnHangtime()
 		{
-			if (OnHangtime != null)
+			if (this.OnHangtime != null)
 			{
-				OnHangtime();
+				this.OnHangtime();
 			}
 		}
 
 		private void NotifyOnRoll()
 		{
-			if (OnRoll != null)
+			if (this.OnRoll != null)
 			{
-				OnRoll();
+				this.OnRoll();
 			}
 		}
 
 		private void NotifyOnHitByTrain()
 		{
-			if (OnHitByTrain != null)
+			if (this.OnHitByTrain != null)
 			{
-				OnHitByTrain();
+				this.OnHitByTrain();
 			}
 		}
 
 		private void NotifyOnChangeTrack(OnChangeTrackDirection direction)
 		{
-			if (OnChangeTrack != null)
+			if (this.OnChangeTrack != null)
 			{
-				OnChangeTrack(direction);
+				this.OnChangeTrack(direction);
 			}
 		}
 
 		private void NotifyOnTutorialMoveBackToCheckPoint(float duration)
 		{
-			if (OnTutorialMoveBackToCheckPoint != null)
+			if (this.OnTutorialMoveBackToCheckPoint != null)
 			{
-				OnTutorialMoveBackToCheckPoint(duration);
+				this.OnTutorialMoveBackToCheckPoint(duration);
 			}
 		}
 
 		private void NotifyOnTutorialStartFromCheckPoint()
 		{
-			if (OnTutorialStartFromCheckPoint != null)
+			if (this.OnTutorialStartFromCheckPoint != null)
 			{
-				OnTutorialStartFromCheckPoint();
+				this.OnTutorialStartFromCheckPoint();
 			}
 		}
 
 		private void NotifyOnJumpOverTrain()
 		{
-			if (OnJumpOverTrain != null)
+			if (this.OnJumpOverTrain != null)
 			{
-				OnJumpOverTrain();
+				this.OnJumpOverTrain();
 			}
 		}
 

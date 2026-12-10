@@ -94,46 +94,16 @@ public class HUDFPS : MonoBehaviour
 			float fps = accum / (float)frames;
 			fpsMin = Mathf.Min(fpsMin, fps);
 			fpsMax = Mathf.Max(fpsMax, fps);
-			ref Color reference = ref this.color;
-			Color color;
-			if (fps >= 30f)
-			{
-				color = Color.green;
-			}
-			else
-			{
-				color = ((!(fps > 10f)) ? Color.yellow : Color.red);
-			}
-			reference = color;
+			color = ((fps >= 30f) ? Color.green : ((!(fps > 10f)) ? Color.yellow : Color.red));
 			float minFPS = ((!(0f < timeMaxFrame)) ? 0f : (1f / timeMaxFrame));
 			if (0f < minFPS)
 			{
 				minFpsMin = Mathf.Min(minFpsMin, minFPS);
 			}
 			minFpsMax = Mathf.Max(minFpsMax, minFPS);
-			ref Color reference2 = ref minColor;
-			Color color2;
-			if (minFPS >= 30f)
-			{
-				color2 = Color.green;
-			}
-			else
-			{
-				color2 = ((!(minFPS > 10f)) ? Color.yellow : Color.red);
-			}
-			reference2 = color2;
+			minColor = ((minFPS >= 30f) ? Color.green : ((!(minFPS > 10f)) ? Color.yellow : Color.red));
 			float avgFps = accumTotal / (float)framesTotal;
-			ref Color reference3 = ref avgColor;
-			Color color3;
-			if (avgFps >= 30f)
-			{
-				color3 = Color.green;
-			}
-			else
-			{
-				color3 = ((!(avgFps > 10f)) ? Color.yellow : Color.red);
-			}
-			reference3 = color3;
+			avgColor = ((avgFps >= 30f) ? Color.green : ((!(avgFps > 10f)) ? Color.yellow : Color.red));
 			sFPS = string.Format("{0:F1} FPS ({1:F1} - {2:F1})", fps, fpsMin, fpsMax);
 			sMinFPS = string.Format("{0:F1} MIN ({1:F1} - {2:F1})", minFPS, minFpsMin, minFpsMax);
 			sAvgFPS = string.Format("{0:F1} AVG", avgFps);

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using MiniJSON;
 using UnityEngine;
 
@@ -17,45 +18,50 @@ namespace Kiloo.Plugins.Vungle.Internal
 
 		private AndroidJavaObject _androidBridge;
 
+		[method: MethodImpl(32)]
 		public event VungleVideoViewFinishedEvent onVideoViewFinished;
 
+		[method: MethodImpl(32)]
 		public event VungleAdStartEvent onAdStart;
 
+		[method: MethodImpl(32)]
 		public event VungleCachedAdAvailableEvent onCachedAdAvailable;
 
+		[method: MethodImpl(32)]
 		public event VungleAdUnavailableEvent onAdUnavailable;
 
+		[method: MethodImpl(32)]
 		public event VungleWillCloseProductSheet onWillCloseProductSheet;
 
 		private void _callback_onVideoView(string result)
 		{
-			if (onVideoViewFinished != null)
+			if (this.onVideoViewFinished != null)
 			{
-				onVideoViewFinished(result);
+				this.onVideoViewFinished(result);
 			}
 		}
 
 		private void _callback_onAdStart()
 		{
-			if (onAdStart != null)
+			if (this.onAdStart != null)
 			{
-				onAdStart();
+				this.onAdStart();
 			}
 		}
 
 		private void _callback_onCachedAdAvailable()
 		{
-			if (onCachedAdAvailable != null)
+			if (this.onCachedAdAvailable != null)
 			{
-				onCachedAdAvailable();
+				this.onCachedAdAvailable();
 			}
 		}
 
 		private void _callback_onCachedAdAvailable(string result)
 		{
-			if (onAdUnavailable != null)
+			if (this.onAdUnavailable != null)
 			{
-				onAdUnavailable(result);
+				this.onAdUnavailable(result);
 			}
 		}
 
@@ -72,8 +78,8 @@ namespace Kiloo.Plugins.Vungle.Internal
 			if (_androidBridge == null)
 			{
 				AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-				AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity");
-				_androidBridge = new AndroidJavaObject("com.kiloo.vungleplugin.VungleMain", androidJavaObject);
+				AndroidJavaObject @static = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity");
+				_androidBridge = new AndroidJavaObject("com.kiloo.vungleplugin.VungleMain", @static);
 			}
 			_androidBridge.Set("enableDebugLogs", false);
 			return _androidBridge.Call<bool>("initialize", new object[1] { appId });

@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: sky
-  m_Shader: {fileID: 4800000, guid: c6988d46590d4c141996334da3c8c1bc, type: 3}
+  m_Shader: {fileID: 4800000, guid: a759f0302717e7c46a505f135625f7c7, type: 3}
   m_ShaderKeywords:
   m_LightmapFlags: 5
   m_CustomRenderQueue: -1
@@ -16,32 +16,25 @@ Material:
     serializedVersion: 2
     m_TexEnvs: {}
     m_Floats:
-      data:
-        first:
-          name: _Contrast
-        second: 1
-      data:
-        first:
-          name: _GradientFade
-        second: 1
-      data:
-        first:
-          name: _GradientOffset
-        second: 0
-      data:
-        first:
-          name: _Multiply
-        second: 1
+    - first:
+        name: _Contrast
+      second: 1
+    - first:
+        name: _GradientFade
+      second: 1
+    - first:
+        name: _GradientOffset
+      second: 0
+    - first:
+        name: _Multiply
+      second: 1
     m_Colors:
-      data:
-        first:
-          name: _Color
-        second: {r: 1, g: 1, b: 1, a: 1}
-      data:
-        first:
-          name: _Distort
-        second: {r: 0.1034952, g: -0.05576741, b: 0, a: 0}
-      data:
-        first:
-          name: _MainColor
-        second: {r: 1, g: 1, b: 1, a: 0}
+    - first:
+        name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _Distort
+      second: {r: 0.1034952, g: -0.05576741, b: 0, a: 0}
+    - first:
+        name: _MainColor
+      second: {r: 1, g: 1, b: 1, a: 0}

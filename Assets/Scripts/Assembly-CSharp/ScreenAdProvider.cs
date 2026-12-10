@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 public abstract class ScreenAdProvider
 {
@@ -10,16 +11,22 @@ public abstract class ScreenAdProvider
 
 	public abstract string id { get; }
 
+	[method: MethodImpl(32)]
 	public event Action<ScreenAdProvider> onDidCacheInterstitial;
 
+	[method: MethodImpl(32)]
 	public event Action<ScreenAdProvider> onDidFailToLoadInterstitial;
 
+	[method: MethodImpl(32)]
 	public event Action<ScreenAdProvider> onDidDismissInterstitial;
 
+	[method: MethodImpl(32)]
 	public event Action<ScreenAdProvider> onDidShowInterstitial;
 
+	[method: MethodImpl(32)]
 	public event Action<ScreenAdProvider> onDidFailToShowInterstitial;
 
+	[method: MethodImpl(32)]
 	public event Action<ScreenAdProvider> onDidClickInterstitial;
 
 	public abstract void CacheNowInterstitials();
@@ -30,7 +37,7 @@ public abstract class ScreenAdProvider
 
 	public void OnDidCacheInterstitial(ScreenAdProvider provider)
 	{
-		Action<ScreenAdProvider> action = onDidCacheInterstitial;
+		Action<ScreenAdProvider> action = this.onDidCacheInterstitial;
 		if (action != null)
 		{
 			action(provider);
@@ -39,7 +46,7 @@ public abstract class ScreenAdProvider
 
 	public void OnDidFailToLoadInterstitial(ScreenAdProvider provider)
 	{
-		Action<ScreenAdProvider> action = onDidFailToLoadInterstitial;
+		Action<ScreenAdProvider> action = this.onDidFailToLoadInterstitial;
 		if (action != null)
 		{
 			action(provider);
@@ -48,7 +55,7 @@ public abstract class ScreenAdProvider
 
 	public void OnDidDismissInterstitial(ScreenAdProvider provider)
 	{
-		Action<ScreenAdProvider> action = onDidDismissInterstitial;
+		Action<ScreenAdProvider> action = this.onDidDismissInterstitial;
 		if (action != null)
 		{
 			action(provider);
@@ -57,7 +64,7 @@ public abstract class ScreenAdProvider
 
 	public void OnDidShowInterstitial(ScreenAdProvider provider)
 	{
-		Action<ScreenAdProvider> action = onDidShowInterstitial;
+		Action<ScreenAdProvider> action = this.onDidShowInterstitial;
 		if (action != null)
 		{
 			action(provider);
@@ -66,7 +73,7 @@ public abstract class ScreenAdProvider
 
 	public void OnDidClickInterstitial(ScreenAdProvider provider)
 	{
-		Action<ScreenAdProvider> action = onDidClickInterstitial;
+		Action<ScreenAdProvider> action = this.onDidClickInterstitial;
 		if (action != null)
 		{
 			action(provider);
@@ -75,7 +82,7 @@ public abstract class ScreenAdProvider
 
 	public void OnDidFailToShowInterstitial(ScreenAdProvider provider)
 	{
-		Action<ScreenAdProvider> action = onDidFailToShowInterstitial;
+		Action<ScreenAdProvider> action = this.onDidFailToShowInterstitial;
 		if (action != null)
 		{
 			action(provider);

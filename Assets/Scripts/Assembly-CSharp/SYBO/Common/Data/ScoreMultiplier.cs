@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Utility;
 using UnityEngine;
 
@@ -113,6 +114,7 @@ namespace SYBO.Common.Data
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<ValueChangedEventArgs> OnValueChanged;
 
 		public ScoreMultiplier(int multiplierArrayIndex, float[] multiplierArray, float minimumPositiveScoreDeltaToIncreaseMultiplier = 1f)
@@ -170,9 +172,9 @@ namespace SYBO.Common.Data
 
 		private void RaiseOnValueChanged(ValueChangedEventArgs valueChangedEventArgs)
 		{
-			if (OnValueChanged != null)
+			if (this.OnValueChanged != null)
 			{
-				OnValueChanged(this, valueChangedEventArgs);
+				this.OnValueChanged(this, valueChangedEventArgs);
 			}
 		}
 	}

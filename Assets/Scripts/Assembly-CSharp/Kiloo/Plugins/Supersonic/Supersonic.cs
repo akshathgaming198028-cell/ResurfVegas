@@ -1,6 +1,7 @@
 #define ENABLE_ERROR_LOGS
 using System;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Kiloo.Common.Extensions;
 using Kiloo.Plugins.DeviceUtility;
 using Kiloo.Plugins.Supersonic.Internal;
@@ -18,40 +19,58 @@ namespace Kiloo.Plugins.Supersonic
 
 		private static bool _interstitialIsAvailable;
 
+		[method: MethodImpl(32)]
 		public static event Action onRewardedVideoInitSuccess;
 
+		[method: MethodImpl(32)]
 		public static event Action<string> onRewardedVideoInitFail;
 
+		[method: MethodImpl(32)]
 		public static event Action<string> onRewardedVideoShowFail;
 
+		[method: MethodImpl(32)]
 		public static event Action onRewardedVideoAdOpened;
 
+		[method: MethodImpl(32)]
 		public static event Action onRewardedVideoAdClosed;
 
+		[method: MethodImpl(32)]
 		public static event Action<string> onRewardedVideoAdRewarded;
 
+		[method: MethodImpl(32)]
 		public static event Action<bool> onVideoAvailabilityChanged;
 
+		[method: MethodImpl(32)]
 		public static event Action onVideoStart;
 
+		[method: MethodImpl(32)]
 		public static event Action onVideoEnd;
 
+		[method: MethodImpl(32)]
 		public static event Action onInterstitialInitSuccess;
 
+		[method: MethodImpl(32)]
 		public static event Action<string> onInterstitialInitFailed;
 
+		[method: MethodImpl(32)]
 		public static event Action onInterstitialReady;
 
+		[method: MethodImpl(32)]
 		public static event Action<string> onInterstitialLoadFailed;
 
+		[method: MethodImpl(32)]
 		public static event Action onInterstitialOpen;
 
+		[method: MethodImpl(32)]
 		public static event Action onInterstitialClose;
 
+		[method: MethodImpl(32)]
 		public static event Action onInterstitialShowSuccess;
 
+		[method: MethodImpl(32)]
 		public static event Action<string> onInterstitialShowFailed;
 
+		[method: MethodImpl(32)]
 		public static event Action onInterstitialClick;
 
 		[Conditional("ENABLE_ERROR_LOGS")]
@@ -96,79 +115,79 @@ namespace Kiloo.Plugins.Supersonic
 
 		private static void SetupEvents()
 		{
-			_platformBridge.onInterstitialInitSuccess += () =>
+			_platformBridge.onInterstitialInitSuccess += delegate
 			{
-				onInterstitialInitSuccess.SafeInvoke();
+				Supersonic.onInterstitialInitSuccess.SafeInvoke();
 			};
-			_platformBridge.onInterstitialInitFailed += (string obj) =>
+			_platformBridge.onInterstitialInitFailed += delegate(string obj)
 			{
-				onInterstitialInitFailed.SafeInvoke(obj);
+				Supersonic.onInterstitialInitFailed.SafeInvoke(obj);
 			};
-			_platformBridge.onInterstitialClick += () =>
+			_platformBridge.onInterstitialClick += delegate
 			{
-				onInterstitialClick.SafeInvoke();
+				Supersonic.onInterstitialClick.SafeInvoke();
 			};
-			_platformBridge.onInterstitialClose += () =>
+			_platformBridge.onInterstitialClose += delegate
 			{
-				onInterstitialClose.SafeInvoke();
+				Supersonic.onInterstitialClose.SafeInvoke();
 			};
-			_platformBridge.onInterstitialLoadFailed += (string obj) =>
+			_platformBridge.onInterstitialLoadFailed += delegate(string obj)
 			{
-				onInterstitialLoadFailed.SafeInvoke(obj);
+				Supersonic.onInterstitialLoadFailed.SafeInvoke(obj);
 			};
-			_platformBridge.onInterstitialOpen += () =>
+			_platformBridge.onInterstitialOpen += delegate
 			{
-				onInterstitialOpen.SafeInvoke();
+				Supersonic.onInterstitialOpen.SafeInvoke();
 			};
-			_platformBridge.onInterstitialReady += () =>
+			_platformBridge.onInterstitialReady += delegate
 			{
 				_interstitialIsAvailable = true;
-				onInterstitialReady.SafeInvoke();
+				Supersonic.onInterstitialReady.SafeInvoke();
 			};
-			_platformBridge.onInterstitialShowFailed += (string obj) =>
+			_platformBridge.onInterstitialShowFailed += delegate(string obj)
 			{
-				onInterstitialShowFailed.SafeInvoke(obj);
+				Supersonic.onInterstitialShowFailed.SafeInvoke(obj);
 			};
-			_platformBridge.onInterstitialShowSuccess += () =>
+			_platformBridge.onInterstitialShowSuccess += delegate
 			{
-				onInterstitialShowSuccess.SafeInvoke();
+				Supersonic.onInterstitialShowSuccess.SafeInvoke();
 			};
-			_platformBridge.onRewardedVideoAdClosed += () =>
+			_platformBridge.onRewardedVideoAdClosed += delegate
 			{
-				onRewardedVideoAdClosed.SafeInvoke();
+				Supersonic.onRewardedVideoAdClosed.SafeInvoke();
 			};
-			_platformBridge.onRewardedVideoAdOpened += () =>
+			_platformBridge.onRewardedVideoAdOpened += delegate
 			{
-				onRewardedVideoAdOpened.SafeInvoke();
+				Supersonic.onRewardedVideoAdOpened.SafeInvoke();
 			};
-			_platformBridge.onRewardedVideoAdRewarded += (string obj) =>
+			_platformBridge.onRewardedVideoAdRewarded += delegate(string obj)
 			{
-				onRewardedVideoAdRewarded.SafeInvoke(obj);
+				Supersonic.onRewardedVideoAdRewarded.SafeInvoke(obj);
 			};
-			_platformBridge.onRewardedVideoInitFail += (string obj) =>
+			_platformBridge.onRewardedVideoInitFail += delegate(string obj)
 			{
-				onRewardedVideoInitFail.SafeInvoke(obj);
+				Supersonic.onRewardedVideoInitFail.SafeInvoke(obj);
 			};
-			_platformBridge.onRewardedVideoInitSuccess += () =>
+			_platformBridge.onRewardedVideoInitSuccess += delegate
 			{
-				onRewardedVideoInitSuccess.SafeInvoke();
+				Supersonic.onRewardedVideoInitSuccess.SafeInvoke();
 			};
-			_platformBridge.onRewardedVideoShowFail += (string obj) =>
+			_platformBridge.onRewardedVideoShowFail += delegate(string obj)
 			{
-				onRewardedVideoShowFail.SafeInvoke(obj);
+				Supersonic.onRewardedVideoShowFail.SafeInvoke(obj);
 			};
-			_platformBridge.onVideoAvailabilityChanged += (bool obj) =>
+			_platformBridge.onVideoAvailabilityChanged += delegate(bool obj)
 			{
 				_rewardedVideoIsAvailable = obj;
-				onVideoAvailabilityChanged.SafeInvoke(obj);
+				Supersonic.onVideoAvailabilityChanged.SafeInvoke(obj);
 			};
-			_platformBridge.onVideoStart += () =>
+			_platformBridge.onVideoStart += delegate
 			{
-				onVideoStart.SafeInvoke();
+				Supersonic.onVideoStart.SafeInvoke();
 			};
-			_platformBridge.onVideoEnd += () =>
+			_platformBridge.onVideoEnd += delegate
 			{
-				onVideoEnd.SafeInvoke();
+				Supersonic.onVideoEnd.SafeInvoke();
 			};
 		}
 

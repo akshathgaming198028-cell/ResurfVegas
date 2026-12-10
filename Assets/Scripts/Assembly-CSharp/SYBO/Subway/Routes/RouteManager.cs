@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Kiloo.Events;
 using SYBO.Common.Components.Singleton;
 using SYBO.Common.Exceptions;
@@ -254,10 +255,13 @@ namespace SYBO.Subway.Routes
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<RouteCreatedEventArgs> OnRouteCreated;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<CharacterRouteChangedEventArgs> OnCharacterRouteChanged;
 
+		[method: MethodImpl(32)]
 		public event EventHandler<RouteTransitionEventArgs> OnRouteTransitionStarted;
 
 		protected override void Initialize()
@@ -361,7 +365,7 @@ namespace SYBO.Subway.Routes
 		private void UpdateRoutes(float characterPositionZ)
 		{
 			RouteType routeType = EvaluateAlternateRouteOffer(characterPositionZ, _mainRoute.Builder.SpawnedLeadingEdgeWorldZ);
-			if (routeType != RouteType.None)
+			if (routeType != 0)
 			{
 				CreateRouteTransition(routeType);
 			}
@@ -470,9 +474,9 @@ namespace SYBO.Subway.Routes
 				alternateRoute.Builder.OnCompletedLayingSections += AlternateRouteBuilder_OnCompletedLayingSections;
 			}
 			_routeCollection.Add(route);
-			if (OnRouteCreated != null)
+			if (this.OnRouteCreated != null)
 			{
-				OnRouteCreated(this, new RouteCreatedEventArgs(route));
+				this.OnRouteCreated(this, new RouteCreatedEventArgs(route));
 			}
 			return route;
 		}
@@ -519,10 +523,10 @@ namespace SYBO.Subway.Routes
 		public void StartRouteTransition(Route targetRoute)
 		{
 			targetRoute.CharacterStartEntryTransition(_characterRoute, targetRoute);
-			if (OnRouteTransitionStarted != null)
+			if (this.OnRouteTransitionStarted != null)
 			{
 				RouteTransitionEventArgs e = new RouteTransitionEventArgs(CharacterRoute, targetRoute.Type, targetRoute);
-				OnRouteTransitionStarted(this, e);
+				this.OnRouteTransitionStarted(this, e);
 			}
 		}
 
@@ -610,9 +614,9 @@ namespace SYBO.Subway.Routes
 
 		private void RaiseOnCharacterRouteChanged(object sender, CharacterRouteChangedEventArgs args)
 		{
-			if (OnCharacterRouteChanged != null)
+			if (this.OnCharacterRouteChanged != null)
 			{
-				OnCharacterRouteChanged(this, args);
+				this.OnCharacterRouteChanged(this, args);
 			}
 		}
 

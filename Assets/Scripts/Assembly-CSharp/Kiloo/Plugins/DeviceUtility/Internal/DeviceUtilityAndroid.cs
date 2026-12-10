@@ -159,7 +159,7 @@ namespace Kiloo.Plugins.DeviceUtility.Internal
 			int num = 0;
 			if (onDismissed != null)
 			{
-				Action<int> deposit = (int buttonPressedIndex) =>
+				Action<int> deposit = delegate(int buttonPressedIndex)
 				{
 					switch (buttonPressedIndex)
 					{

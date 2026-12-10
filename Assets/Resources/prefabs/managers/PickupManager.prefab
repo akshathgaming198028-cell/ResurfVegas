@@ -1,14 +1,25 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &147589
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 1262378303778742}
+  m_IsPrefabParent: 1
+--- !u!1 &1262378303778742
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 479954}
-  - 114: {fileID: 11409266}
+  - 4: {fileID: 4569556514677605}
+  - 114: {fileID: 114898482083228364}
   m_Layer: 0
   m_Name: PickupManager
   m_TagString: Untagged
@@ -16,24 +27,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &479954
+--- !u!4 &4569556514677605
 Transform:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1262378303778742}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
---- !u!114 &11409266
+--- !u!114 &114898482083228364
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
+  m_GameObject: {fileID: 1262378303778742}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8203c62ce857d6ede747046241419e2, type: 3}
@@ -46,11 +57,11 @@ MonoBehaviour:
   _willDebugLogPickerData: 0
   _willDebugLogBadCollisions: 1
   _willRewardUponPickupCollected: 1
-  _pickupSpawnPointPrefab: {fileID: 147589, guid: c714225d963d5414f85b07f94ee93b98, type: 2}
+  _pickupSpawnPointPrefab: {fileID: 1149314576686099, guid: 04bcf5f67d0811041922dbc3327d2494, type: 2}
   _spawnDistanceMinToGameStart: 250
   _pickupDataList:
   - _pickupType: 1
-    _pickupIconPrefab: {fileID: 147589, guid: 0e089a6b4b607dc48bbf273da33a0723, type: 2}
+    _pickupIconPrefab: {fileID: 1336439351985445, guid: 24c60905d6b88c949ba79a92005f402a, type: 2}
     _pickupEnabledState: 0
     _spawnPointDifficulty: -3
     _spawnPointHeight: -1
@@ -58,7 +69,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 600
     _spawnWeight: 0.02
   - _pickupType: 2
-    _pickupIconPrefab: {fileID: 147589, guid: f4746734197862e4b8d7296141ac9a37, type: 2}
+    _pickupIconPrefab: {fileID: 1705107742407839, guid: 73d790415a226464cb7b885e7ba135ff, type: 2}
     _pickupEnabledState: 0
     _spawnPointDifficulty: 1
     _spawnPointHeight: -1
@@ -66,7 +77,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _spawnWeight: 0.29
   - _pickupType: 4
-    _pickupIconPrefab: {fileID: 147589, guid: a5c8b42f83bf2034488ba0262bd6c5e9, type: 2}
+    _pickupIconPrefab: {fileID: 1094554790227610, guid: f06f71c19eed7e84b99acd89dfcc3e08, type: 2}
     _pickupEnabledState: 0
     _spawnPointDifficulty: 1
     _spawnPointHeight: -1
@@ -74,7 +85,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _spawnWeight: 0.26
   - _pickupType: 8
-    _pickupIconPrefab: {fileID: 147589, guid: a4502fc042bc5c34d851cca3ef9408d9, type: 2}
+    _pickupIconPrefab: {fileID: 1792718243986874, guid: e209f89bde281d243b9ccdc4ce2b083a, type: 2}
     _pickupEnabledState: 0
     _spawnPointDifficulty: 1
     _spawnPointHeight: -1
@@ -82,7 +93,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 1000
     _spawnWeight: 0.14
   - _pickupType: 16
-    _pickupIconPrefab: {fileID: 147589, guid: 3b0641be85969f749a85c26e1af3ad04, type: 2}
+    _pickupIconPrefab: {fileID: 1824876812940052, guid: ee2409655498af84196a53e5fcfaaccc, type: 2}
     _pickupEnabledState: 0
     _spawnPointDifficulty: 1
     _spawnPointHeight: -1
@@ -90,7 +101,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 8000
     _spawnWeight: 0.18
   - _pickupType: 32
-    _pickupIconPrefab: {fileID: 147589, guid: 5ea038ff5d7a03b478239b7750523830, type: 2}
+    _pickupIconPrefab: {fileID: 1610599194770764, guid: eeedcbe8be2ff384f938bcf1c03dd387, type: 2}
     _pickupEnabledState: 0
     _spawnPointDifficulty: 1
     _spawnPointHeight: -1
@@ -98,7 +109,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _spawnWeight: 0.29
   - _pickupType: 64
-    _pickupIconPrefab: {fileID: 147589, guid: 8513f22d7ce5ea44f8e8564343f3b7dd, type: 2}
+    _pickupIconPrefab: {fileID: 1961812226120819, guid: 40698eddec2f4af47a81f06afdf79edd, type: 2}
     _pickupEnabledState: 2
     _spawnPointDifficulty: 1
     _spawnPointHeight: -1
@@ -106,7 +117,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _spawnWeight: 0.23
   - _pickupType: 128
-    _pickupIconPrefab: {fileID: 147589, guid: e9841ea31e31d694a9f352192be3fc27, type: 2}
+    _pickupIconPrefab: {fileID: 1987152295347480, guid: 0d53dfc90864f1b4faaeb869077f0076, type: 2}
     _pickupEnabledState: 2
     _spawnPointDifficulty: -1
     _spawnPointHeight: -1
@@ -114,7 +125,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 1000
     _spawnWeight: 0.25
   - _pickupType: 256
-    _pickupIconPrefab: {fileID: 147589, guid: af2e63adf70b25940885f30ff7d0446c, type: 2}
+    _pickupIconPrefab: {fileID: 1157207821020551, guid: fce86a0b41f50404eaf5894d641abfba, type: 2}
     _pickupEnabledState: 2
     _spawnPointDifficulty: -2
     _spawnPointHeight: -1
@@ -122,7 +133,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _spawnWeight: 1
   - _pickupType: 512
-    _pickupIconPrefab: {fileID: 147589, guid: 12b07abcb93099c438543c90bce9499d, type: 2}
+    _pickupIconPrefab: {fileID: 1677755940974506, guid: c1201da392bf8b544a62c0aa3381af18, type: 2}
     _pickupEnabledState: 2
     _spawnPointDifficulty: -2
     _spawnPointHeight: -1
@@ -130,7 +141,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _spawnWeight: 1
   - _pickupType: 1024
-    _pickupIconPrefab: {fileID: 147589, guid: aa66ecd7b739a5d4092ae79ee85f02d3, type: 2}
+    _pickupIconPrefab: {fileID: 1514416815969510, guid: 49b59ca2006547145bdda7f6da095719, type: 2}
     _pickupEnabledState: 2
     _spawnPointDifficulty: -3
     _spawnPointHeight: -1
@@ -138,7 +149,7 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 1000
     _spawnWeight: 1
   - _pickupType: 2048
-    _pickupIconPrefab: {fileID: 147589, guid: 23739515e37f45641b26083fc9bd7080, type: 2}
+    _pickupIconPrefab: {fileID: 1173037616159480, guid: aef024a9aa3021d419e54854311979f4, type: 2}
     _pickupEnabledState: 2
     _spawnPointDifficulty: -1
     _spawnPointHeight: -1
@@ -188,14 +199,3 @@ MonoBehaviour:
     _spawnDistanceMinToPrevious: 0
     _probabilityToSpawn: 0.5
     _executionOrder: 0
---- !u!1001 &100100000
-Prefab:
-  serializedVersion: 2
-  m_ObjectHideFlags: 1
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-  m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 147589}
-  m_IsPrefabParent: 1

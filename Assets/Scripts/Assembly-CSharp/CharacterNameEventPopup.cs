@@ -257,7 +257,7 @@ public class CharacterNameEventPopup : UIScreen
 			return;
 		}
 		int lastSelectedThemeForCharacterType = _characterNameEventManager.GetLastSelectedThemeForCharacterType(characterType);
-		CharacterModelPreviewFactory.Instance.GetCharacterEventScreenModel(characterType.ToString(), lastSelectedThemeForCharacterType, (CharacterScreenController currentCharacterModelController) =>
+		CharacterModelPreviewFactory.Instance.GetCharacterEventScreenModel(characterType.ToString(), lastSelectedThemeForCharacterType, delegate(CharacterScreenController currentCharacterModelController)
 		{
 			if (currentCharacterModelController == null)
 			{
@@ -446,7 +446,7 @@ public class CharacterNameEventPopup : UIScreen
 	private IEnumerator AnimateScrollBar(HorizontalScrollDirections direction, float amount, float speedFactor)
 	{
 		float animationLerpFactor = 0f;
-		float temporaryX = 0f;
+		float temporaryX2 = 0f;
 		Transform characterScrollTrans = characterScrollAnchor.transform;
 		Vector3 characterScrollLocalPosition = characterScrollTrans.localPosition;
 		float startValue = characterScrollLocalPosition.x;
@@ -458,8 +458,8 @@ public class CharacterNameEventPopup : UIScreen
 		while (animationLerpFactor < 1f)
 		{
 			animationLerpFactor += Time.deltaTime * speedFactor;
-			temporaryX = Mathf.Lerp(startValue, endValue, animationLerpFactor);
-			characterScrollTrans.localPosition = new Vector3(temporaryX, characterScrollLocalPosition.y, characterScrollLocalPosition.z);
+			temporaryX2 = Mathf.Lerp(startValue, endValue, animationLerpFactor);
+			characterScrollTrans.localPosition = new Vector3(temporaryX2, characterScrollLocalPosition.y, characterScrollLocalPosition.z);
 			yield return null;
 		}
 		if (skipButtonCollider != null)
@@ -471,8 +471,8 @@ public class CharacterNameEventPopup : UIScreen
 	private IEnumerator AnimateCharacter(CharacterScreenController characterController, float scaleStartValue, float scaleEndValue, float positionStartValue, float positionEndValue, float freezeStart, float freezeEnd, float speedFactor)
 	{
 		float animationLerpFactor = 0f;
-		float newScale = 0f;
-		float newYPosition = 0f;
+		float newScale2 = 0f;
+		float newYPosition2 = 0f;
 		if (characterController != null)
 		{
 			Transform characterModelTrans = characterController.transform;
@@ -481,10 +481,10 @@ public class CharacterNameEventPopup : UIScreen
 			{
 				animationLerpFactor += Time.deltaTime * speedFactor;
 				characterController.Freeze = Mathf.Lerp(freezeStart, freezeEnd, animationLerpFactor);
-				newScale = Mathf.Lerp(scaleStartValue, scaleEndValue, animationLerpFactor);
-				newYPosition = Mathf.Lerp(positionStartValue, positionEndValue, animationLerpFactor);
-				characterModelTrans.localScale = new Vector3(newScale, newScale, newScale);
-				characterModelTrans.localPosition = new Vector3(characterModelPosition.x, newYPosition, characterModelPosition.z);
+				newScale2 = Mathf.Lerp(scaleStartValue, scaleEndValue, animationLerpFactor);
+				newYPosition2 = Mathf.Lerp(positionStartValue, positionEndValue, animationLerpFactor);
+				characterModelTrans.localScale = new Vector3(newScale2, newScale2, newScale2);
+				characterModelTrans.localPosition = new Vector3(characterModelPosition.x, newYPosition2, characterModelPosition.z);
 				yield return null;
 			}
 			characterController.Freeze = freezeEnd;

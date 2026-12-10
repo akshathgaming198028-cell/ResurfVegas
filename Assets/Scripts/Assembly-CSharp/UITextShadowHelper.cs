@@ -23,13 +23,13 @@ public class UITextShadowHelper : MonoBehaviour
 
 	private void Awake()
 	{
-		_frontLabel = gameObject.GetComponent<UILabel>();
-		_frontTransform = transform;
+		_frontLabel = base.gameObject.GetComponent<UILabel>();
+		_frontTransform = base.transform;
 		if (shadowLabel != null)
 		{
 			_shadowTransform = shadowLabel.cachedTransform;
 			shadowLabel.depth = _frontLabel.depth - 1;
-			shadowLabel.gameObject.name = name + "Shadow";
+			shadowLabel.gameObject.name = base.name + "Shadow";
 		}
 	}
 
@@ -67,9 +67,9 @@ public class UITextShadowHelper : MonoBehaviour
 			{
 				shadowLabel.depth = _frontLabel.depth - 1;
 			}
-			if (shadowLabel.gameObject.name != name + "Shadow")
+			if (shadowLabel.gameObject.name != base.name + "Shadow")
 			{
-				shadowLabel.gameObject.name = name + "Shadow";
+				shadowLabel.gameObject.name = base.name + "Shadow";
 			}
 			if (DeviceInfo.Instance.isHighres || fakeHD)
 			{
@@ -86,15 +86,15 @@ public class UITextShadowHelper : MonoBehaviour
 	{
 		if (_frontLabel == shadowLabel)
 		{
-			SDebug.LogError("front and shadow label are the same!", gameObject);
+			SDebug.LogError("front and shadow label are the same!", base.gameObject);
 			shadowLabel = null;
 		}
 		if (updateDynamically)
 		{
 			if (_shadowTransform == null)
 			{
-				_frontLabel = gameObject.GetComponent<UILabel>();
-				_frontTransform = transform;
+				_frontLabel = base.gameObject.GetComponent<UILabel>();
+				_frontTransform = base.transform;
 				_shadowTransform = shadowLabel.cachedTransform;
 			}
 			UpdateText();

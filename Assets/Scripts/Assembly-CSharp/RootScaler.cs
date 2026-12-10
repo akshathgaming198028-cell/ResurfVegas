@@ -7,7 +7,7 @@ public class RootScaler : MonoBehaviour
 
 	private void Awake()
 	{
-		myUIRoot = gameObject.GetComponent<UIRoot>();
+		myUIRoot = base.gameObject.GetComponent<UIRoot>();
 		if (UIScreen.IsScreenHeightOutOfProportion())
 		{
 			float num = Screen.height;

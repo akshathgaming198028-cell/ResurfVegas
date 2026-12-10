@@ -56,7 +56,7 @@ namespace TopRun.Internal
 
 		public const double DEFAULT_CHALLENGERS_PERIOD_NORMALIZED_START = 0.5;
 
-		public const double DEFAULT_CHALLENGERS_PERIOD_NORMALIZED_END = 2925.0 / 4095.0;
+		public const double DEFAULT_CHALLENGERS_PERIOD_NORMALIZED_END = 0.7142857142857143;
 
 		public const string ONLINESETTINGS_KEY_STRANGER_AMOUNT = "toprun_stranger_amount";
 

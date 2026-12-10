@@ -45,7 +45,7 @@ public class SlideinPowerupButton : UIButtonSender
 	{
 		if (_powerupNumber == -1)
 		{
-			SDebug.LogError(name + " was used without being initialized", this);
+			SDebug.LogError(base.name + " was used without being initialized", this);
 			return;
 		}
 		if (isPressed)
@@ -70,7 +70,7 @@ public class SlideinPowerupButton : UIButtonSender
 		SingletonMonobehavior<InputManager>.Instance.WasButtonClicked = true;
 		if (_powerupNumber == -1)
 		{
-			SDebug.LogError(name + " was used without being initialized", this);
+			SDebug.LogError(base.name + " was used without being initialized", this);
 		}
 		else
 		{

@@ -81,8 +81,8 @@ public class DoubleCoinUpgradeHelper : DiscountButton
 					{
 						if (item.name == "000")
 						{
-							transform.parent = item;
-							transform.localPosition = new Vector3(0f, -75f, 0f);
+							base.transform.parent = item;
+							base.transform.localPosition = new Vector3(0f, -75f, 0f);
 						}
 					}
 					return;
@@ -90,9 +90,9 @@ public class DoubleCoinUpgradeHelper : DiscountButton
 			}
 			doubleCoinVersion = "com.kiloo.subways.doublecoins";
 			ShowNoDiscount("com.kiloo.subways.doublecoins", string.Empty);
-			if (transform.parent.name == "000")
+			if (base.transform.parent.name == "000")
 			{
-				transform.parent = transform.parent.parent;
+				base.transform.parent = base.transform.parent.parent;
 			}
 		}
 	}

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class Settings : MonoBehaviour
@@ -52,7 +53,7 @@ public class Settings : MonoBehaviour
 		{
 			_optionTopRunChallengers = value;
 			PlayerPrefs.SetInt("OPTION_TOPRUNCHALLENGERS", _optionTopRunChallengers ? 1 : 0);
-			Action<bool> onTopRunChallengerSettingChanged = OnTopRunChallengerSettingChanged;
+			Action<bool> onTopRunChallengerSettingChanged = Settings.OnTopRunChallengerSettingChanged;
 			if (onTopRunChallengerSettingChanged != null)
 			{
 				onTopRunChallengerSettingChanged(value);
@@ -103,6 +104,7 @@ public class Settings : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public static event Action<bool> OnTopRunChallengerSettingChanged;
 
 	private void Awake()

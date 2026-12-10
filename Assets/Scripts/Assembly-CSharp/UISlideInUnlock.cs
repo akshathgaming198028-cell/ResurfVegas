@@ -4,7 +4,7 @@ public class UISlideInUnlock : UISlideIn
 
 	public void SetupSlideInUnlock(string message)
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		UnlockName.text = message;
 		SlideIn();
 	}

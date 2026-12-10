@@ -35,15 +35,15 @@ public class UIScreen : MonoBehaviour
 		AdjustToResolution();
 		for (int i = 0; i < dynamicallyLoadedElements.Length; i++)
 		{
-			NGUITools.AddChild(gameObject, dynamicallyLoadedElements[i]);
+			NGUITools.AddChild(base.gameObject, dynamicallyLoadedElements[i]);
 		}
 	}
 
 	public virtual void Show()
 	{
-		gameObject.SetActive(true);
+		base.gameObject.SetActive(true);
 		_isActive = true;
-		string flurryScreenName = UIScreens.GetFlurryScreenName(gameObject.name);
+		string flurryScreenName = UIScreens.GetFlurryScreenName(base.gameObject.name);
 		if (flurryScreenName != string.Empty)
 		{
 			Flurry.LogEvent(flurryScreenName);
@@ -57,7 +57,7 @@ public class UIScreen : MonoBehaviour
 
 	public virtual void Hide()
 	{
-		gameObject.SetActive(false);
+		base.gameObject.SetActive(false);
 		_isActive = false;
 	}
 

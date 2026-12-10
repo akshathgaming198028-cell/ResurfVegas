@@ -70,14 +70,7 @@ public static class CachedLeaderboard
 			{
 				string key = num.ToString();
 				string text = friend.name + "," + friend.score + "," + friend.games;
-				if (friend.fbProfile == null)
-				{
-					text = ((friend.gcProfile == null) ? (text + "," + OfflineProfile.ProfileOrigin.Facebook) : (text + "," + OfflineProfile.ProfileOrigin.GameCenter));
-				}
-				else
-				{
-					text = text + "," + OfflineProfile.ProfileOrigin.Facebook;
-				}
+				text = ((friend.fbProfile == null) ? ((friend.gcProfile == null) ? (text + "," + OfflineProfile.ProfileOrigin.Facebook) : (text + "," + OfflineProfile.ProfileOrigin.GameCenter)) : (text + "," + OfflineProfile.ProfileOrigin.Facebook));
 				dictionary.Add(key, text);
 				num++;
 			}
@@ -141,7 +134,7 @@ public static class CachedLeaderboard
 			Friend[] array2 = array;
 			foreach (Friend friend in array2)
 			{
-				if (friend.offlineProfile.origin != OfflineProfile.ProfileOrigin.Facebook)
+				if (friend.offlineProfile.origin != 0)
 				{
 					list.Add(friend);
 				}

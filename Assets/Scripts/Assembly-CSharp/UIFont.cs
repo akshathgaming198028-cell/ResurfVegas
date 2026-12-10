@@ -365,7 +365,7 @@ public class UIFont : MonoBehaviour
 				mSprite = mAtlas.GetSprite(mFont.spriteName);
 				if (mSprite == null)
 				{
-					mSprite = mAtlas.GetSprite(name);
+					mSprite = mAtlas.GetSprite(base.name);
 				}
 				if (mSprite == null)
 				{

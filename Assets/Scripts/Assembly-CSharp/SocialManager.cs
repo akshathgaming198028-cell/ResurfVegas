@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 using JetBrains.Annotations;
 using Kiloo.Common.Utility;
@@ -367,6 +368,7 @@ public class SocialManager : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event Action<bool> onRegisterUserCompleted;
 
 	public void AddFacebookPictureDownloadedHandler(Action<FacebookProfile> handler)
@@ -478,14 +480,14 @@ public class SocialManager : MonoBehaviour
 		int relation = friend.relation;
 		if ((relation & 1) == 1)
 		{
-			StartCoroutine(DownloadPictureForProfile(friend.fbProfile, SocialPictureSize.Large, (FacebookProfile profile, Texture2D texture) =>
+			StartCoroutine(DownloadPictureForProfile(friend.fbProfile, SocialPictureSize.Large, delegate(FacebookProfile profile, Texture2D texture)
 			{
 				handler(friend, texture);
 			}));
 		}
 		else if ((relation & 2) == 2)
 		{
-			StartCoroutine(SocialManagerIOS.instance.DownloadPictureForProfile(friend.gcProfile, SocialPictureSize.Large, (GameCenterProfile Profiler, Texture2D texture) =>
+			StartCoroutine(SocialManagerIOS.instance.DownloadPictureForProfile(friend.gcProfile, SocialPictureSize.Large, delegate(GameCenterProfile Profiler, Texture2D texture)
 			{
 				handler(friend, texture);
 			}));
@@ -517,7 +519,7 @@ public class SocialManager : MonoBehaviour
 		if (_friends != null)
 		{
 			_friends.RemoveAll((Friend item) => item.gcProfile != null && item.fbProfile == null);
-			_friends.ForEach((Friend item) =>
+			_friends.ForEach(delegate(Friend item)
 			{
 				item.gcProfile = null;
 			});
@@ -545,7 +547,7 @@ public class SocialManager : MonoBehaviour
 					id = localPlayer.playerID,
 					refreshedTime = DateTime.Now
 				};
-				GameCenter.LoadPhoto(localPlayer.playerID, GameCenter.PhotoSize.Small, 50, 50, (string playerID, Texture2D photo, string photoError) =>
+				GameCenter.LoadPhoto(localPlayer.playerID, GameCenter.PhotoSize.Small, 50, 50, delegate(string playerID, Texture2D photo, string photoError)
 				{
 					if (_gcProfile != null)
 					{
@@ -685,7 +687,7 @@ public class SocialManager : MonoBehaviour
 		if (_friends != null)
 		{
 			_friends.RemoveAll((Friend item) => item.gcProfile == null && item.fbProfile != null);
-			_friends.ForEach((Friend item) =>
+			_friends.ForEach(delegate(Friend item)
 			{
 				item.fbProfile = null;
 			});
@@ -804,11 +806,11 @@ public class SocialManager : MonoBehaviour
 		FacebookSession fbSession = FacebookSession.instance;
 		check.state = FacebookPermissionCheckState.Waiting;
 		FacebookPermissionCheck check2 = default(FacebookPermissionCheck);
-		fbSession.GraphRequest("me/permissions", new Dictionary<string, object>(), HttpMethod.GET, (IDictionary<string, object> result, FacebookError error, bool isFromCache) =>
+		fbSession.GraphRequest("me/permissions", new Dictionary<string, object>(), HttpMethod.GET, delegate(IDictionary<string, object> result, FacebookError error, bool isFromCache)
 		{
 			try
 			{
-				if (check2.state != FacebookPermissionCheckState.Waiting)
+				if (check2.state != 0)
 				{
 					return;
 				}
@@ -945,13 +947,13 @@ public class SocialManager : MonoBehaviour
 		if (permissionsCheck.state == FacebookPermissionCheckState.Missing)
 		{
 			bool statusDidChange = false;
-			FacebookSession.StatusChangedHandler statusChangedHandler = null;
-			statusChangedHandler = (FacebookSession.State status, FacebookError error) =>
+			FacebookSession.StatusChangedHandler statusChangedHandler2 = null;
+			statusChangedHandler2 = delegate
 			{
-				FacebookSession.statusChangedEvent -= statusChangedHandler;
+				FacebookSession.statusChangedEvent -= statusChangedHandler2;
 				statusDidChange = true;
 			};
-			FacebookSession.statusChangedEvent += statusChangedHandler;
+			FacebookSession.statusChangedEvent += statusChangedHandler2;
 			fbSession.RequestNewReadPermissions(string.Join(",", requiredPermissions));
 			ResetTimeLeft(out lastRealTime, out timeLeftBeforeGivingUp);
 			while (!statusDidChange)
@@ -985,7 +987,7 @@ public class SocialManager : MonoBehaviour
 		}
 		ResetTimeLeft(out lastRealTime, out timeLeftBeforeGivingUp);
 		Action<bool> onComplete2 = default(Action<bool>);
-		fbSession.GraphRequest("me", new Dictionary<string, object> { { "fields", "id,name,first_name" } }, HttpMethod.GET, (IDictionary<string, object> result, FacebookError error, bool isFromCache) =>
+		fbSession.GraphRequest("me", new Dictionary<string, object> { { "fields", "id,name,first_name" } }, HttpMethod.GET, delegate(IDictionary<string, object> result, FacebookError error, bool isFromCache)
 		{
 			if (!(timeLeftBeforeGivingUp <= 0f))
 			{
@@ -1017,7 +1019,7 @@ public class SocialManager : MonoBehaviour
 							"limit",
 							value2.ToString(CultureInfo.InvariantCulture)
 						}
-					}, HttpMethod.GET, (IDictionary<string, object> friendsResult, FacebookError friendsError, bool friendsIsFromCache) =>
+					}, HttpMethod.GET, delegate(IDictionary<string, object> friendsResult, FacebookError friendsError, bool friendsIsFromCache)
 					{
 						if (timeLeftBeforeGivingUp <= 0f)
 						{
@@ -1173,7 +1175,7 @@ public class SocialManager : MonoBehaviour
 			dictionary.Add("picture", "http://hoodrunner.kiloo.com/fblogo_transylvania2016.png");
 			dictionary.Add("caption", Strings.Get(StringID.FACEBOOK_RECOMMEND_CAPTION));
 			Dictionary<string, object> parameters = dictionary;
-			FacebookSession.instance.ShowDialog("feed", parameters, (IDictionary<string, object> result, FacebookError error) =>
+			FacebookSession.instance.ShowDialog("feed", parameters, delegate(IDictionary<string, object> result, FacebookError error)
 			{
 				if (result != null && result.ContainsKey("post_id"))
 				{
@@ -1208,23 +1210,7 @@ public class SocialManager : MonoBehaviour
 				}
 				list.Sort((Friend x, Friend y) => y.score - x.score);
 			}
-			string value;
-			if (list == null || list.Count == 0)
-			{
-				value = "I just scored " + PlayerInfo.Instance.HighestScore + " points dodging trains in Subway Surfers on my " + GetDeviceTypeString() + ". Check it out!";
-			}
-			else if (list.Count == 1)
-			{
-				value = "I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName;
-			}
-			else if (list.Count == 2)
-			{
-				value = "I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName + " and " + list[1].fbProfile.fullName;
-			}
-			else
-			{
-				value = ((list.Count != 3) ? ("I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName + ", " + list[1].fbProfile.fullName + " and " + (list.Count - 2) + " others") : ("I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName + ", " + list[1].fbProfile.fullName + " and " + list[2].fbProfile.fullName));
-			}
+			string value = ((list == null || list.Count == 0) ? ("I just scored " + PlayerInfo.Instance.HighestScore + " points dodging trains in Subway Surfers on my " + GetDeviceTypeString() + ". Check it out!") : ((list.Count == 1) ? ("I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName) : ((list.Count == 2) ? ("I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName + " and " + list[1].fbProfile.fullName) : ((list.Count != 3) ? ("I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName + ", " + list[1].fbProfile.fullName + " and " + (list.Count - 2) + " others") : ("I just scored " + PlayerInfo.Instance.HighestScore + " points in Subway Surfers on my " + GetDeviceTypeString() + " and beat " + list[0].fbProfile.fullName + ", " + list[1].fbProfile.fullName + " and " + list[2].fbProfile.fullName)))));
 			FacebookSession.instance.ShowDialog("feed", new Dictionary<string, object>
 			{
 				{ "link", "http://redirect.kiloo.com/subwayapp.php" },
@@ -1232,7 +1218,7 @@ public class SocialManager : MonoBehaviour
 				{ "picture", "http://hoodrunner.kiloo.com/fblogo_transylvania2016.png" },
 				{ "caption", value },
 				{ "description", "Download Subway Surfers now" }
-			}, (IDictionary<string, object> result, FacebookError error) =>
+			}, delegate(IDictionary<string, object> result, FacebookError error)
 			{
 				if (result.ContainsKey("post_id"))
 				{
@@ -1261,7 +1247,7 @@ public class SocialManager : MonoBehaviour
 			LogError("facebook profile was null in DownloadFacebookPictures!");
 			yield break;
 		}
-		string url = ((pictureSize != SocialPictureSize.Normal) ? ("http://graph.facebook.com/" + profile.id + "/picture?width=300&height=300") : ("http://graph.facebook.com/" + profile.id + "/picture?type=square"));
+		string url = ((pictureSize != 0) ? ("http://graph.facebook.com/" + profile.id + "/picture?width=300&height=300") : ("http://graph.facebook.com/" + profile.id + "/picture?type=square"));
 		WWW www = new WWW(url);
 		yield return www;
 		if (www.error != null)
@@ -1289,18 +1275,18 @@ public class SocialManager : MonoBehaviour
 	{
 		int downloadFacebookPicturesContext = ++_downloadFacebookPicturesContext;
 		List<FacebookProfile> profiles = new List<FacebookProfile>(fbProfiles.Count);
-		foreach (FacebookProfile profile in fbProfiles.Values)
+		foreach (FacebookProfile profile2 in fbProfiles.Values)
 		{
-			if (profile.image == null)
+			if (profile2.image == null)
 			{
-				profiles.Add(profile);
+				profiles.Add(profile2);
 			}
 		}
-		foreach (FacebookProfile profile2 in profiles)
+		foreach (FacebookProfile profile in profiles)
 		{
-			if (profile2 != null)
+			if (profile != null)
 			{
-				yield return StartCoroutine(DownloadPictureForProfile(profile2, SocialPictureSize.Normal, OnDownloadedFacebookPicture));
+				yield return StartCoroutine(DownloadPictureForProfile(profile, SocialPictureSize.Normal, OnDownloadedFacebookPicture));
 				while (pausePhotoDownloading && downloadFacebookPicturesContext == _downloadFacebookPicturesContext)
 				{
 					yield return null;
@@ -1321,13 +1307,13 @@ public class SocialManager : MonoBehaviour
 		}
 		if (ShouldRegisterUser())
 		{
-			RegisterUser((bool success) =>
+			RegisterUser(delegate
 			{
 			});
 		}
 		if (ShouldConsolidateFriends())
 		{
-			ConsolidateFriends((bool success) =>
+			ConsolidateFriends(delegate(bool success)
 			{
 				if (success)
 				{
@@ -1358,9 +1344,9 @@ public class SocialManager : MonoBehaviour
 	{
 		if (PlayerPrefs.HasKey("socmanlastregtime"))
 		{
-			string text = PlayerPrefs.GetString("socmanlastregtime");
+			string @string = PlayerPrefs.GetString("socmanlastregtime");
 			long result;
-			if (long.TryParse(text, out result))
+			if (long.TryParse(@string, out result))
 			{
 				DateTime dateTime = new DateTime(result);
 				int value = OnlineSettings.instance.GetValue("social_register_min_seconds", 3600);
@@ -1381,14 +1367,14 @@ public class SocialManager : MonoBehaviour
 				{
 					return true;
 				}
-				string text2 = PlayerPrefs.GetString("socmanlastregdata", string.Empty);
-				if (text2 != registerUserData)
+				string string2 = PlayerPrefs.GetString("socmanlastregdata", string.Empty);
+				if (string2 != registerUserData)
 				{
 					return true;
 				}
 				return false;
 			}
-			LogError("SocialManager.ShouldRegisterUser() Invalid ticks in playerprefs: " + text);
+			LogError("SocialManager.ShouldRegisterUser() Invalid ticks in playerprefs: " + @string);
 			return true;
 		}
 		return true;
@@ -1592,7 +1578,7 @@ public class SocialManager : MonoBehaviour
 		AddFacebookPictureDownloadedHandler(OnFacebookPhotoDownloaded);
 		if (Application.platform == RuntimePlatform.MetroPlayerARM)
 		{
-			FacebookSession.instance.OpenForReadSilent((bool succcess) =>
+			FacebookSession.instance.OpenForReadSilent(delegate
 			{
 				AttemptRelogin();
 				Invalidate();
@@ -1653,7 +1639,7 @@ public class SocialManager : MonoBehaviour
 			return;
 		}
 		int context = ++_initAchievementsContext;
-		GameCenter.LoadAchievements((GameCenter.Achievement[] achievements, string error) =>
+		GameCenter.LoadAchievements(delegate(GameCenter.Achievement[] achievements, string error)
 		{
 			if (context == _initAchievementsContext && achievements != null)
 			{
@@ -1691,7 +1677,7 @@ public class SocialManager : MonoBehaviour
 			{
 				return;
 			}
-			GameCenter.ReportAchievement(achievementId, percentCompleted, false, (string error) =>
+			GameCenter.ReportAchievement(achievementId, percentCompleted, false, delegate(string error)
 			{
 				if (error == null && _achievements != null)
 				{
@@ -1731,19 +1717,19 @@ public class SocialManager : MonoBehaviour
 		string url = "http://hoodrunner.kiloo.com" + relativeUrl;
 		string identifier = GetRandomIdentifier();
 		StringBuilder checksumSB = new StringBuilder();
-		for (int i = 0; i < postItems.Length; i += 2)
+		for (int j = 0; j < postItems.Length; j += 2)
 		{
-			if (postItems[i] == null)
+			if (postItems[j] == null)
 			{
-				LogError("WWWRequestCoroutine: Post item key " + i / 2 + " is null, excluding item");
+				LogError("WWWRequestCoroutine: Post item key " + j / 2 + " is null, excluding item");
 				continue;
 			}
-			if (postItems[i + 1] == null)
+			if (postItems[j + 1] == null)
 			{
-				LogError("WWWRequestCoroutine: Value for Post item " + postItems[i] + " is null, using empty string");
-				postItems[i + 1] = string.Empty;
+				LogError("WWWRequestCoroutine: Value for Post item " + postItems[j] + " is null, using empty string");
+				postItems[j + 1] = string.Empty;
 			}
-			checksumSB.Append(postItems[i + 1]);
+			checksumSB.Append(postItems[j + 1]);
 		}
 		string checksum = GetChecksum(identifier + checksumSB);
 		WWWForm postData = new WWWForm();
@@ -1751,14 +1737,14 @@ public class SocialManager : MonoBehaviour
 		postData.AddField("checksum", checksum);
 		StringBuilder sb = new StringBuilder();
 		sb.Append("WWWRequest(").Append(url).Append(")\n");
-		for (int j = 0; j < postItems.Length; j += 2)
+		for (int i = 0; i < postItems.Length; i += 2)
 		{
-			sb.Append("Adding post data: \"").Append(postItems[j]).Append("\" = \"")
-				.Append(postItems[j + 1])
+			sb.Append("Adding post data: \"").Append(postItems[i]).Append("\" = \"")
+				.Append(postItems[i + 1])
 				.Append("\"\n");
-			if (postItems[j] != null)
+			if (postItems[i] != null)
 			{
-				postData.AddField(postItems[j], postItems[j + 1]);
+				postData.AddField(postItems[i], postItems[i + 1]);
 			}
 		}
 		WWW www = new WWW(url, postData);
@@ -1783,16 +1769,16 @@ public class SocialManager : MonoBehaviour
 		string result = null;
 		if (www.text != null)
 		{
-			int resultStart = www.text.IndexOf("<result>", StringComparison.OrdinalIgnoreCase);
-			if (resultStart >= 0)
+			int resultStart2 = www.text.IndexOf("<result>", StringComparison.OrdinalIgnoreCase);
+			if (resultStart2 >= 0)
 			{
-				resultStart += 8;
-				int resultEnd = www.text.IndexOf("</result>", resultStart, StringComparison.OrdinalIgnoreCase);
-				if (resultEnd > resultStart)
+				resultStart2 += 8;
+				int resultEnd = www.text.IndexOf("</result>", resultStart2, StringComparison.OrdinalIgnoreCase);
+				if (resultEnd > resultStart2)
 				{
-					result = www.text.Substring(resultStart, resultEnd - resultStart);
+					result = www.text.Substring(resultStart2, resultEnd - resultStart2);
 				}
-				else if (resultEnd == resultStart)
+				else if (resultEnd == resultStart2)
 				{
 					result = string.Empty;
 				}
@@ -1942,7 +1928,7 @@ public class SocialManager : MonoBehaviour
 		{
 			((Action<bool>)cookie)(flag);
 		}
-		Action<bool> action = onRegisterUserCompleted;
+		Action<bool> action = this.onRegisterUserCompleted;
 		if (action != null)
 		{
 			action(flag);
@@ -2339,7 +2325,7 @@ public class SocialManager : MonoBehaviour
 		{
 			string text;
 			string text2;
-			if (_fbProfile != null && (relationsMask & 1) != 0)
+			if (_fbProfile != null && ((uint)relationsMask & (true ? 1u : 0u)) != 0)
 			{
 				text = _fbProfile.fullName;
 				text2 = _fbProfile.id;
@@ -2352,7 +2338,7 @@ public class SocialManager : MonoBehaviour
 			GameCenter.LocalPlayer localPlayer = GameCenter.GetLocalPlayer();
 			string text3;
 			string text4;
-			if (localPlayer.authenticated && (relationsMask & 2) != 0)
+			if (localPlayer.authenticated && ((uint)relationsMask & 2u) != 0)
 			{
 				text3 = localPlayer.alias;
 				text4 = localPlayer.playerID;
@@ -2377,7 +2363,7 @@ public class SocialManager : MonoBehaviour
 		{
 			if (canUnregisterDevice)
 			{
-				UnregisterDevice((bool success) =>
+				UnregisterDevice(delegate
 				{
 					requestInvolvingDevicetokenInProgress = false;
 				});

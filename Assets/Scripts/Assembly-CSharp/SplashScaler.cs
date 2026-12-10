@@ -34,19 +34,19 @@ public class SplashScaler : MonoBehaviour
 			switch (DeviceInfo.Instance.formFactor)
 			{
 			case DeviceInfo.FormFactor.iPad:
-				transform.localPosition = new Vector3(0f, 30.5f, 0f);
+				base.transform.localPosition = new Vector3(0f, 30.5f, 0f);
 				break;
 			case DeviceInfo.FormFactor.iPhone:
 			case DeviceInfo.FormFactor.iPhone5:
 			case DeviceInfo.FormFactor.iPhone6:
 			case DeviceInfo.FormFactor.iPhone6Plus:
-				transform.localPosition = new Vector3(0f, 0f, 0f);
+				base.transform.localPosition = new Vector3(0f, 0f, 0f);
 				break;
 			}
 			break;
 		case RuntimePlatform.Android:
 		case RuntimePlatform.MetroPlayerARM:
-			transform.localPosition = new Vector3(0f, 0f, 0f);
+			base.transform.localPosition = new Vector3(0f, 0f, 0f);
 			break;
 		}
 		passed = true;

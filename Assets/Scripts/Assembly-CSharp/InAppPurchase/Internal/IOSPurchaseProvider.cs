@@ -104,7 +104,7 @@ namespace InAppPurchase.Internal
 			{
 				if (_purchaseValidationServer != null && internalPurchaseResult == InternalPurchaseResult.Completed)
 				{
-					_purchaseValidationServer.ValidateTransaction(productId, transactionRecieptBase64, (IPurchaseValidationResult validationResult) =>
+					_purchaseValidationServer.ValidateTransaction(productId, transactionRecieptBase64, delegate(IPurchaseValidationResult validationResult)
 					{
 						PurchaseDelegate purchaseDelegate2 = _purchaseDelegate;
 						if (purchaseDelegate2 != null)

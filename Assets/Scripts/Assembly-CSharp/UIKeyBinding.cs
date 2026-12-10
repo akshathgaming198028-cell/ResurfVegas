@@ -146,13 +146,13 @@ public class UIKeyBinding : MonoBehaviour
 			{
 				if (!mIgnoreUp && !UICamera.inputHasFocus && mPress)
 				{
-					UICamera.selectedObject = gameObject;
+					UICamera.selectedObject = base.gameObject;
 				}
 				mIgnoreUp = false;
 			}
 			else if (mPress)
 			{
-				UICamera.hoveredObject = gameObject;
+				UICamera.hoveredObject = base.gameObject;
 			}
 		}
 		if (flag2)
@@ -163,11 +163,11 @@ public class UIKeyBinding : MonoBehaviour
 
 	protected virtual void OnBindingPress(bool pressed)
 	{
-		UICamera.Notify(gameObject, "OnPress", pressed);
+		UICamera.Notify(base.gameObject, "OnPress", pressed);
 	}
 
 	protected virtual void OnBindingClick()
 	{
-		UICamera.Notify(gameObject, "OnClick", null);
+		UICamera.Notify(base.gameObject, "OnClick", null);
 	}
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.CompilerServices;
 using SYBO.Common.Components.Singleton;
 using SYBO.Subway;
 using SYBO.Subway.Characters;
@@ -47,8 +48,10 @@ public class Revive : MonoBehaviour
 		}
 	}
 
+	[method: MethodImpl(32)]
 	public event OnSwitchToRunningDelegate OnSwitchToRunning;
 
+	[method: MethodImpl(32)]
 	public event OnReviveDelegate OnRevive;
 
 	private void Awake()
@@ -80,14 +83,14 @@ public class Revive : MonoBehaviour
 			yield return null;
 		}
 		SingletonMonobehavior<RouteManager>.Instance.CharacterRoute.Builder.HideLogic(character.z, RemoveObstaclesDistance * Game.Instance.CurrentSpeedNormalized);
-		if (OnRevive != null)
+		if (this.OnRevive != null)
 		{
-			OnRevive();
+			this.OnRevive();
 		}
 		game.Revive();
-		if (OnSwitchToRunning != null)
+		if (this.OnSwitchToRunning != null)
 		{
-			OnSwitchToRunning();
+			this.OnSwitchToRunning();
 		}
 		ReviveFX.SetActive(true);
 		ReviveAnimation.Play();

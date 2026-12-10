@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class HoverboardSelectButton : MonoBehaviour
@@ -151,6 +152,7 @@ public class HoverboardSelectButton : MonoBehaviour
 
 	private ButtonStates _activeState;
 
+	[method: MethodImpl(32)]
 	public event Action OnClickSelectedButton;
 
 	public void UpdateCurrentThemeIndex()
@@ -753,7 +755,7 @@ public class HoverboardSelectButton : MonoBehaviour
 			DeactivateTheme(_boardType, _currentThemeIndex - 1);
 			break;
 		}
-		Action onClickSelectedButton = OnClickSelectedButton;
+		Action onClickSelectedButton = this.OnClickSelectedButton;
 		if (onClickSelectedButton != null)
 		{
 			onClickSelectedButton();

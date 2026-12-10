@@ -26,7 +26,7 @@ public class TweenVolume : UITweener
 					if (mSource == null)
 					{
 						SDebug.LogError("TweenVolume needs an AudioSource to work with", this);
-						enabled = false;
+						base.enabled = false;
 					}
 				}
 			}

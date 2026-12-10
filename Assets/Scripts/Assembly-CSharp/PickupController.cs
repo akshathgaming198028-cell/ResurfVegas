@@ -23,7 +23,7 @@ public class PickupController : MonoBehaviour
 	{
 		PickupEvent component = GetComponent<PickupEvent>();
 		component.OnPickup = (PickupEvent.OnPickupDelegate)Delegate.Combine(component.OnPickup, new PickupEvent.OnPickupDelegate(OnPickup));
-		parentCollider = FindParentCollider(transform);
+		parentCollider = FindParentCollider(base.transform);
 		if (parentCollider == null)
 		{
 		}
@@ -69,7 +69,7 @@ public class PickupController : MonoBehaviour
 
 	private void OnPickup(CharacterPickupParticles particles)
 	{
-		if (gameObject != null)
+		if (base.gameObject != null)
 		{
 			parentCollider.enabled = false;
 		}

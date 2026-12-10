@@ -24,7 +24,7 @@ public class SpringPanel : MonoBehaviour
 	{
 		mPanel = GetComponent<UIPanel>();
 		mDrag = GetComponent<UIScrollView>();
-		mTrans = transform;
+		mTrans = base.transform;
 	}
 
 	private void Update()
@@ -41,7 +41,7 @@ public class SpringPanel : MonoBehaviour
 		if ((vector - target).sqrMagnitude < 0.01f)
 		{
 			vector = target;
-			enabled = false;
+			base.enabled = false;
 			flag = true;
 		}
 		mTrans.localPosition = vector;

@@ -107,7 +107,7 @@ namespace SYBO.Common.Visuals
 
 		private IEnumerator CombineMeshesAsync(IList<CombineableMesh> combineableMeshes)
 		{
-			yield return MeshUtil.CombineMeshesAsync(meshInfos: MeshUtil.GetMeshInfos(combineableMeshes), parentGO: gameObject, meshReceiveCallback: UpdateToCombinedMesh);
+			yield return MeshUtil.CombineMeshesAsync(meshInfos: MeshUtil.GetMeshInfos(combineableMeshes), parentGO: base.gameObject, meshReceiveCallback: UpdateToCombinedMesh);
 		}
 
 		private void UpdateToCombinedMesh(ModelInfo combinedMesh)

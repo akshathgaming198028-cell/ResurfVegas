@@ -83,7 +83,7 @@ public class CoinMagnet : CharacterModifier
 
 	public override void Reset()
 	{
-		Paused = false;
+		base.Paused = false;
 	}
 
 	public override IEnumerator Begin()
@@ -95,7 +95,7 @@ public class CoinMagnet : CharacterModifier
 		MeshRenderer coinMesh = characterRendering.CharacterModel.MeshCoinMagnet;
 		coinMesh.enabled = true;
 		GameStats.Instance.pickedUpPowerups++;
-		Paused = false;
+		base.Paused = false;
 		audioStateLoop.ChangeLoop(AudioState.Magnet);
 		if (character.IsStumbling)
 		{
@@ -103,24 +103,24 @@ public class CoinMagnet : CharacterModifier
 		}
 		characterRendering.CharacterAnimation["hold_magnet"].enabled = true;
 		characterRendering.CharacterAnimation.Play("hold_magnet");
-		Powerup = GameStats.Instance.TriggerPowerup(PowerupType.coinmagnet);
+		base.Powerup = GameStats.Instance.TriggerPowerup(PowerupType.coinmagnet);
 		coinMagnetCollider.GetComponent<Collider>().enabled = true;
 		isActive = true;
-		enabled = true;
+		base.enabled = true;
 		stop = StopSignal.DONT_STOP;
-		while (Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
+		while (base.Powerup.timeLeft > 0f && stop == StopSignal.DONT_STOP)
 		{
 			coinEFX.position = characterRendering.CharacterModel.MeshCoinMagnet.transform.position;
 			yield return null;
 		}
 		coinMagnetCollider.GetComponent<Collider>().enabled = false;
 		isActive = false;
-		enabled = false;
+		base.enabled = false;
 		coinMesh.enabled = false;
 		coinEFX.localPosition = CharacterPickupParticles.coinEfxOffset;
 		characterRendering.CharacterAnimation["hold_magnet"].enabled = false;
 		audioStateLoop.ChangeLoop(AudioState.MagnetStop);
-		if (Powerup.timeLeft <= 0f)
+		if (base.Powerup.timeLeft <= 0f)
 		{
 			So.Instance.playSound(powerDownSound);
 		}

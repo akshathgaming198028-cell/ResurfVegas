@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using MiniJSON;
 using UnityEngine;
@@ -62,6 +63,7 @@ namespace Kiloo.Plugins.Facebook
 
 		public Action<bool> inputEnabledControl { get; set; }
 
+		[method: MethodImpl(32)]
 		public static event StatusChangedHandler statusChangedEvent;
 
 		public static FacebookSession Create(string permissions, FacebookDefaultAudience defaultAudience)
@@ -260,7 +262,7 @@ namespace Kiloo.Plugins.Facebook
 		[UsedImplicitly]
 		private void OnFacebookSessionStateChangedWithObject(string state, IDictionary<string, object> error)
 		{
-			StatusChangedHandler statusChangedHandler = statusChangedEvent;
+			StatusChangedHandler statusChangedHandler = FacebookSession.statusChangedEvent;
 			if (statusChangedHandler != null)
 			{
 				State status = State.CREATED;
@@ -283,7 +285,7 @@ namespace Kiloo.Plugins.Facebook
 		[UsedImplicitly]
 		private void OnFacebookSessionStateChanged(string json)
 		{
-			StatusChangedHandler statusChangedHandler = statusChangedEvent;
+			StatusChangedHandler statusChangedHandler = FacebookSession.statusChangedEvent;
 			if (statusChangedHandler == null)
 			{
 				return;
@@ -416,7 +418,7 @@ namespace Kiloo.Plugins.Facebook
 			if (this != _instance)
 			{
 				LogError("FacebookSession object in scene that is not the same as the _instance. Probably leaked from editor. Fix the scene please!");
-				UnityEngine.Object.Destroy(gameObject);
+				UnityEngine.Object.Destroy(base.gameObject);
 			}
 		}
 
@@ -437,7 +439,7 @@ namespace Kiloo.Plugins.Facebook
 			{
 				permissions = string.Empty;
 			}
-			return _facebookSessionJavaObject.Call<bool>("init", new object[4] { permissions, defaultAudience, name, _id });
+			return _facebookSessionJavaObject.Call<bool>("init", new object[4] { permissions, defaultAudience, base.name, _id });
 		}
 
 		private static void _SetLoggingLevel(FacebookLogLevel level)

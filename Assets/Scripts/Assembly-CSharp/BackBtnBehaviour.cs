@@ -87,13 +87,13 @@ public class BackBtnBehaviour : MonoBehaviour
 			return;
 		}
 		CheckForFunctionToExecute();
-		if (!enabled || !gameObject.activeInHierarchy)
+		if (!base.enabled || !base.gameObject.activeInHierarchy)
 		{
 			return;
 		}
 		if (string.IsNullOrEmpty(ScreenNameToOpen) && (screenChangeType == ScreenChangeType.PushScreen || screenChangeType == ScreenChangeType.SwitchScreen || screenChangeType == ScreenChangeType.QueuePopup))
 		{
-			SDebug.LogError(name + " tried to send an empty Change Screen message");
+			SDebug.LogError(base.name + " tried to send an empty Change Screen message");
 		}
 		if (functionName.Equals("ExitGame"))
 		{
@@ -125,7 +125,7 @@ public class BackBtnBehaviour : MonoBehaviour
 			Transform[] array = componentsInChildren;
 			foreach (Transform transform in array)
 			{
-				transform.SendMessage(functionName, gameObject, SendMessageOptions.DontRequireReceiver);
+				transform.SendMessage(functionName, base.gameObject, SendMessageOptions.DontRequireReceiver);
 			}
 		}
 		LogFlurry();
@@ -133,7 +133,7 @@ public class BackBtnBehaviour : MonoBehaviour
 
 	private void ShowExitGamePopup()
 	{
-		DeviceUtility.ShowNativePopup(Strings.Get(StringID.QUIT_NATIVE_POPUP_TITLE), Strings.Get(StringID.QUIT_NATIVE_POPUP_TEXT), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_RETURN), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_QUIT), (string buttonPressed) =>
+		DeviceUtility.ShowNativePopup(Strings.Get(StringID.QUIT_NATIVE_POPUP_TITLE), Strings.Get(StringID.QUIT_NATIVE_POPUP_TEXT), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_RETURN), Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_QUIT), delegate(string buttonPressed)
 		{
 			if (buttonPressed == Strings.Get(StringID.QUIT_NATIVE_POPUP_BTN_QUIT))
 			{

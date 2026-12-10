@@ -15,8 +15,8 @@ public class TurnTableLoopPlayer : MonoBehaviour
 
 	private void Awake()
 	{
-		audioSource = gameObject.AddComponent<AudioSource>();
-		rewardSource = gameObject.AddComponent<AudioSource>();
+		audioSource = base.gameObject.AddComponent<AudioSource>();
+		rewardSource = base.gameObject.AddComponent<AudioSource>();
 	}
 
 	public void StartLoop()

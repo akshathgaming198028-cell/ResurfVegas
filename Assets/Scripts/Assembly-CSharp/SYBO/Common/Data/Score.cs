@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace SYBO.Common.Data
 {
@@ -72,6 +73,7 @@ namespace SYBO.Common.Data
 			}
 		}
 
+		[method: MethodImpl(32)]
 		public event EventHandler<ValueChangedEventArgs> OnValueChanged;
 
 		public Score(float originalValue)
@@ -112,9 +114,9 @@ namespace SYBO.Common.Data
 
 		private void RaiseOnValueChanged(ValueChangedEventArgs valueChangedEventArgs)
 		{
-			if (OnValueChanged != null)
+			if (this.OnValueChanged != null)
 			{
-				OnValueChanged(this, valueChangedEventArgs);
+				this.OnValueChanged(this, valueChangedEventArgs);
 			}
 		}
 	}

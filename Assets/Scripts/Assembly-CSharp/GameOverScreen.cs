@@ -126,9 +126,9 @@ public class GameOverScreen : RunStartScreen
 
 	private bool _leaderboardTabActive = true;
 
-	private Color darkBlue = new Color(11f / 255f, 42f / 255f, 83f / 255f);
+	private Color darkBlue = new Color(0.043137256f, 14f / 85f, 0.3254902f);
 
-	private Color yellow = new Color(1f, 223f / 255f, 12f / 255f);
+	private Color yellow = new Color(1f, 0.8745098f, 4f / 85f);
 
 	private bool hasBeenSetupAfterAGame;
 
@@ -230,7 +230,7 @@ public class GameOverScreen : RunStartScreen
 
 	private void OnLastPopupClosed()
 	{
-		if (gameObject.activeInHierarchy)
+		if (base.gameObject.activeInHierarchy)
 		{
 			UIModelController.Instance.ActivateGameOverModel();
 			IEventManager activeEventManager = SSEventsManagerController.instance.GetActiveEventManager(SSEventType.CharacterDay);
