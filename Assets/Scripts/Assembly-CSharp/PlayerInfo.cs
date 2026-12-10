@@ -3894,7 +3894,7 @@ public class PlayerInfo
 
 	public void Load()
 	{
-		if (Application.isWebPlayer)
+		if (false) // isWebPlayer removed in Unity 5.4+; always false on Android.
 		{
 			InitNew();
 			return;

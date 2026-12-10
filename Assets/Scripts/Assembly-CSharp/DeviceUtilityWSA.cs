@@ -68,7 +68,7 @@ public class DeviceUtilityWSA : IDeviceUtilityPlatformBridge
 
 	public string GetBundleIdentifier()
 	{
-		return Application.bundleIdentifier;
+		return Application.identifier;
 	}
 
 	public string GetLocale()
