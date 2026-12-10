@@ -1027,35 +1027,70 @@ namespace SYBO.Subway
 			return string.IsNullOrEmpty(uIScreenController.GetCurrentPopupName()) && uIScreenController.GetTopScreenName() == "IngameUI";
 		}
 
+		private const float PadDeadZone = 0.5f;
+
+		private const float PadResetZone = 0.2f;
+
+		private bool _padLeftLatched;
+
+		private bool _padRightLatched;
+
+		private bool _padUpLatched;
+
+		private bool _padDownLatched;
+
+		private static bool UpdatePadEdge(float axisValue, bool positive, ref bool latched)
+		{
+			float num = (positive ? axisValue : (0f - axisValue));
+			if (num < PadResetZone)
+			{
+				latched = false;
+				return false;
+			}
+			if (num >= PadDeadZone && !latched)
+			{
+				latched = true;
+				return true;
+			}
+			return false;
+		}
+
 		private void HandleKeyboardControls()
 		{
+			float num = Input.GetAxisRaw("Horizontal");
+			float num2 = Input.GetAxisRaw("Vertical");
+			bool flag = UpdatePadEdge(num, false, ref _padLeftLatched);
+			bool flag2 = UpdatePadEdge(num, true, ref _padRightLatched);
+			bool flag3 = UpdatePadEdge(num2, true, ref _padUpLatched);
+			bool flag4 = UpdatePadEdge(num2, false, ref _padDownLatched);
 			if (!CanUseRunKeyboard())
 			{
 				return;
 			}
-			if (Input.GetKeyDown(KeyCode.Escape) && !DeviceUtility.hasPhysicalBackButton)
+			bool flag5 = Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.JoystickButton1) || Input.GetKeyDown(KeyCode.JoystickButton7) || (Input.GetKeyDown(KeyCode.Escape) && !DeviceUtility.hasPhysicalBackButton);
+			if (flag5)
 			{
 				wasButtonClicked = true;
 				UIScreenController.Instance.PushScreen("PauseUI");
 				return;
 			}
-			if (Input.GetKeyDown(KeyCode.Space))
+			if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0))
 			{
 				_characterState.HandleDoubleTap();
 			}
-			if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+			if (flag3 || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
 			{
 				_characterState.HandleSwipe(SwipeDir.Up);
 			}
-			if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+			if (flag4 || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
 			{
 				_characterState.HandleSwipe(SwipeDir.Down);
 			}
-			if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+			if (flag || Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
 			{
 				_characterState.HandleSwipe(SwipeDir.Left);
 			}
-			if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+			if (flag2 || Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
 			{
 				_characterState.HandleSwipe(SwipeDir.Right);
 			}
@@ -1109,10 +1144,6 @@ namespace SYBO.Subway
 					_debugRepeatedlySwipeLeftRightCoroutine = DebugRepeatedlySwipeLeftRightCoroutine();
 					StartCoroutine(_debugRepeatedlySwipeLeftRightCoroutine);
 				}
-			}
-			if (Input.GetKeyDown(KeyCode.P) && UIScreenController.IsInstanced)
-			{
-				UIScreenController.Instance.DebugSetApplicationPause(!UIScreenController.Instance.IsApplicationPaused);
 			}
 			if (Input.GetKeyDown(KeyCode.F) && UIScreenController.IsInstanced)
 			{
