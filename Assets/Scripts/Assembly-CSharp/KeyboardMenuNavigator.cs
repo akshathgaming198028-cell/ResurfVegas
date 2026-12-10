@@ -85,11 +85,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 
 	private int _lastPressFrame = -1;
 
-	// Mouse press held from button down until release. The target is fixed for the whole hold.
-	private bool _mouseHeld;
-
-	private Candidate _mouseCandidate;
-
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
 	private static void Bootstrap()
 	{
@@ -105,10 +100,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 	private void Update()
 	{
 		bool allowed = MenuKeysAllowed();
-		if (_mouseHeld)
-		{
-			UpdateMouseHold(allowed);
-		}
 		if (!allowed)
 		{
 			ClearFocus();
@@ -116,7 +107,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 			return;
 		}
 		bool touching = Input.touchCount > 0;
-		bool mouseDown = !touching && Input.GetMouseButtonDown(0);
 		if (touching || Input.GetMouseButtonDown(0))
 		{
 			_highlightVisible = false;
@@ -124,15 +114,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		if (_hasFocus && (_focus.go == null || !_focus.go.activeInHierarchy))
 		{
 			ClearFocus();
-		}
-		if (mouseDown)
-		{
-			HandleMouseDown();
-		}
-		// Button pressed and released within one frame: UpdateMouseHold has not seen the hold yet.
-		if (_mouseHeld && Input.GetMouseButtonUp(0))
-		{
-			ReleaseMouse(true);
 		}
 		HandleScrollInput(touching);
 		Vector2 direction = ReadDirection();
@@ -254,104 +235,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 	private static bool ReadSubmit()
 	{
 		return Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0);
-	}
-
-	// Mouse button down. UICamera's mouse path does not reliably press on Android, so the navigator does it: the
-	// candidate under the cursor gets focus and receives OnPress(true). The press is held until the button comes up
-	// (UpdateMouseHold / ReleaseMouse), so press-and-hold buttons keep working. Cards keep the tap behaviour.
-	// Touch is never handled here (the caller skips it), and nothing happens when no candidate is under the cursor.
-	private void HandleMouseDown()
-	{
-		if (_lastPressFrame == Time.frameCount)
-		{
-			return;
-		}
-		Vector2 mouse = Input.mousePosition;
-		CollectTopLayer(_layer);
-		Candidate best = default(Candidate);
-		bool found = false;
-		int bestScore = int.MinValue;
-		for (int i = 0; i < _layer.Count; i++)
-		{
-			Candidate c = _layer[i];
-			bool hit = c.isCard ? ContainsScreenPoint(c.corners, c.cameraLayer, mouse) : IsPointOnCandidate(c, mouse);
-			if (!hit)
-			{
-				continue;
-			}
-			// Real buttons beat swipe cards; among buttons the deepest hit wins.
-			int score = (c.isCard ? 0 : 100000) + DepthInHierarchy(c.go.transform);
-			if (score > bestScore)
-			{
-				bestScore = score;
-				best = c;
-				found = true;
-			}
-		}
-		if (!found)
-		{
-			return;
-		}
-		FocusCandidate(best, false);
-		_highlightVisible = false;
-		if (best.isCard)
-		{
-			Press(best, mouse);
-			return;
-		}
-		_lastPressFrame = Time.frameCount;
-		_mouseCandidate = best;
-		_mouseHeld = true;
-		SendPressState(best.go, mouse, true, false);
-	}
-
-	// While the button is held the press stays on its target. A release ends it with OnClick only if the cursor is
-	// still over that target. A destroyed or disabled target, or a menu that closed, ends the hold without a click.
-	private void UpdateMouseHold(bool allowed)
-	{
-		if (Input.GetMouseButtonUp(0))
-		{
-			ReleaseMouse(allowed);
-			return;
-		}
-		bool targetValid = _mouseCandidate.go != null && _mouseCandidate.go.activeInHierarchy;
-		if (!allowed || !targetValid || !Input.GetMouseButton(0))
-		{
-			ReleaseMouse(false);
-		}
-	}
-
-	private void ReleaseMouse(bool allowClick)
-	{
-		Candidate held = _mouseCandidate;
-		GameObject target = held.go;
-		_mouseHeld = false;
-		_mouseCandidate = default(Candidate);
-		if (target == null || !target.activeInHierarchy)
-		{
-			return;
-		}
-		Vector2 mouse = Input.mousePosition;
-		bool click = allowClick && IsPointOnCandidate(held, mouse);
-		SendPressState(target, mouse, false, click);
-	}
-
-	// Mouse form of the press sequence. OnPress(true) on button down, OnPress(false) on release, and OnClick only
-	// when the release is over the same target. A temporary touch at 'screen' is set for handlers that read
-	// UICamera.currentTouch.
-	private void SendPressState(GameObject go, Vector2 screen, bool pressed, bool click)
-	{
-		UICamera.MouseOrTouch previous = UICamera.currentTouch;
-		_probe.pos = screen;
-		_probe.current = go;
-		UICamera.currentTouch = _probe;
-		UICamera.Notify(go, "OnPress", pressed);
-		if (click)
-		{
-			UICamera.Notify(go, "OnClick", null);
-		}
-		UICamera.currentTouch = previous;
-		_probe.current = null;
 	}
 
 	// Mouse wheel scrolls the UIScrollView under the cursor. PageUp/PageDown scroll the focused or first
@@ -758,17 +641,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return true;
 	}
 
-	// Mouse test for a candidate: the cursor must be over the candidate's own area (its text, for a text-bound target)
-	// and UICamera's raycast must land on it, so an overlapping or covering object does not take the press.
-	private static bool IsPointOnCandidate(Candidate c, Vector2 screen)
-	{
-		if (c.textBound && !ContainsScreenPoint(c.corners, c.cameraLayer, screen))
-		{
-			return false;
-		}
-		return IsHitAt(screen, c.go);
-	}
-
 	// The label a large target owns: a visible, non-empty UILabel on the target or below it, with no other clickable
 	// object between them (so a label that belongs to a nested button is not used for the big area). The largest wins.
 	private static UILabel FindOwnLabel(GameObject go)
@@ -948,17 +820,6 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return hit != null && (hit == go || hit.transform.IsChildOf(go.transform));
 	}
 
-	private static int DepthInHierarchy(Transform t)
-	{
-		int depth = 0;
-		while (t != null)
-		{
-			depth++;
-			t = t.parent;
-		}
-		return depth;
-	}
-
 	private static bool TryGetWorldBounds(GameObject go, out Bounds bounds)
 	{
 		Collider collider = go.GetComponent<Collider>();
@@ -1015,8 +876,8 @@ public class KeyboardMenuNavigator : MonoBehaviour
 		return result;
 	}
 
-	// Press path shared by Enter/Space/gamepad and the mouse workaround. Cards send ScrollClicked(pos) to the
-	// screen that owns the swipe bar, which is what a tap does. Other candidates get OnPress, OnPress(release)
+	// Press path for Enter/Space/gamepad. Mouse presses go through UICamera (fake touch in the Touch scheme).
+	// Cards send ScrollClicked(pos) to the screen that owns the swipe bar, which is what a tap does. Other candidates get OnPress, OnPress(release)
 	// and OnClick, with a temporary touch at 'screen' for handlers that read UICamera.currentTouch.
 	private void Press(Candidate c, Vector2 screen)
 	{

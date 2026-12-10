@@ -202,6 +202,13 @@ namespace SYBO.Subway
 
 		private Swipe _currentSwipe;
 
+		// Mouse drag swipe on the run screen. One swipe per press; a new button-down re-arms it.
+		private const float MouseSwipeDistance = 80f;
+
+		private bool _mouseSwipeTracking;
+
+		private Vector2 _mouseSwipeStart;
+
 		private float _lastTapTime = float.MinValue;
 
 		private CharacterRendering _characterRendering;
@@ -907,6 +914,7 @@ namespace SYBO.Subway
 				return;
 			}
 			HandleKeyboardControls();
+			HandleMouseSwipe();
 			if (Input.touchCount <= 0)
 			{
 				return;
@@ -941,6 +949,47 @@ namespace SYBO.Subway
 				{
 					HandleTap();
 				}
+			}
+		}
+
+		// Left mouse drag on the run screen acts like a finger swipe: once the cursor is MouseSwipeDistance px from the
+		// press point, the dominant axis picks the direction and one swipe fires. Nothing fires on a click without
+		// movement, while a menu or popup is open, or while finger input is present (touchCount > 0).
+		private void HandleMouseSwipe()
+		{
+			if (Input.touchCount > 0 || !CanUseRunKeyboard())
+			{
+				_mouseSwipeTracking = false;
+				return;
+			}
+			if (Input.GetMouseButtonDown(0))
+			{
+				_mouseSwipeStart = Input.mousePosition;
+				_mouseSwipeTracking = true;
+			}
+			if (!_mouseSwipeTracking || !Input.GetMouseButton(0))
+			{
+				_mouseSwipeTracking = false;
+				return;
+			}
+			Vector2 delta = (Vector2)Input.mousePosition - _mouseSwipeStart;
+			if (delta.sqrMagnitude < MouseSwipeDistance * MouseSwipeDistance)
+			{
+				return;
+			}
+			SwipeDir swipeDir;
+			if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+			{
+				swipeDir = ((delta.x > 0f) ? SwipeDir.Right : SwipeDir.Left);
+			}
+			else
+			{
+				swipeDir = ((delta.y > 0f) ? SwipeDir.Up : SwipeDir.Down);
+			}
+			_mouseSwipeTracking = false;
+			if (_characterState != null)
+			{
+				_characterState.HandleSwipe(swipeDir);
 			}
 		}
 

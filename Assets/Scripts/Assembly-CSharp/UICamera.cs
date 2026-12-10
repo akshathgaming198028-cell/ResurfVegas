@@ -1632,7 +1632,17 @@ public class UICamera : MonoBehaviour
 			}
 			else if (useMouse)
 			{
-				ProcessMouse();
+				// Touch scheme: the mouse becomes a fake touch (press, hold, drag, release) through the same
+				// ProcessTouch path fingers use. Gated on touchCount == 0 and !mUsingTouchEvents above, so the
+				// emulated mouse events that follow a finger are never processed a second time.
+				if (currentScheme == ControlScheme.Touch)
+				{
+					ProcessFakeTouches();
+				}
+				else
+				{
+					ProcessMouse();
+				}
 			}
 		}
 		else
