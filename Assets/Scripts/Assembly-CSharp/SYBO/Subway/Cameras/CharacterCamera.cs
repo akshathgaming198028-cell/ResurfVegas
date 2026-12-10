@@ -96,8 +96,8 @@ namespace SYBO.Subway.Cameras
 			Gizmos.DrawLine(Position, Target);
 		}
 
-		// Landscape vertical FOV = designed value x 4/3 (60 -> 80 degrees), measured from the wanted landscape look.
-		private const float LandscapeRunFOVScale = 4f / 3f;
+		// Landscape vertical FOV = designed value x 1.5 (60 -> 90 degrees), measured from the wanted landscape look.
+		private const float LandscapeRunFOVScale = 1.5f;
 
 		// Vertical FOV for a designed run FOV value.
 		// Portrait (not landscape): the original designed / aspect formula, unchanged.
