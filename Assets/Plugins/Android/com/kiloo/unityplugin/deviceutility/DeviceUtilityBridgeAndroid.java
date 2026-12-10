@@ -14,6 +14,7 @@ import com.unity3d.player.UnityPlayer;
 //   showNativePopup(int, String, String, String, String, String)
 //   field debugLogEnabled (boolean)
 // Other DeviceUtilityAndroid calls are wrapped in try/catch on the C# side and fall back to Unity values.
+// Strings are never null from C#; an empty string means "no button".
 //
 // Button mapping, as in the 1.56 bridge:
 //   cancelButton    -> negative button (-2), also used for the back key (cancel)
@@ -82,16 +83,23 @@ public class DeviceUtilityBridgeAndroid {
                         sendResult(cookie, BUTTON_NEGATIVE);
                     }
                 });
-                builder.setNegativeButton(cancelButton, listener);
-                if (optionalButton1 != null) {
+                if (hasText(cancelButton)) {
+                    builder.setNegativeButton(cancelButton, listener);
+                }
+                if (hasText(optionalButton1)) {
                     builder.setPositiveButton(optionalButton1, listener);
                 }
-                if (optionalButton2 != null) {
+                if (hasText(optionalButton2)) {
                     builder.setNeutralButton(optionalButton2, listener);
                 }
                 builder.show();
             }
         });
+    }
+
+    // C# sends "" for an absent button (never null), so empty counts as absent.
+    private static boolean hasText(String text) {
+        return text != null && text.length() > 0;
     }
 
     private static void sendResult(int cookie, int buttonIndex) {

@@ -41,18 +41,22 @@ namespace Kiloo.Plugins.DeviceUtility.Internal
 			}
 		}
 
-		private void SafeCallVoid(string method, params object[] args)
+		private bool SafeCallVoid(string method, params object[] args)
 		{
 			if (!_bridgeOk)
 			{
-				return;
+				LogError("Bridge not available, skipped " + method);
+				return false;
 			}
 			try
 			{
 				_androidBridge.Call(method, args);
+				return true;
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
+				LogError("Call to " + method + " failed: " + ex.Message);
+				return false;
 			}
 		}
 
@@ -104,9 +108,10 @@ namespace Kiloo.Plugins.DeviceUtility.Internal
 				_androidBridge = new AndroidJavaObject("com.kiloo.unityplugin.deviceutility.DeviceUtilityBridgeAndroid");
 				_bridgeOk = true;
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
 				_bridgeOk = false;
+				LogError("Could not create com.kiloo.unityplugin.deviceutility.DeviceUtilityBridgeAndroid: " + ex.Message);
 			}
 		}
 
@@ -220,7 +225,13 @@ namespace Kiloo.Plugins.DeviceUtility.Internal
 				};
 				num = Depository.CheckIn(deposit, this);
 			}
-			SafeCallVoid("showNativePopup", num, title, message, cancelButton, optionalButton1, optionalButton2);
+			// Absent buttons go as "" and never as null: a null JNI argument cannot be matched to the Java
+			// String parameter by the Unity 5 AndroidJavaObject call path, which made the whole call fail.
+			bool shown = SafeCallVoid("showNativePopup", num, title ?? string.Empty, message ?? string.Empty, cancelButton ?? string.Empty, optionalButton1 ?? string.Empty, optionalButton2 ?? string.Empty);
+			if (!shown && num != 0)
+			{
+				Depository.CheckOut(num);
+			}
 		}
 
 		public void SetDeviceClipBoard(string text)
