@@ -429,43 +429,6 @@ namespace SYBO.Components.Utilities
 			return component;
 		}
 
-		public ParticleEmitter Spawn(ParticleEmitter prefab, Vector3 pos, Quaternion rot)
-		{
-			Transform transform = Spawn(prefab.transform, pos, rot);
-			if (transform == null)
-			{
-				return null;
-			}
-			ParticleAnimator component = transform.GetComponent<ParticleAnimator>();
-			if (component != null)
-			{
-				component.autodestruct = false;
-			}
-			ParticleEmitter component2 = transform.GetComponent<ParticleEmitter>();
-			component2.emit = true;
-			StartCoroutine(ListenForEmitDespawn(component2));
-			return component2;
-		}
-
-		public ParticleEmitter Spawn(ParticleEmitter prefab, Vector3 pos, Quaternion rot, string colorPropertyName, Color color)
-		{
-			Transform transform = Spawn(prefab.transform, pos, rot);
-			if (transform == null)
-			{
-				return null;
-			}
-			ParticleAnimator component = transform.GetComponent<ParticleAnimator>();
-			if (component != null)
-			{
-				component.autodestruct = false;
-			}
-			ParticleEmitter component2 = transform.GetComponent<ParticleEmitter>();
-			component2.GetComponent<Renderer>().material.SetColor(colorPropertyName, color);
-			component2.emit = true;
-			StartCoroutine(ListenForEmitDespawn(component2));
-			return component2;
-		}
-
 		public void Despawn(Transform instance)
 		{
 			PooledInstanceData instanceData = PoolManager.GetInstanceData(instance);
@@ -580,24 +543,6 @@ namespace SYBO.Components.Utilities
 			else
 			{
 				Despawn(src.transform);
-			}
-		}
-
-		private IEnumerator ListenForEmitDespawn(ParticleEmitter emitter)
-		{
-			yield return null;
-			yield return new WaitForEndOfFrame();
-			float safetimer = 0f;
-			GameObject emitterGO = emitter.gameObject;
-			while (emitter.particleCount > 0 && emitterGO.activeInHierarchy)
-			{
-				safetimer += Time.deltaTime;
-				yield return null;
-			}
-			emitter.emit = false;
-			if (emitterGO.activeInHierarchy)
-			{
-				Despawn(emitter.transform);
 			}
 		}
 
