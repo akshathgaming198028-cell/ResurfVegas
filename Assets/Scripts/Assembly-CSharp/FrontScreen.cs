@@ -112,6 +112,14 @@ public class FrontScreen : RunStartScreen
 
 	private bool _isApplicationResuming;
 
+	private const string WELCOME_LAUNCH_COUNT_KEY = "welcomeLaunchCount";
+
+	private const int WELCOME_MAX_EARLY_LAUNCHES = 2;
+
+	private static bool _welcomeLaunchCountedThisLaunch;
+
+	private static bool _welcomePopupShownThisLaunch;
+
 	public static event Action tweensHaveFinishedAnimating;
 
 	private void Awake()
@@ -146,10 +154,13 @@ public class FrontScreen : RunStartScreen
 		LimitedBoardPopupManager.OnLimitedBoardStartedHandler += CheckLimitedBoardButtonState;
 		AssetBundleManager.Instance.StartDownloadIfPossible();
 		AssetBundleManager.Instance.PerformAvailabilityCheck();
-		if (flag && isTutorialCompleted)
+		if (ShouldShowWelcomePopup(flag, isTutorialCompleted))
 		{
 			UIScreenController.Instance.QueuePopup("WelcomePopup");
-			PlayerInfo.Instance.lastTimeAppWasUpdatedOrInstalled = DateTime.Now;
+			if (flag)
+			{
+				PlayerInfo.Instance.lastTimeAppWasUpdatedOrInstalled = DateTime.Now;
+			}
 		}
 		else
 		{
@@ -243,6 +254,26 @@ public class FrontScreen : RunStartScreen
 			PlayerPrefs.SetString("lastSeenBundleVersionKey", DeviceUtility.GetBundleVersion());
 		}
 		return result;
+	}
+
+	private static bool ShouldShowWelcomePopup(bool versionChanged, bool isTutorialCompleted)
+	{
+		if (!isTutorialCompleted || _welcomePopupShownThisLaunch)
+		{
+			return false;
+		}
+		if (!_welcomeLaunchCountedThisLaunch)
+		{
+			_welcomeLaunchCountedThisLaunch = true;
+			PlayerPrefs.SetInt(WELCOME_LAUNCH_COUNT_KEY, PlayerPrefs.GetInt(WELCOME_LAUNCH_COUNT_KEY, 0) + 1);
+		}
+		bool isEarlyLaunch = PlayerPrefs.GetInt(WELCOME_LAUNCH_COUNT_KEY, 0) <= WELCOME_MAX_EARLY_LAUNCHES;
+		if (!versionChanged && !isEarlyLaunch)
+		{
+			return false;
+		}
+		_welcomePopupShownThisLaunch = true;
+		return true;
 	}
 
 	private static string FormatVersionNumber(string oldVersionNumber)
