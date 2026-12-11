@@ -1,0 +1,40 @@
+name: Build WebGL (browser preview)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build WebGL
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build WebGL
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2019.4.41f2
+          versioning: None
+          targetPlatform: WebGL
+
+      - name: Zip WebGL build
+        run: |
+          set -e
+          test -d build/WebGL/WebGL
+          cd build/WebGL && zip -qr ../../ResurfVegas-WebGL.zip WebGL
+          cd ../.. && ls -la ResurfVegas-WebGL.zip
+
+      - name: Upload WebGL build
+        uses: actions/upload-artifact@v4
+        with:
+          name: webgl-preview
+          path: ResurfVegas-WebGL.zip
