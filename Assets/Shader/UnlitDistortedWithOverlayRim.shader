@@ -3,83 +3,43 @@ Properties {
  _MainTex ("Base (RGB)", 2D) = "white" { }
  _Color ("Color Tint", Color) = (0,0,0,0)
 }
-SubShader { 
+SubShader {
  Pass {
-  GpuProgramID 17672
-Program "vp" {
-SubProgram "gles " {
+  // Port of the original GLES program (no render-state tags: default Geometry / ZWrite On / Cull Back).
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #include "UnityCG.cginc"
 
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec3 _glesNormal;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform highp mat4 glstate_matrix_modelview0;
-					uniform highp mat4 glstate_matrix_invtrans_modelview0;
-					uniform highp vec4 _Distort;
-					uniform mediump vec4 _MainTex_ST;
-					varying lowp vec4 xlv_COLOR;
-					varying mediump vec2 xlv_TEXCOORD2;
-					varying lowp vec3 xlv_TEXCOORD0;
-					varying lowp vec3 xlv_TEXCOORD1;
-					void main ()
-					{
-					  highp vec4 tmpvar_1;
-					  lowp vec4 tmpvar_2;
-					  lowp vec3 tmpvar_3;
-					  lowp vec3 tmpvar_4;
-					  tmpvar_4 = (glstate_matrix_modelview0 * _glesVertex).xyz;
-					  lowp vec4 tmpvar_5;
-					  tmpvar_5.w = 0.0;
-					  tmpvar_5.xyz = _glesNormal;
-					  highp vec3 tmpvar_6;
-					  tmpvar_6 = (glstate_matrix_invtrans_modelview0 * tmpvar_5).xyz;
-					  tmpvar_3 = tmpvar_6;
-					  tmpvar_1 = (glstate_matrix_mvp * _glesVertex);
-					  tmpvar_1.x = (tmpvar_1.x + ((tmpvar_1.z * tmpvar_1.z) * _Distort.x));
-					  tmpvar_1.y = (tmpvar_1.y + ((tmpvar_1.z * tmpvar_1.z) * _Distort.y));
-					  gl_Position = tmpvar_1;
-					  xlv_COLOR = tmpvar_2;
-					  xlv_TEXCOORD2 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					  xlv_TEXCOORD0 = tmpvar_3;
-					  xlv_TEXCOORD1 = tmpvar_4;
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _Color;
-					uniform sampler2D _MainTex;
-					varying mediump vec2 xlv_TEXCOORD2;
-					varying lowp vec3 xlv_TEXCOORD0;
-					varying lowp vec3 xlv_TEXCOORD1;
-					void main ()
-					{
-					  lowp vec4 tmpvar_1;
-					  tmpvar_1 = texture2D (_MainTex, xlv_TEXCOORD2);
-					  lowp vec4 tmpvar_2;
-					  tmpvar_2 = ((tmpvar_1 * _Color) + (vec4((1.5 * 
-					    pow ((1.0 - clamp (-(
-					      dot (normalize(xlv_TEXCOORD1), normalize(xlv_TEXCOORD0))
-					    ), 0.0, 1.0)), 2.75)
-					  )) * clamp (
-					    (0.33 * ((tmpvar_1.x + tmpvar_1.z) + tmpvar_1.y))
-					  , 0.0, 0.33)));
-					  gl_FragData[0] = tmpvar_2;
-					}
-					
-					
-					#endif
-}
-}
-Program "fp" {
-SubProgram "gles " {
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  fixed4 _Color;
+  // _Distort is global (not in Properties), as in the original.
+  float4 _Distort;
 
-}
-}
+  struct appdata { float4 vertex : POSITION; float3 normal : NORMAL; float4 texcoord : TEXCOORD0; };
+  struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD2; float3 nv : TEXCOORD0; float3 vv : TEXCOORD1; };
+
+  v2f vert(appdata v) {
+    v2f o;
+    o.vv = mul(UNITY_MATRIX_MV, v.vertex).xyz;
+    o.nv = mul(UNITY_MATRIX_IT_MV, float4(v.normal, 0)).xyz;
+
+    o.pos = UnityObjectToClipPos(v.vertex);
+    o.pos.x = o.pos.x + (o.pos.z * o.pos.z) * _Distort.x;
+    o.pos.y = o.pos.y + (o.pos.z * o.pos.z) * _Distort.y;
+
+    o.uv = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
+    return o;
+  }
+
+  fixed4 frag(v2f i) : SV_Target {
+    fixed4 t = tex2D(_MainTex, i.uv);
+    float rim = 1.5 * pow(1.0 - saturate(-dot(normalize(i.vv), normalize(i.nv))), 2.75);
+    float edge = clamp(0.33 * ((t.x + t.z) + t.y), 0.0, 0.33);
+    return t * _Color + rim * edge;
+  }
+  ENDCG
  }
 }
 }

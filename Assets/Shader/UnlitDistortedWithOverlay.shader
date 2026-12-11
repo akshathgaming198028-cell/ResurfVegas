@@ -3,147 +3,58 @@ Properties {
  _MainTex ("Base (RGB)", 2D) = "white" { }
  _Color ("Color Tint", Color) = (0,0,0,0)
 }
-SubShader { 
+SubShader {
  Pass {
-  GpuProgramID 63280
-Program "vp" {
-SubProgram "gles " {
+  // Line-by-line port of the original GLES program (no render-state tags, so default Geometry / ZWrite On / Cull Back).
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #include "UnityCG.cginc"
 
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform lowp vec4 _SkyGradientTopColor;
-					uniform lowp vec4 _SkyGradientBottomColor;
-					uniform lowp vec4 _FogSilhouetteColor;
-					uniform lowp float _SkyGradientOffset;
-					uniform highp vec4 _Distort;
-					uniform mediump vec4 _MainTex_ST;
-					varying lowp vec4 xlv_COLOR;
-					varying mediump vec2 xlv_TEXCOORD0;
-					varying lowp vec4 xlv_TEXCOORD1;
-					void main ()
-					{
-					  lowp float screenPosY_1;
-					  highp vec4 tmpvar_2;
-					  lowp vec4 tmpvar_3;
-					  mediump vec2 tmpvar_4;
-					  lowp vec4 tmpvar_5;
-					  tmpvar_2 = (glstate_matrix_mvp * _glesVertex);
-					  tmpvar_2.x = (tmpvar_2.x + ((tmpvar_2.z * tmpvar_2.z) * _Distort.x));
-					  tmpvar_2.y = (tmpvar_2.y + ((tmpvar_2.z * tmpvar_2.z) * _Distort.y));
-					  tmpvar_4 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					  highp float tmpvar_6;
-					  tmpvar_6 = (tmpvar_2.y / tmpvar_2.w);
-					  screenPosY_1 = tmpvar_6;
-					  tmpvar_5.xyz = mix (_SkyGradientBottomColor.xyz, _SkyGradientTopColor.xyz, vec3(clamp ((
-					    (screenPosY_1 - _SkyGradientOffset)
-					   / 
-					    (1.0 - _SkyGradientOffset)
-					  ), 0.0, 1.0)));
-					  lowp float tmpvar_7;
-					  highp float tmpvar_8;
-					  tmpvar_8 = clamp (((1100.0 - tmpvar_2.w) / 300.0), 0.0, 1.0);
-					  tmpvar_7 = tmpvar_8;
-					  tmpvar_5.xyz = mix (tmpvar_5.xyz, _FogSilhouetteColor.xyz, vec3(tmpvar_7));
-					  highp float tmpvar_9;
-					  tmpvar_9 = clamp (((800.0 - tmpvar_2.w) / 500.0), 0.0, 1.0);
-					  tmpvar_5.w = tmpvar_9;
-					  gl_Position = tmpvar_2;
-					  xlv_COLOR = tmpvar_3;
-					  xlv_TEXCOORD0 = tmpvar_4;
-					  xlv_TEXCOORD1 = tmpvar_5;
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _Color;
-					uniform sampler2D _MainTex;
-					varying mediump vec2 xlv_TEXCOORD0;
-					varying lowp vec4 xlv_TEXCOORD1;
-					void main ()
-					{
-					  lowp vec4 c_1;
-					  lowp vec4 tmpvar_2;
-					  tmpvar_2 = (texture2D (_MainTex, xlv_TEXCOORD0) * _Color);
-					  c_1.w = tmpvar_2.w;
-					  c_1.xyz = mix (xlv_TEXCOORD1.xyz, tmpvar_2.xyz, xlv_TEXCOORD1.www);
-					  gl_FragData[0] = c_1;
-					}
-					
-					
-					#endif
-}
-SubProgram "gles " {
-Keywords { "FOG_OFF" }
-					
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform lowp vec4 _FogSilhouetteColor;
-					uniform highp vec4 _Distort;
-					uniform mediump vec4 _MainTex_ST;
-					varying lowp vec4 xlv_COLOR;
-					varying mediump vec2 xlv_TEXCOORD0;
-					varying lowp vec4 xlv_TEXCOORD1;
-					void main ()
-					{
-					  highp vec4 tmpvar_1;
-					  lowp vec4 tmpvar_2;
-					  mediump vec2 tmpvar_3;
-					  lowp vec4 tmpvar_4;
-					  tmpvar_1 = (glstate_matrix_mvp * _glesVertex);
-					  tmpvar_1.x = (tmpvar_1.x + ((tmpvar_1.z * tmpvar_1.z) * _Distort.x));
-					  tmpvar_1.y = (tmpvar_1.y + ((tmpvar_1.z * tmpvar_1.z) * _Distort.y));
-					  tmpvar_3 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					  tmpvar_4.xyz = _FogSilhouetteColor.xyz;
-					  highp float tmpvar_5;
-					  tmpvar_5 = clamp (((800.0 - tmpvar_1.w) / 500.0), 0.0, 1.0);
-					  tmpvar_4.w = tmpvar_5;
-					  gl_Position = tmpvar_1;
-					  xlv_COLOR = tmpvar_2;
-					  xlv_TEXCOORD0 = tmpvar_3;
-					  xlv_TEXCOORD1 = tmpvar_4;
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _Color;
-					uniform sampler2D _MainTex;
-					varying mediump vec2 xlv_TEXCOORD0;
-					varying lowp vec4 xlv_TEXCOORD1;
-					void main ()
-					{
-					  lowp vec4 c_1;
-					  lowp vec4 tmpvar_2;
-					  tmpvar_2 = (texture2D (_MainTex, xlv_TEXCOORD0) * _Color);
-					  c_1.w = tmpvar_2.w;
-					  c_1.xyz = mix (xlv_TEXCOORD1.xyz, tmpvar_2.xyz, xlv_TEXCOORD1.www);
-					  gl_FragData[0] = c_1;
-					}
-					
-					
-					#endif
-}
-}
-Program "fp" {
-SubProgram "gles " {
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  fixed4 _Color;
 
-}
-SubProgram "gles " {
-Keywords { "FOG_OFF" }
-					
-}
-}
+  // Globals set by ThemeManager.SetShaderStates (same names as the original GLES program).
+  // _Distort is intentionally NOT in Properties: the original uses the global value.
+  float4 _Distort;
+  float4 _SkyGradientTopColor;
+  float4 _SkyGradientBottomColor;
+  float4 _FogSilhouetteColor;
+  float _SkyGradientOffset;
+
+  struct appdata { float4 vertex : POSITION; float4 texcoord : TEXCOORD0; };
+  struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; fixed4 fog : TEXCOORD1; };
+
+  v2f vert(appdata v) {
+    v2f o;
+    // tmpvar_2 = MVP * vertex, then clip-space curve: x += z*z*_Distort.x, y += z*z*_Distort.y
+    o.pos = UnityObjectToClipPos(v.vertex);
+    o.pos.x = o.pos.x + (o.pos.z * o.pos.z) * _Distort.x;
+    o.pos.y = o.pos.y + (o.pos.z * o.pos.z) * _Distort.y;
+    o.uv = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
+
+    // Sky gradient by clip-space screen Y (after the curve), as the original.
+    float screenPosY = o.pos.y / o.pos.w;
+    float3 sky = lerp(_SkyGradientBottomColor.rgb, _SkyGradientTopColor.rgb,
+                      saturate((screenPosY - _SkyGradientOffset) / (1.0 - _SkyGradientOffset)));
+    // Fog silhouette colour mix by distance (1100..800), and fog alpha (800..1300).
+    float fogColorAmt = saturate((1100.0 - o.pos.w) / 300.0);
+    sky = lerp(sky, _FogSilhouetteColor.rgb, fogColorAmt);
+    float fogAlpha = saturate((800.0 - o.pos.w) / 500.0);
+    o.fog = fixed4(sky, fogAlpha);
+    return o;
+  }
+
+  fixed4 frag(v2f i) : SV_Target {
+    // c = tex * _Color; out.a = c.a; out.rgb = mix(sky, c.rgb, fogAlpha)
+    fixed4 c = tex2D(_MainTex, i.uv) * _Color;
+    fixed4 outc;
+    outc.a = c.a;
+    outc.rgb = lerp(i.fog.rgb, c.rgb, i.fog.a);
+    return outc;
+  }
+  ENDCG
  }
 }
 }

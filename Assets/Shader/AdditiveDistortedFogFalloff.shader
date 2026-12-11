@@ -3,71 +3,43 @@ Properties {
  _MainTex ("Base (RGB)", 2D) = "white" { }
  _MainColor ("Color (RGBC)", Color) = (1,1,1,0)
 }
-SubShader { 
+SubShader {
  Tags { "QUEUE"="Transparent" }
  Pass {
   Tags { "QUEUE"="Transparent" }
   ZWrite Off
   Blend One One
-  GpuProgramID 3207
-Program "vp" {
-SubProgram "gles " {
+  // Port of the original GLES program: clip-space bend, then a distance fade from view depth:
+  // t = clamp((-viewZ - 300) / 500, 0, 1); alpha = 1 - t*t; out = tex * _MainColor * alpha.
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #include "UnityCG.cginc"
 
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform highp mat4 glstate_matrix_modelview0;
-					uniform highp vec4 _Distort;
-					uniform mediump vec4 _MainTex_ST;
-					varying lowp vec4 xlv_COLOR;
-					varying highp vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  highp vec4 tmpvar_1;
-					  tmpvar_1 = (glstate_matrix_mvp * _glesVertex);
-					  tmpvar_1.x = (tmpvar_1.x + ((tmpvar_1.z * tmpvar_1.z) * _Distort.x));
-					  tmpvar_1.y = (tmpvar_1.y + ((tmpvar_1.z * tmpvar_1.z) * _Distort.y));
-					  lowp float tmpvar_2;
-					  highp float tmpvar_3;
-					  tmpvar_3 = clamp (((
-					    -((glstate_matrix_modelview0 * _glesVertex).z)
-					   - 300.0) / 500.0), 0.0, 1.0);
-					  tmpvar_2 = tmpvar_3;
-					  lowp vec4 tmpvar_4;
-					  tmpvar_4.yzw = vec3(0.0, 0.0, 0.0);
-					  tmpvar_4.x = (1.0 - (tmpvar_2 * tmpvar_2));
-					  gl_Position = tmpvar_1;
-					  xlv_COLOR = tmpvar_4;
-					  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _MainColor;
-					uniform sampler2D _MainTex;
-					varying lowp vec4 xlv_COLOR;
-					varying highp vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  lowp vec4 tmpvar_1;
-					  tmpvar_1 = ((texture2D (_MainTex, xlv_TEXCOORD0) * _MainColor) * xlv_COLOR.x);
-					  gl_FragData[0] = tmpvar_1;
-					}
-					
-					
-					#endif
-}
-}
-Program "fp" {
-SubProgram "gles " {
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  fixed4 _MainColor;
+  float4 _Distort; // global, as in the original
 
-}
-}
+  struct appdata { float4 vertex : POSITION; float4 texcoord : TEXCOORD0; };
+  struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; fixed alpha : TEXCOORD1; };
+
+  v2f vert(appdata v) {
+    v2f o;
+    float viewZ = UnityObjectToViewPos(v.vertex).z;
+    float t = saturate((-viewZ - 300.0) / 500.0);
+    o.alpha = 1.0 - t * t;
+    o.pos = UnityObjectToClipPos(v.vertex);
+    o.pos.x = o.pos.x + (o.pos.z * o.pos.z) * _Distort.x;
+    o.pos.y = o.pos.y + (o.pos.z * o.pos.z) * _Distort.y;
+    o.uv = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
+    return o;
+  }
+
+  fixed4 frag(v2f i) : SV_Target {
+    return tex2D(_MainTex, i.uv) * _MainColor * i.alpha;
+  }
+  ENDCG
  }
 }
 }

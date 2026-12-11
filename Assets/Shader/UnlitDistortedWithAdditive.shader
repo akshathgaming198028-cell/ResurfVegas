@@ -4,60 +4,42 @@ Properties {
  _Color ("Color Tint", Color) = (0,0,0,0)
  _ShiftColor ("Shift Color", Float) = 0
 }
-SubShader { 
+SubShader {
  Pass {
-  GpuProgramID 39063
-Program "vp" {
-SubProgram "gles " {
+  // Port of the original GLES program (verified from the APK shader blob).
+  // No render-state tags in the original: default Geometry queue, opaque, ZWrite On, Cull Back, no blend.
+  // Output is mix(texture, _Color, _ShiftColor). ThemeManager/CharacterScreenController drive _ShiftColor
+  // (0 = texture, 0.6 = faded toward the overlay colour) and set _Color to white.
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #include "UnityCG.cginc"
 
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform highp vec4 _Distort;
-					uniform mediump vec4 _MainTex_ST;
-					varying lowp vec4 xlv_COLOR;
-					varying mediump vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  highp vec4 tmpvar_1;
-					  lowp vec4 tmpvar_2;
-					  mediump vec2 tmpvar_3;
-					  tmpvar_1 = (glstate_matrix_mvp * _glesVertex);
-					  tmpvar_1.x = (tmpvar_1.x + ((tmpvar_1.z * tmpvar_1.z) * _Distort.x));
-					  tmpvar_1.y = (tmpvar_1.y + ((tmpvar_1.z * tmpvar_1.z) * _Distort.y));
-					  tmpvar_3 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					  gl_Position = tmpvar_1;
-					  xlv_COLOR = tmpvar_2;
-					  xlv_TEXCOORD0 = tmpvar_3;
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _Color;
-					uniform lowp float _ShiftColor;
-					uniform sampler2D _MainTex;
-					varying mediump vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  lowp vec4 tmpvar_1;
-					  tmpvar_1 = mix (texture2D (_MainTex, xlv_TEXCOORD0), _Color, vec4(_ShiftColor));
-					  gl_FragData[0] = tmpvar_1;
-					}
-					
-					
-					#endif
-}
-}
-Program "fp" {
-SubProgram "gles " {
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  fixed4 _Color;
+  float _ShiftColor;
+  // _Distort is global (not in Properties), as in the original.
+  float4 _Distort;
 
-}
-}
+  struct appdata { float4 vertex : POSITION; float4 texcoord : TEXCOORD0; };
+  struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+
+  v2f vert(appdata v) {
+    v2f o;
+    // Clip-space curve: x += z*z*_Distort.x, y += z*z*_Distort.y (same as the original).
+    o.pos = UnityObjectToClipPos(v.vertex);
+    o.pos.x = o.pos.x + (o.pos.z * o.pos.z) * _Distort.x;
+    o.pos.y = o.pos.y + (o.pos.z * o.pos.z) * _Distort.y;
+    o.uv = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
+    return o;
+  }
+
+  fixed4 frag(v2f i) : SV_Target {
+    fixed4 t = tex2D(_MainTex, i.uv);
+    return lerp(t, _Color, _ShiftColor);
+  }
+  ENDCG
  }
 }
 }

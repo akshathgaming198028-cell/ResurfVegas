@@ -4,69 +4,45 @@ Properties {
  _MainColor ("Color (RGBC)", Color) = (1,1,1,0)
  _Falloff ("Falloff Distance", Float) = 200
 }
-SubShader { 
+SubShader {
  Tags { "QUEUE"="Transparent" }
  Pass {
   Tags { "QUEUE"="Transparent" }
-  ZWrite Off
   Blend One One
-  GpuProgramID 63899
-Program "vp" {
-SubProgram "gles " {
+  ZWrite Off
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #include "UnityCG.cginc"
 
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform highp vec4 _Distort;
-					uniform mediump vec4 _MainTex_ST;
-					uniform lowp float _Falloff;
-					varying lowp vec4 xlv_COLOR;
-					varying highp vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  lowp float normalized_distance_1;
-					  highp vec4 tmpvar_2;
-					  tmpvar_2 = (glstate_matrix_mvp * _glesVertex);
-					  tmpvar_2.x = (tmpvar_2.x + ((tmpvar_2.z * tmpvar_2.z) * _Distort.x));
-					  tmpvar_2.y = (tmpvar_2.y + ((tmpvar_2.z * tmpvar_2.z) * _Distort.y));
-					  highp float tmpvar_3;
-					  tmpvar_3 = (tmpvar_2.z / _Falloff);
-					  normalized_distance_1 = tmpvar_3;
-					  lowp vec4 tmpvar_4;
-					  tmpvar_4.yzw = vec3(0.0, 0.0, 0.0);
-					  tmpvar_4.x = (1.0 - (normalized_distance_1 * normalized_distance_1));
-					  gl_Position = tmpvar_2;
-					  xlv_COLOR = tmpvar_4;
-					  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _MainColor;
-					uniform sampler2D _MainTex;
-					varying lowp vec4 xlv_COLOR;
-					varying highp vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  lowp vec4 tmpvar_1;
-					  tmpvar_1 = ((texture2D (_MainTex, xlv_TEXCOORD0) * _MainColor) * xlv_COLOR.x);
-					  gl_FragData[0] = tmpvar_1;
-					}
-					
-					
-					#endif
-}
-}
-Program "fp" {
-SubProgram "gles " {
+  // Global set by ThemeManager (same name as the original GLES program).
+  float4 _Distort;
 
-}
-}
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  float4 _MainColor;
+  float _Falloff;
+
+  struct appdata { float4 vertex : POSITION; float2 texcoord : TEXCOORD0; };
+  struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; fixed alpha : TEXCOORD1; };
+
+  // Line-by-line port of the original Custom/Distorted/Additive (falloff) GLES program:
+  // alpha = 1 - (z / Falloff)^2 taken from the clip-space z before the bend (the bend only moves x and y).
+  v2f vert(appdata v) {
+    v2f o;
+    float4 clip = UnityObjectToClipPos(v.vertex);
+    float normalizedDistance = clip.z / _Falloff;
+    clip.x = clip.x + (clip.z * clip.z) * _Distort.x;
+    clip.y = clip.y + (clip.z * clip.z) * _Distort.y;
+    o.pos = clip;
+    o.uv = v.texcoord * _MainTex_ST.xy + _MainTex_ST.zw;
+    o.alpha = 1.0 - normalizedDistance * normalizedDistance;
+    return o;
+  }
+  fixed4 frag(v2f i) : SV_Target {
+    return tex2D(_MainTex, i.uv) * _MainColor * i.alpha;
+  }
+  ENDCG
  }
 }
 }

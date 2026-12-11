@@ -3,57 +3,33 @@ Properties {
  _MainTex ("Main Texture", 2D) = "white" { }
  _MainColor ("Color (RGBC)", Color) = (1,1,1,0)
 }
-SubShader { 
+SubShader {
  Tags { "QUEUE"="Transparent" }
  Pass {
   Tags { "QUEUE"="Transparent" }
   Blend One One
-  GpuProgramID 21221
-Program "vp" {
-SubProgram "gles " {
+  // Port of the original GLES program: no bend, out = _MainColor * tex (vertex colour unused).
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #include "UnityCG.cginc"
 
-					//ShaderGLESExporter
-					#version 100
-					
-					#ifdef VERTEX
-					attribute vec4 _glesVertex;
-					attribute vec4 _glesMultiTexCoord0;
-					uniform highp mat4 glstate_matrix_mvp;
-					uniform mediump vec4 _MainTex_ST;
-					varying lowp vec4 xlv_COLOR;
-					varying mediump vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  lowp vec4 tmpvar_1;
-					  mediump vec2 tmpvar_2;
-					  tmpvar_2 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);
-					  gl_Position = (glstate_matrix_mvp * _glesVertex);
-					  xlv_COLOR = tmpvar_1;
-					  xlv_TEXCOORD0 = tmpvar_2;
-					}
-					
-					
-					#endif
-					#ifdef FRAGMENT
-					uniform lowp vec4 _MainColor;
-					uniform sampler2D _MainTex;
-					varying mediump vec2 xlv_TEXCOORD0;
-					void main ()
-					{
-					  lowp vec4 tmpvar_1;
-					  tmpvar_1 = (_MainColor * texture2D (_MainTex, xlv_TEXCOORD0));
-					  gl_FragData[0] = tmpvar_1;
-					}
-					
-					
-					#endif
-}
-}
-Program "fp" {
-SubProgram "gles " {
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  fixed4 _MainColor;
 
-}
-}
+  struct appdata { float4 vertex : POSITION; float4 texcoord : TEXCOORD0; };
+  struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+
+  v2f vert(appdata v) {
+    v2f o;
+    o.pos = UnityObjectToClipPos(v.vertex);
+    o.uv = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
+    return o;
+  }
+
+  fixed4 frag(v2f i) : SV_Target { return _MainColor * tex2D(_MainTex, i.uv); }
+  ENDCG
  }
 }
 }
